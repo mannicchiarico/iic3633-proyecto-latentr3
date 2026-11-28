@@ -326,7 +326,7 @@ def _escribir(ruta, datos):
 
 def entrenar_sft(categoria, base, salida, sample_train=-1, sample_valid=-1, micro_batch=MICRO_SFT, checkpointing=True,
                  optim_cpu=True, borrar_intermedios=True, modelo_base=BASE_MODEL, crear_tokenizer=None,
-                 crear_dataset=None, crear_modelo=None):
+                 crear_dataset=None, crear_modelo=None, args_extra=None):
     """SFT de LatentR3 en una categoría (latent_attention_train.py). Retoma desde el último checkpoint y se salta si
     ya terminó.
 
@@ -335,7 +335,7 @@ def entrenar_sft(categoria, base, salida, sample_train=-1, sample_valid=-1, micr
     optim_cpu solo cambian la memoria y la velocidad, no el batch efectivo ni el método (README.md, "Adaptaciones").
     crear_tokenizer, crear_dataset y crear_modelo (por defecto tokenizer_con_latente, dataset_sft y
     modelo_base_latente) permiten entrenar una variante con el mismo procedimiento (la usa
-    ../multimodal/latentr3_mm.py).
+    ../multimodal/latentr3_mm.py). args_extra cambia argumentos de TrainingArguments (lo usa rl_variantes.py).
     """
     from transformers import Trainer, EarlyStoppingCallback, DataCollatorForSeq2Seq
     crear_tokenizer = crear_tokenizer or tokenizer_con_latente
@@ -356,7 +356,7 @@ def entrenar_sft(categoria, base, salida, sample_train=-1, sample_valid=-1, micr
     train = crear_dataset(tokenizer, buscar_archivo(base, "train", categoria), categoria, sample_train)
     valid = crear_dataset(tokenizer, buscar_archivo(base, "valid", categoria), categoria, sample_valid)
     modelo = crear_modelo(tokenizer, modelo_base)
-    args = args_sft(dir_trainer, micro_batch, checkpointing)
+    args = args_sft(dir_trainer, micro_batch, checkpointing, **(args_extra or {}))
     cronometro = _cronometro()
     trainer = Trainer(
         model=modelo, args=args, train_dataset=a_hf(train), eval_dataset=a_hf(valid), processing_class=tokenizer,
@@ -413,7 +413,8 @@ def _modelo_para_rl(dir_sft):
 
 
 def entrenar_rl(categoria, base, salida, dir_sft, sample=-1, checkpointing=False, borrar_intermedios=True, lr=LR_RL,
-                guardar_checkpoints=False, crear_dataset=None, cargar_modelo=None, congelar=None, clase_trainer=None):
+                guardar_checkpoints=False, crear_dataset=None, cargar_modelo=None, congelar=None, clase_trainer=None,
+                config_extra=None, callbacks=None):
     """LR-GRPO de LatentR3 (train_noise_grpo.py con el trainer parcheado, 2 GPUs simuladas) desde el modelo del SFT.
 
     Solo entrena LatentRATT. Retoma desde el último checkpoint (cada 200 pasos) y se salta si ya terminó. Guarda en
@@ -422,6 +423,7 @@ def entrenar_rl(categoria, base, salida, dir_sft, sample=-1, checkpointing=False
     (sin save_total_limit) y no borra `trainer/`, para revisarlos o evaluarlos después.
     crear_dataset, cargar_modelo, congelar y clase_trainer (por defecto dataset_rl, LatentModel.from_pretrained,
     congelar_llm y NoiseGRPORecTrainer) permiten entrenar una variante (la usa ../multimodal/latentr3_mm.py).
+    config_extra cambia argumentos de GRPOConfig y callbacks agrega callbacks al trainer (los usa rl_variantes.py).
     """
     crear_dataset = crear_dataset or dataset_rl
     cargar_modelo = cargar_modelo or _modelo_para_rl
@@ -447,8 +449,9 @@ def entrenar_rl(categoria, base, salida, dir_sft, sample=-1, checkpointing=False
     trainer = clase_trainer(
         prefix_allowed_tokens_fn=lambda _, ids: trie.get(get_hash(ids), []), model=modelo,
         reward_funcs=[recompensa_exact_match], args=config_rl(dir_trainer, checkpointing=checkpointing, lr=lr,
-                       **({"save_total_limit": None} if guardar_checkpoints else {})),
-        train_dataset=a_hf(train), eval_dataset=None, processing_class=tokenizer, callbacks=[cronometro])
+                       **({"save_total_limit": None} if guardar_checkpoints else {}), **(config_extra or {})),
+        train_dataset=a_hf(train), eval_dataset=None, processing_class=tokenizer,
+        callbacks=[cronometro] + list(callbacks or []))
     modelo.config.use_cache = False   # L163
 
     checkpoint = _ultimo_checkpoint(dir_trainer)
