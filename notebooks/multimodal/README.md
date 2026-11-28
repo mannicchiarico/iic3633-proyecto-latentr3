@@ -117,17 +117,28 @@ Medidas fuera del notebook el 2026-11-28, en CPU (sin output guardado; la celda 
 | VM4 | `generate` con 3 beams recibe `item_ids` una sola vez, con forma [B·3, 10]; guardar y cargar el modelo | forma (6, 10); dif. de logits 2,4e-7 |
 | VM6 | El trainer del RL pasa los `item_ids` de cada grupo (8 filas iguales) en `_puntuar_grupo` y `compute_loss`; tras un paso solo cambia `attention.*` | pasa |
 
+**VM5, prueba rápida en la GPU (celda 7, 2026-11-28/29):** pasa. El SFT con 1024 filas corrió, así que el collator convierte `item_ids` en tensor. Las tres evaluaciones de 100 filas (SFT + SigLIP, la misma sin imágenes y tras 2 pasos de RL) dan 0 títulos fuera del catálogo y coinciden con `calc.py`. El RL solo cambió los 6 tensores de LatentRATT; los otros 343 quedaron iguales, incluidos el proyector, `sin_imagen` y los buffers. Las métricas de la prueba (HR@10 de 0,02–0,03) no dicen nada: son 8 pasos de entrenamiento.
+
+| Medido en la celda 7 | Valor | Referencia de texto |
+|---|---|---|
+| SFT, s por paso (mediana) | 19,665309 | 19,366606 en la prueba rápida de `latentr3.ipynb` (celda 16) |
+| SFT, memoria máx. asignada / reservada | 9,017417 / 13,705078 GB | — |
+| `valid`, s por fila | 0,023859 | 0,0221203125 |
+| Evaluación, s por fila (lotes de 12): normal / sin imágenes / RL | 0,402 / 0,383 / 0,387 | — |
+| Evaluación, memoria máx. | 8,87 GB | — |
+| RL, s por paso (mediana de 2 pasos) / memoria máx. | 16,117339 / 9,084062 GB | 9,7963 s en la prueba rápida de texto |
+
 Largos de los splits completos con los marcadores (medidos fuera del notebook): media / p99 / máximo de 167,33 / 311 / 396 tokens en `train` (sin marcadores, la media es 155,92), 180,38 / 316 / 363 en `valid` y 175,45 / 299 / 370 en `test`. Ninguna fila llega a 512 (`CUTOFF_LEN`). Si alguna llegara, el dataset falla en vez de truncar.
 
 ### Cómo correrlo
 
 1. Entorno `.venv-rocm` o `.venv-cuda`. Directorio de trabajo: `notebooks/multimodal/`. Hacen falta `checkpoints/multimodal/Toys_and_Games/siglip.npz` (se verifica su sha256), `repo_latentr3/` en el commit `c558b44` y Qwen2.5-1.5B en la caché de Hugging Face.
 2. Correr las celdas 2–3 (entorno) y 5 (verificaciones, segundos).
-3. Celda 7 (opcional): prueba rápida con 1024 filas, evaluación de 100 filas normal y sin imágenes, y 2 pasos de RL. Duración estimada de 15–20 min (sin medir). Escribe en `checkpoints/latentr3_mm/Toys_and_Games/_prueba/` y lo borra al final.
-4. Celda 9: SFT, ~7,2 h estimadas (sin medir). Son las 6,73 h del SFT de texto escaladas por tokens por fila, 167,33 frente a 155,92. GPU ~10 GB, RAM ~11 GB.
-5. Celdas 11 y 12: evaluación normal y ablación, ~40 min cada una (estimado).
+3. Celda 7 (opcional): prueba rápida con 1024 filas, evaluación de 100 filas normal y sin imágenes, y 2 pasos de RL; ya corrida (VM5). Escribe en `checkpoints/latentr3_mm/Toys_and_Games/_prueba/` y lo borra al final.
+4. Celda 9: SFT, ~6,8–7,2 h (estimado). El extremo bajo escala las 6,73 h del SFT de texto por la razón entre las pruebas rápidas (19,665 frente a 19,367 s por paso); el alto, por tokens por fila (167,33 frente a 155,92). GPU ~9–10 GB asignados (13,7 reservados en la prueba); RAM ~11 GB.
+5. Celdas 11 y 12: evaluación normal y ablación, ~0,75 h cada una (estimado: 6738 filas × ~0,40 s medidos en la prueba).
 6. Celda 14: métricas verificadas con `calc.py`, comparación pareada con el only SFT de texto, BIGRec y D3, y grupos por popularidad y por imagen en el historial. También copia los resultados a `resultados/`.
-7. Celda 16 (opcional): RL con `CORRER_RL = True`, ~7,2 h más ~1,4 h de evaluación (estimado).
+7. Celda 16 (opcional): RL con `CORRER_RL = True`, ~7,5–11 h más ~1,5 h de evaluación (estimado e incierto: solo se midieron 2 pasos). El extremo bajo es 1684 pasos × 16,1 s; el alto escala las 6,77 h del RL de texto por la razón entre las pruebas rápidas (16,1 frente a 9,8 s por paso).
 
 Retomar: volver a correr la celda. El SFT y el RL continúan desde su último checkpoint, y las evaluaciones se saltan las partes ya escritas.
 
