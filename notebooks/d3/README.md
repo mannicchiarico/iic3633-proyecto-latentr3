@@ -71,6 +71,7 @@ git -C DecodingMatters checkout 585c8427dd327a33155b5566f32bc22e21b5236c
 5. Editar `DATASETS` (celda 3) para elegir qué categorías evaluar; hoy `['toys_data']`.
 6. Ejecutar las celdas en orden. La celda 8 evalúa y escribe en `checkpoints/bigrec/<categoría>/predicciones/d3/`; si se corta, se retoma volviendo a correrla. Las celdas 10, 12, 14 y 15 usan todas las categorías que tengan predicciones de BIGRec y D3.
 7. En Colab: D3 de Games e Instruments se evalúa con [`../../colab/evaluar_bigrec_t4.ipynb`](../../colab/evaluar_bigrec_t4.ipynb) (BIGRec y D3 sobre el mismo modelo, en fp16 en una T4). Guía: [`../../colab/README.md`](../../colab/README.md).
+8. **Efecto de la plataforma y la precisión (celdas 16–17, agregadas el 2026-11-28):** compara BIGRec Toys evaluado en la T4 de Colab (fp16) con la evaluación local (bf16). Usa las predicciones versionadas de `resultados/bigrec/Toys_and_Games/predicciones/` (`bigrec/` y `bigrec_t4/`), así que basta con las celdas 2–4. Es solo CPU y tarda segundos. Muestra las métricas y sus diferencias, si pasa el umbral de la validación (0,003), las filas con el mismo top-10 y top-1, y la velocidad de cada GPU. Resultado (celda 17): ΔHR@10 −0,000445 y ΔNDCG@10 +0,000166, dentro del umbral; mismo top-10 en el 40,5 % de las filas, mismo conjunto de 10 en el 67,7 % y mismo top-1 en el 95,4 %; la T4 es 3,59× más lenta.
 
 No toca el modelo ni las predicciones de BIGRec.
 
