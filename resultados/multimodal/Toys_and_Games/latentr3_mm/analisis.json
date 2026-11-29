@@ -1,0 +1,295 @@
+{
+ "métricas": {
+  "only SFT (texto)": {
+   "HR@1": 0.03591570198872069,
+   "HR@3": 0.059216384683882455,
+   "HR@5": 0.07598693974473138,
+   "HR@10": 0.10670822202433956,
+   "HR@20": 0.10670822202433956,
+   "NDCG@1": 0.03591570198872069,
+   "NDCG@3": 0.04925658779470422,
+   "NDCG@5": 0.056121554367301055,
+   "NDCG@10": 0.06604551408786126,
+   "NDCG@20": 0.06604551408786126,
+   "fuera del catálogo": 0,
+   "repetidos": 0,
+   "filas": 6738
+  },
+  "BIGRec": {
+   "HR@1": 0.035173642030276044,
+   "HR@3": 0.05906797269219353,
+   "HR@5": 0.07702582368655388,
+   "HR@10": 0.10596616206589493,
+   "HR@20": 0.10596616206589493,
+   "NDCG@1": 0.035173642030276044,
+   "NDCG@3": 0.048966804183628476,
+   "NDCG@5": 0.05632359937184874,
+   "NDCG@10": 0.06566692573224861,
+   "NDCG@20": 0.06566692573224861,
+   "fuera del catálogo": 0,
+   "repetidos": 0,
+   "filas": 6738
+  },
+  "D3": {
+   "HR@1": 0.04111012169783319,
+   "HR@3": 0.06930840011872959,
+   "HR@5": 0.08726625111308994,
+   "HR@10": 0.11531611754229741,
+   "HR@20": 0.11531611754229741,
+   "NDCG@1": 0.04111012169783319,
+   "NDCG@3": 0.05756047791364604,
+   "NDCG@5": 0.06491076913172104,
+   "NDCG@10": 0.07400875912418675,
+   "NDCG@20": 0.07400875912418675,
+   "fuera del catálogo": 0,
+   "repetidos": 0,
+   "filas": 6738
+  },
+  "SFT + SigLIP": {
+   "HR@1": 0.037102997922232116,
+   "HR@3": 0.06129415256752745,
+   "HR@5": 0.07969723953695458,
+   "HR@10": 0.10745028198278421,
+   "HR@20": 0.10745028198278421,
+   "NDCG@1": 0.037102997922232116,
+   "NDCG@3": 0.05085025661228467,
+   "NDCG@5": 0.05841181243806768,
+   "NDCG@10": 0.06739923028334704,
+   "NDCG@20": 0.06739923028334704,
+   "fuera del catálogo": 0,
+   "repetidos": 0,
+   "filas": 6738
+  },
+  "SFT + SigLIP, sin imágenes": {
+   "HR@1": 0.037399821905609976,
+   "HR@3": 0.06144256455921639,
+   "HR@5": 0.07999406352033245,
+   "HR@10": 0.10774710596616206,
+   "HR@20": 0.10774710596616206,
+   "NDCG@1": 0.037399821905609976,
+   "NDCG@3": 0.05111173769081583,
+   "NDCG@5": 0.05873070711221096,
+   "NDCG@10": 0.06765812299804407,
+   "NDCG@20": 0.06765812299804407,
+   "fuera del catálogo": 0,
+   "repetidos": 0,
+   "filas": 6738
+  }
+ },
+ "pareado": {
+  "only SFT (texto) → SFT + SigLIP": {
+   "listas idénticas": 0,
+   "mismo conjunto de 10": 39,
+   "mismo top-1": 3318,
+   "filas": 6738,
+   "@5": {
+    "HR only SFT (texto)": 0.07598693974473138,
+    "HR SFT + SigLIP": 0.07969723953695458,
+    "filas que gana": 92,
+    "filas que pierde": 67,
+    "McNemar exacto p": 0.056655996833771434,
+    "dif. NDCG": 0.0022902580707666307,
+    "dif. NDCG IC95 bootstrap": [
+     2.8484583896837748e-05,
+     0.004428438414291051
+    ]
+   },
+   "@10": {
+    "HR only SFT (texto)": 0.10670822202433956,
+    "HR SFT + SigLIP": 0.10745028198278421,
+    "filas que gana": 107,
+    "filas que pierde": 102,
+    "McNemar exacto p": 0.7821002038449181,
+    "dif. NDCG": 0.0013537161954857864,
+    "dif. NDCG IC95 bootstrap": [
+     -0.0008059009412820397,
+     0.00348008499830316
+    ]
+   }
+  },
+  "SFT + SigLIP, sin imágenes → SFT + SigLIP": {
+   "listas idénticas": 2244,
+   "mismo conjunto de 10": 4011,
+   "mismo top-1": 6336,
+   "filas": 6738,
+   "@5": {
+    "HR SFT + SigLIP, sin imágenes": 0.07999406352033245,
+    "HR SFT + SigLIP": 0.07969723953695458,
+    "filas que gana": 5,
+    "filas que pierde": 7,
+    "McNemar exacto p": 0.7744140625,
+    "dif. NDCG": -0.00031889467414328526,
+    "dif. NDCG IC95 bootstrap": [
+     -0.0008462303087330268,
+     0.00018946783957359383
+    ]
+   },
+   "@10": {
+    "HR SFT + SigLIP, sin imágenes": 0.10774710596616206,
+    "HR SFT + SigLIP": 0.10745028198278421,
+    "filas que gana": 8,
+    "filas que pierde": 10,
+    "McNemar exacto p": 0.8145294189453125,
+    "dif. NDCG": -0.00025889271469701033,
+    "dif. NDCG IC95 bootstrap": [
+     -0.0007901251784819068,
+     0.00027060706977419073
+    ]
+   }
+  },
+  "only SFT (texto) → SFT + SigLIP, sin imágenes": {
+   "listas idénticas": 0,
+   "mismo conjunto de 10": 36,
+   "mismo top-1": 3321,
+   "filas": 6738,
+   "@5": {
+    "HR only SFT (texto)": 0.07598693974473138,
+    "HR SFT + SigLIP, sin imágenes": 0.07999406352033245,
+    "filas que gana": 94,
+    "filas que pierde": 67,
+    "McNemar exacto p": 0.04012054372247364,
+    "dif. NDCG": 0.002609152744909916,
+    "dif. NDCG IC95 bootstrap": [
+     0.00042373746382264163,
+     0.004915878665536792
+    ]
+   },
+   "@10": {
+    "HR only SFT (texto)": 0.10670822202433956,
+    "HR SFT + SigLIP, sin imágenes": 0.10774710596616206,
+    "filas que gana": 113,
+    "filas que pierde": 106,
+    "McNemar exacto p": 0.685247828818336,
+    "dif. NDCG": 0.0016126089101827974,
+    "dif. NDCG IC95 bootstrap": [
+     -0.0005973867719091945,
+     0.003953272665537803
+    ]
+   }
+  },
+  "BIGRec → SFT + SigLIP": {
+   "listas idénticas": 0,
+   "mismo conjunto de 10": 35,
+   "mismo top-1": 3297,
+   "filas": 6738,
+   "@5": {
+    "HR BIGRec": 0.07702582368655388,
+    "HR SFT + SigLIP": 0.07969723953695458,
+    "filas que gana": 93,
+    "filas que pierde": 75,
+    "McNemar exacto p": 0.1895052721714433,
+    "dif. NDCG": 0.0020882130662189533,
+    "dif. NDCG IC95 bootstrap": [
+     -0.00024109526006307815,
+     0.004595985634878453
+    ]
+   },
+   "@10": {
+    "HR BIGRec": 0.10596616206589493,
+    "HR SFT + SigLIP": 0.10745028198278421,
+    "filas que gana": 114,
+    "filas que pierde": 104,
+    "McNemar exacto p": 0.5422534273379711,
+    "dif. NDCG": 0.0017323045510984681,
+    "dif. NDCG IC95 bootstrap": [
+     -0.0006142388643259034,
+     0.004149187160536462
+    ]
+   }
+  }
+ },
+ "grupos": {
+  "objetivo con ≤5 interacciones": {
+   "filas": 2079,
+   "only SFT (texto) HR@5": 0.039442039442039445,
+   "only SFT (texto) NDCG@5": 0.02996276893820236,
+   "only SFT (texto) HR@10": 0.05868205868205868,
+   "only SFT (texto) NDCG@10": 0.036106444238511136,
+   "BIGRec HR@5": 0.040885040885040885,
+   "BIGRec NDCG@5": 0.028811327796254747,
+   "BIGRec HR@10": 0.05868205868205868,
+   "BIGRec NDCG@10": 0.0344429713245234,
+   "D3 HR@5": 0.04040404040404041,
+   "D3 NDCG@5": 0.03063529621826446,
+   "D3 HR@10": 0.05916305916305916,
+   "D3 NDCG@10": 0.036695927477551,
+   "SFT + SigLIP HR@5": 0.04425204425204425,
+   "SFT + SigLIP NDCG@5": 0.03091735857934327,
+   "SFT + SigLIP HR@10": 0.05916305916305916,
+   "SFT + SigLIP NDCG@10": 0.0356892742089214,
+   "SFT + SigLIP, sin imágenes HR@5": 0.04521404521404521,
+   "SFT + SigLIP, sin imágenes NDCG@5": 0.031584435446699956,
+   "SFT + SigLIP, sin imágenes HR@10": 0.06012506012506012,
+   "SFT + SigLIP, sin imágenes NDCG@10": 0.0363558429065246
+  },
+  "objetivo con >5": {
+   "filas": 4659,
+   "only SFT (texto) HR@5": 0.09229448379480575,
+   "only SFT (texto) NDCG@5": 0.06779447020913301,
+   "only SFT (texto) HR@10": 0.12813908564069543,
+   "only SFT (texto) NDCG@10": 0.07940531795495703,
+   "BIGRec HR@5": 0.09315303713243185,
+   "BIGRec NDCG@5": 0.06860048552889077,
+   "BIGRec HR@10": 0.1270658939686628,
+   "BIGRec NDCG@10": 0.07960008761541255,
+   "D3 HR@5": 0.1081777205408886,
+   "D3 NDCG@5": 0.08020561956895533,
+   "D3 HR@10": 0.14037347070186734,
+   "D3 NDCG@10": 0.09065897955633004,
+   "SFT + SigLIP HR@5": 0.09551405881090362,
+   "SFT + SigLIP NDCG@5": 0.07068074774012541,
+   "SFT + SigLIP HR@10": 0.12899763897832153,
+   "SFT + SigLIP NDCG@10": 0.08154926219550228,
+   "SFT + SigLIP, sin imágenes HR@5": 0.09551405881090362,
+   "SFT + SigLIP, sin imágenes NDCG@5": 0.07084427199579034,
+   "SFT + SigLIP, sin imágenes HR@10": 0.12899763897832153,
+   "SFT + SigLIP, sin imágenes NDCG@10": 0.0816262363936803
+  },
+  "historial completo con imagen": {
+   "filas": 5067,
+   "only SFT (texto) HR@5": 0.082099861851194,
+   "only SFT (texto) NDCG@5": 0.061687265355707836,
+   "only SFT (texto) HR@10": 0.11505821985395698,
+   "only SFT (texto) NDCG@10": 0.0723274752146015,
+   "BIGRec HR@5": 0.08387606078547465,
+   "BIGRec NDCG@5": 0.06240268264889652,
+   "BIGRec HR@10": 0.11446615354253009,
+   "BIGRec NDCG@10": 0.07229012457624114,
+   "D3 HR@5": 0.0941385435168739,
+   "D3 NDCG@5": 0.07073699517847866,
+   "D3 HR@10": 0.12334714821393329,
+   "D3 NDCG@10": 0.08019676589894971,
+   "SFT + SigLIP HR@5": 0.08545490428261299,
+   "SFT + SigLIP NDCG@5": 0.0635153625788238,
+   "SFT + SigLIP HR@10": 0.11387408723110322,
+   "SFT + SigLIP NDCG@10": 0.07273201233345752,
+   "SFT + SigLIP, sin imágenes HR@5": 0.08644168146832445,
+   "SFT + SigLIP, sin imágenes NDCG@5": 0.06424141003914642,
+   "SFT + SigLIP, sin imágenes HR@10": 0.1142687981053878,
+   "SFT + SigLIP, sin imágenes NDCG@10": 0.07318149608416591
+  },
+  "historial con algún ítem sin imagen": {
+   "filas": 1671,
+   "only SFT (texto) HR@5": 0.05745062836624776,
+   "only SFT (texto) NDCG@5": 0.03924456000568631,
+   "only SFT (texto) HR@10": 0.08138839018551765,
+   "only SFT (texto) NDCG@10": 0.04699662298720743,
+   "BIGRec HR@5": 0.056253740275284264,
+   "BIGRec NDCG@5": 0.037889898016491314,
+   "BIGRec HR@10": 0.08019150209455415,
+   "BIGRec NDCG@10": 0.045583294049118754,
+   "D3 HR@5": 0.06642728904847396,
+   "D3 NDCG@5": 0.0472438107960403,
+   "D3 HR@10": 0.09096349491322561,
+   "D3 NDCG@10": 0.05524476730627892,
+   "SFT + SigLIP HR@5": 0.06223818073010173,
+   "SFT + SigLIP NDCG@5": 0.04293623579940085,
+   "SFT + SigLIP HR@10": 0.08797127468581688,
+   "SFT + SigLIP NDCG@10": 0.05122855006317379,
+   "SFT + SigLIP, sin imágenes HR@5": 0.06044284859365649,
+   "SFT + SigLIP, sin imágenes NDCG@5": 0.04202051457433965,
+   "SFT + SigLIP, sin imágenes HR@10": 0.08797127468581688,
+   "SFT + SigLIP, sin imágenes NDCG@10": 0.05090951053402304
+  }
+ }
+}

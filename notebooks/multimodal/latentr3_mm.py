@@ -140,13 +140,17 @@ def clase_mm():
             self.register_buffer("feats", torch.zeros(config.mm_items, config.mm_dim, dtype=torch.float32))
             self.register_buffer("tiene", torch.zeros(config.mm_items, dtype=torch.bool))
             self._item_ids = None   # lo fija el trainer del RL antes de llamar a generate_embs
+            # Ablación por pasadas (C5, alineacion_mm.py): si cada pasada usa las imágenes (True) o `sin_imagen`
+            # para todos los ítems (False). (pasada 1 = la que calcula el latente, pasada 2 = la que genera)
+            self.imagenes_pasada = (True, True)
 
         def vectores_imagen(self, ids):
             """Vector de entrada de cada ítem de `ids` (1-D): proyector(SigLIP) o `sin_imagen`."""
             v = self.proyector(self.feats[ids].to(self.proyector.weight.dtype))
             return torch.where(self.tiene[ids].unsqueeze(-1), v, self.sin_imagen.weight[0].to(v.dtype))
 
-        def embeddings_con_imagenes(self, input_ids, item_ids):
+        def embeddings_con_imagenes(self, input_ids, item_ids, con_imagenes=True):
+            # con_imagenes=False: todos los marcadores con `sin_imagen` (igual que asignar_features(sin_imagenes=True))
             embs = self.model.embed_tokens(input_ids)
             pos = torch.nonzero(input_ids == self.config.mm_token_id)   # en orden por filas, como el historial
             ids = item_ids.to(input_ids.device)
@@ -155,7 +159,8 @@ def clase_mm():
                 raise ValueError(f"{pos.size(0)} marcadores de imagen y {ids.numel()} item_ids")
             if pos.size(0) == 0:
                 return embs
-            return embs.index_put((pos[:, 0], pos[:, 1]), self.vectores_imagen(ids).to(embs.dtype))
+            v = self.vectores_imagen(ids) if con_imagenes else self.sin_imagen.weight[0].expand(ids.numel(), -1)
+            return embs.index_put((pos[:, 0], pos[:, 1]), v.to(embs.dtype))
 
         def generate_embs(self, input_ids, attention_mask, item_ids=None):
             # generate_embs de autores/model.py (con P2), con las imágenes también en la pasada 1. El latente se escribe
@@ -164,13 +169,16 @@ def clase_mm():
                 item_ids = self._item_ids
             if item_ids is None:
                 raise ValueError("Faltan los item_ids del historial.")
-            embs = self.embeddings_con_imagenes(input_ids, item_ids)
+            pasada1, pasada2 = self.imagenes_pasada
+            embs = self.embeddings_con_imagenes(input_ids, item_ids, pasada1)
             salida = Qwen2ForCausalLM.forward(self, inputs_embeds=embs, attention_mask=attention_mask,
                                               output_hidden_states=True, logits_to_keep=1)
             latente_id = self.model.embed_tokens.num_embeddings - 1
             donde = torch.nonzero(input_ids == latente_id)
             latente = self.attention(hidden_states=salida["hidden_states"][-1], attention_mask=attention_mask,
                                      thought_id_idx=donde[:, 1]).to(embs.dtype)
+            if pasada2 != pasada1:
+                embs = self.embeddings_con_imagenes(input_ids, item_ids, pasada2)
             return embs.index_put((donde[:, 0], donde[:, 1]), latente)
 
         def forward(self, input_ids=None, attention_mask=None, position_ids=None, past_key_values=None,
@@ -203,13 +211,14 @@ def asignar_features(modelo, ruta_npz=RUTA_NPZ, sin_imagenes=False):
     return modelo
 
 
-def modelo_base_mm(tokenizer, ruta=lr3.BASE_MODEL, ruta_npz=RUTA_NPZ):
-    """Qwen2.5-1.5B + LatentRATT + proyector y `sin_imagen` recién inicializados (como lr3.modelo_base_latente)."""
+def modelo_base_mm(tokenizer, ruta=lr3.BASE_MODEL, ruta_npz=RUTA_NPZ, clase=None):
+    """Qwen2.5-1.5B + LatentRATT + proyector y `sin_imagen` recién inicializados (como lr3.modelo_base_latente).
+    `clase` (por defecto clase_mm()) permite una subclase (la usa alineacion_mm.py)."""
     from transformers import AutoConfig
     imagen, _ = cargar_features(ruta_npz)
     config = AutoConfig.from_pretrained(ruta)
     config.mm_dim, config.mm_items, config.mm_token_id = DIM_SIGLIP, imagen.shape[0], ID_IMAGEN
-    modelo = clase_mm().from_pretrained(ruta, config=config, torch_dtype=torch.bfloat16)
+    modelo = (clase or clase_mm()).from_pretrained(ruta, config=config, torch_dtype=torch.bfloat16)
     modelo.attention.end_k = -1
     modelo.config.loss_type = "ce"
     modelo.resize_token_embeddings(len(tokenizer))
@@ -228,9 +237,9 @@ def _revisar_buffer(modelo, ruta_npz):
     assert torch.equal(modelo.tiene.cpu(), torch.from_numpy(tiene))
 
 
-def cargar_modelo_mm(dir_modelo, tokenizer, sin_imagenes=False, ruta_npz=RUTA_NPZ):
-    """Modelo entrenado listo para generar (como lr3.cargar_modelo_latente)."""
-    modelo = clase_mm().from_pretrained(dir_modelo, torch_dtype=torch.bfloat16).to(lr3.device)
+def cargar_modelo_mm(dir_modelo, tokenizer, sin_imagenes=False, ruta_npz=RUTA_NPZ, dispositivo=None):
+    """Modelo entrenado listo para generar (como lr3.cargar_modelo_latente). `dispositivo`: por defecto lr3.device."""
+    modelo = clase_mm().from_pretrained(dir_modelo, torch_dtype=torch.bfloat16).to(dispositivo or lr3.device)
     _revisar_buffer(modelo, ruta_npz)
     asignar_features(modelo, ruta_npz, sin_imagenes)
     modelo.attention.end_k = -1
@@ -291,9 +300,11 @@ def rutas(salida=SALIDA, lr_rl=lr3.LR_RL):
     return r
 
 
-def entrenar_sft(base, salida_sft, ruta_npz=RUTA_NPZ, **kwargs):
+def entrenar_sft(base, salida_sft, ruta_npz=RUTA_NPZ, crear_modelo=None, **kwargs):
+    # crear_modelo: por defecto el proyector recién inicializado; alineacion_mm.py pasa el alineado
     return lr3.entrenar_sft(CATEGORIA, base, salida_sft, crear_dataset=dataset_mm,
-                            crear_modelo=lambda tok, ruta: modelo_base_mm(tok, ruta, ruta_npz), **kwargs)
+                            crear_modelo=crear_modelo or (lambda tok, ruta: modelo_base_mm(tok, ruta, ruta_npz)),
+                            **kwargs)
 
 
 def evaluar(base, dir_modelo, dir_pred, batch_size, length_penalty, sin_imagenes=False, ruta_npz=RUTA_NPZ, **kwargs):
@@ -545,4 +556,59 @@ def analizar(base, predicciones, pares, semilla=0):
                 fila[f"{nombre} HR@{k}"] = float(hr[mascara].mean())
                 fila[f"{nombre} NDCG@{k}"] = float(ndcg[mascara].mean())
         resultado["grupos"][grupo] = fila
+    return resultado
+
+
+@torch.no_grad()
+def diagnosticar_proyector(dir_modelo, n_muestra=2000, semilla=0):
+    """¿Se alejaron el proyector y las capas nuevas de su inicialización? Solo CPU; lee unos tensores del safetensors.
+
+    Las capas nuevas parten con pesos normales de std 0.02 y biases en 0 (`_init_weights` de Qwen2). Una matriz
+    gaussiana pura de m × n con std σ tiene sus valores singulares en [σ(√m − √n), σ(√m + √n)] (Marchenko-Pastur);
+    lo que el entrenamiento aprende con estructura aparece como valores singulares fuera de ese rango. Curtosis 3 =
+    gaussiana. También compara las normas de proyector(imagen) y `sin_imagen` con los embeddings de token.
+    """
+    import math
+    from safetensors import safe_open
+    tensores = {}
+    with safe_open(os.path.join(dir_modelo, "model.safetensors"), "pt") as f:
+        for nombre in ["proyector.weight", "proyector.bias", "sin_imagen.weight", "attention.query.weight",
+                       "attention.query.bias", "attention.key.weight", "attention.value.weight", "attention.value.bias",
+                       "feats", "tiene", "model.embed_tokens.weight"]:
+            tensores[nombre] = f.get_tensor(nombre)
+    resultado = {"capas nuevas": {}}
+    for nombre in ["proyector.weight", "proyector.bias", "sin_imagen.weight", "attention.query.weight",
+                   "attention.query.bias", "attention.key.weight", "attention.value.weight", "attention.value.bias"]:
+        x = tensores[nombre].float()
+        z = (x.flatten() - x.mean()) / x.std()
+        fila = {"std": x.std().item(), "curtosis": (z ** 4).mean().item(), "máx |x|": x.abs().max().item()}
+        if x.dim() == 2 and min(x.shape) > 1:
+            s = torch.linalg.svdvals(x)
+            m, n = x.shape
+            sigma = x.std().item()
+            fila.update({"valor singular máx.": s[0].item(), "valor singular mín.": s[-1].item(),
+                         "borde MP sup. (aleatoria)": sigma * (math.sqrt(m) + math.sqrt(n)),
+                         "borde MP inf. (aleatoria)": sigma * abs(math.sqrt(m) - math.sqrt(n)),
+                         "valores singulares sobre el borde": int((s > sigma * (math.sqrt(m) + math.sqrt(n))).sum())})
+        resultado["capas nuevas"][nombre] = fila
+    w, b = tensores["proyector.weight"].float(), tensores["proyector.bias"].float()
+    feats, tiene = tensores["feats"].float(), tensores["tiene"].bool()
+    proyectadas = feats[tiene] @ w.T + b
+    emb = tensores["model.embed_tokens.weight"].float()
+    idx = torch.randperm(len(proyectadas), generator=torch.Generator().manual_seed(semilla))[:n_muestra]
+
+    def coseno_medio(v):
+        v = torch.nn.functional.normalize(v, dim=1)
+        c = v @ v.T
+        return ((c.sum() - c.diag().sum()) / (c.numel() - len(v))).item()
+
+    resultado["vectores"] = {
+        # 151643 = <|endoftext|>, el primer token especial de Qwen2.5; antes van los tokens de texto
+        "norma media de los embeddings de token de texto": emb[:151643].norm(dim=1).mean().item(),
+        "norma media de proyector(imagen)": proyectadas.norm(dim=1).mean().item(),
+        "norma de la media de proyector(imagen)": proyectadas.mean(0).norm().item(),
+        "norma de sin_imagen": tensores["sin_imagen.weight"].float()[0].norm().item(),
+        "coseno medio entre imágenes proyectadas": coseno_medio(proyectadas[idx]),
+        "coseno medio entre features SigLIP": coseno_medio(feats[tiene][idx]),
+    }
     return resultado
