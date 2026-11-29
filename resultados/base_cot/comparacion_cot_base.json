@@ -1,0 +1,122 @@
+{
+ "CDs_and_Vinyl": {
+  "listas id\u00e9nticas": 2,
+  "mismo conjunto de 10": 96,
+  "mismo top-1": 3119,
+  "filas": 6157,
+  "@5": {
+   "HR Base": 0.02582426506415462,
+   "HR COT": 0.023712847165827514,
+   "filas que gana": 27,
+   "filas que pierde": 40,
+   "McNemar exacto p": 0.14207137942637568,
+   "dif. NDCG": -0.0012685323589363775,
+   "dif. NDCG IC95 bootstrap": [
+    -0.002849503900383509,
+    0.00023796452683415628
+   ]
+  },
+  "@10": {
+   "HR Base": 0.037193438362839046,
+   "HR COT": 0.034594770180282605,
+   "filas que gana": 45,
+   "filas que pierde": 61,
+   "McNemar exacto p": 0.14478233933005016,
+   "dif. NDCG": -0.0014810407012310668,
+   "dif. NDCG IC95 bootstrap": [
+    -0.0030135382639468653,
+    6.24419149714893e-05
+   ]
+  }
+ },
+ "Musical_Instruments": {
+  "listas id\u00e9nticas": 243,
+  "mismo conjunto de 10": 962,
+  "mismo top-1": 6252,
+  "filas": 8313,
+  "@5": {
+   "HR Base": 0.039576566823048234,
+   "HR COT": 0.0338024780464333,
+   "filas que gana": 29,
+   "filas que pierde": 77,
+   "McNemar exacto p": 3.4525612188472387e-06,
+   "dif. NDCG": -0.00258661162694515,
+   "dif. NDCG IC95 bootstrap": [
+    -0.003667646977658165,
+    -0.0015274802805339068
+   ]
+  },
+  "@10": {
+   "HR Base": 0.06351497654276435,
+   "HR COT": 0.060748225670636355,
+   "filas que gana": 52,
+   "filas que pierde": 75,
+   "McNemar exacto p": 0.05048700598597199,
+   "dif. NDCG": -0.0015909269539221465,
+   "dif. NDCG IC95 bootstrap": [
+    -0.002577624120315355,
+    -0.0005306423934255351
+   ]
+  }
+ },
+ "Toys_and_Games": {
+  "listas id\u00e9nticas": 102,
+  "mismo conjunto de 10": 570,
+  "mismo top-1": 5124,
+  "filas": 6738,
+  "@5": {
+   "HR Base": 0.03799346987236569,
+   "HR COT": 0.03725140991392104,
+   "filas que gana": 45,
+   "filas que pierde": 50,
+   "McNemar exacto p": 0.6817425059181855,
+   "dif. NDCG": -0.00019606968218243982,
+   "dif. NDCG IC95 bootstrap": [
+    -0.0017050933948018997,
+    0.0012552771438275807
+   ]
+  },
+  "@10": {
+   "HR Base": 0.06500445235975066,
+   "HR COT": 0.06441080439299496,
+   "filas que gana": 68,
+   "filas que pierde": 72,
+   "McNemar exacto p": 0.7999564140878659,
+   "dif. NDCG": -0.0001750643568848469,
+   "dif. NDCG IC95 bootstrap": [
+    -0.0017492423984210729,
+    0.0013154483301306315
+   ]
+  }
+ },
+ "Video_Games": {
+  "listas id\u00e9nticas": 13,
+  "mismo conjunto de 10": 143,
+  "mismo top-1": 5010,
+  "filas": 9397,
+  "@5": {
+   "HR Base": 0.02777482175162286,
+   "HR COT": 0.027136320102160265,
+   "filas que gana": 57,
+   "filas que pierde": 63,
+   "McNemar exacto p": 0.6482600518210058,
+   "dif. NDCG": 0.0001182877695755762,
+   "dif. NDCG IC95 bootstrap": [
+    -0.0013530916372296996,
+    0.0015971963999867039
+   ]
+  },
+  "@10": {
+   "HR Base": 0.039906353091412154,
+   "HR COT": 0.03543684154517399,
+   "filas que gana": 79,
+   "filas que pierde": 121,
+   "McNemar exacto p": 0.0036349479525299385,
+   "dif. NDCG": -0.0011215440231914417,
+   "dif. NDCG IC95 bootstrap": [
+    -0.002641033755028334,
+    0.000429629875258655
+   ]
+  }
+ }
+}

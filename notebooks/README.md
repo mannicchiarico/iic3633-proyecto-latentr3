@@ -9,7 +9,7 @@ Una carpeta por modelo (notebook, `.py` y README), más el protocolo común de l
 | `caser/` | Caser (`caser_pytorch` `c4e10e4`) | Corrido en las 4 categorías | [README](caser/README.md) |
 | `bigrec/` | BIGRec (Qwen2.5-1.5B con el código de D3 `585c842`) | Corrido solo en Toys; Games e Instruments se entrenan en local y se evalúan en Colab ([`../colab/`](../colab/README.md)) | [README](bigrec/README.md) |
 | `d3/` | D3 sobre el modelo de BIGRec | Corrido solo en Toys; Games e Instruments se evalúan en Colab | [README](d3/README.md) |
-| `base_cot/` | Base y COT (Qwen2.5-1.5B sin ajustar) | Base corrido en las 4 categorías; COT solo en Toys | [README](base_cot/README.md) |
+| `base_cot/` | Base y COT (Qwen2.5-1.5B sin ajustar) | Base y COT corridos en las 4 categorías | [README](base_cot/README.md) |
 | `latentr3/` | LatentR3 (SFT + LR-GRPO; código de los autores `c558b44` con una copia parcheada) | Implementado, sin entrenamiento completo (solo una prueba de tiempo en Toys). Alcance: Toys y CDs | [README](latentr3/README.md) |
 | `multimodal/` | Cobertura de imágenes, embeddings SigLIP y SASRec + SigLIP | Implementado; solo está hecha la extracción de URLs (`items/`) | [README](multimodal/README.md) |
 
