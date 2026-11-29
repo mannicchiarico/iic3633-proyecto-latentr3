@@ -1,0 +1,37 @@
+{
+ "archivo": "siglip.npz",
+ "sha256": "e0bed3e088e0ad1bfb5bbf6fd2bdd003878fb5bd6d4ffb96b7424ab7bd9573f1",
+ "modelo": "google/siglip-so400m-patch14-384",
+ "revision": "9fdffc58afc957d1a03a25b10dba0329ab15c2a3",
+ "dtype": "float32",
+ "dimension": 1152,
+ "items": 6299,
+ "items_con_imagen": 5698,
+ "largo_texto": 64,
+ "normalizados": true,
+ "fecha": "2026-11-25",
+ "entorno": {
+  "plataforma": "colab",
+  "sistema": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "python": "3.13.16",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "hip": null,
+  "transformers": "4.51.3",
+  "trl": null,
+  "accelerate": "1.6.0",
+  "gpu": "Tesla T4",
+  "memoria_total_gib": 14.56,
+  "capacidad": [
+   7,
+   5
+  ],
+  "bf16_nativo": false,
+  "driver": "580.82.07"
+ },
+ "descarga": {
+  "con_url": 5698,
+  "descargadas": 5698,
+  "fallidas": 0
+ }
+}

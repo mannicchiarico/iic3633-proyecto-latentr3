@@ -1,0 +1,44 @@
+{
+ "variante": "BCE (paper)",
+ "categoria": "Toys_and_Games",
+ "lr": 0.01,
+ "weight_decay": 1e-05,
+ "época": 26,
+ "épocas corridas": 36,
+ "segundos": 338.29710817337036,
+ "NDCG@10 valid": 0.01792648082303485,
+ "HR@5 id": 0.011872959335114277,
+ "NDCG@5 id": 0.00830990671771609,
+ "HR@10 id": 0.022113386761650342,
+ "NDCG@10 id": 0.011698270941775753,
+ "HR@5 título": 0.011872959335114277,
+ "NDCG@5 título": 0.00830990671771609,
+ "HR@10 título": 0.022558622736717125,
+ "NDCG@10 título": 0.011844031040240042,
+ "variante_mm": "id + imagen",
+ "perdida": "BCE (paper)",
+ "popularidad": {
+  "objetivo con ≤5 interacciones": {
+   "filas": 2079,
+   "HR@5 id": 0.0,
+   "NDCG@5 id": 0.0,
+   "HR@10 id": 0.0,
+   "NDCG@10 id": 0.0,
+   "HR@5 título": 0.0,
+   "NDCG@5 título": 0.0,
+   "HR@10 título": 0.0,
+   "NDCG@10 título": 0.0
+  },
+  "objetivo con >5": {
+   "filas": 4659,
+   "HR@5 id": 0.017171066752522002,
+   "NDCG@5 id": 0.01201806213006461,
+   "HR@10 id": 0.03198111182657223,
+   "NDCG@10 id": 0.016918426616373692,
+   "HR@5 título": 0.017171066752522002,
+   "NDCG@5 título": 0.01201806213006461,
+   "HR@10 título": 0.0326250268297918,
+   "NDCG@10 título": 0.01712922969502842
+  }
+ }
+}

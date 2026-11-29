@@ -1,0 +1,58 @@
+{
+ "CDs_and_Vinyl": {
+  "items": 5841,
+  "revisados": 5841,
+  "con_url": 2991,
+  "con_url_%": 51.20698510529019,
+  "url_responde_imagen": 2991,
+  "url_responde_imagen_%_de_items": 51.20698510529019,
+  "url_caida_%_de_con_url": 0.0,
+  "campo_highres": 2991,
+  "campo_imageURL": 0,
+  "fechas": [
+   "2026-11-25"
+  ]
+ },
+ "Musical_Instruments": {
+  "items": 5030,
+  "revisados": 5030,
+  "con_url": 3926,
+  "con_url_%": 78.05168986083498,
+  "url_responde_imagen": 3926,
+  "url_responde_imagen_%_de_items": 78.05168986083498,
+  "url_caida_%_de_con_url": 0.0,
+  "campo_highres": 3926,
+  "campo_imageURL": 0,
+  "fechas": [
+   "2026-11-25"
+  ]
+ },
+ "Toys_and_Games": {
+  "items": 6299,
+  "revisados": 6299,
+  "con_url": 5698,
+  "con_url_%": 90.45880298460074,
+  "url_responde_imagen": 5698,
+  "url_responde_imagen_%_de_items": 90.45880298460074,
+  "url_caida_%_de_con_url": 0.0,
+  "campo_highres": 5698,
+  "campo_imageURL": 0,
+  "fechas": [
+   "2026-11-25"
+  ]
+ },
+ "Video_Games": {
+  "items": 5308,
+  "revisados": 5308,
+  "con_url": 4781,
+  "con_url_%": 90.07159005275057,
+  "url_responde_imagen": 4781,
+  "url_responde_imagen_%_de_items": 90.07159005275057,
+  "url_caida_%_de_con_url": 0.0,
+  "campo_highres": 4781,
+  "campo_imageURL": 0,
+  "fechas": [
+   "2026-11-25"
+  ]
+ }
+}

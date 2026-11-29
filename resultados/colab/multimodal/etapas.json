@@ -1,0 +1,170 @@
+[
+ {
+  "etapa": "cobertura CDs_and_Vinyl",
+  "inicio": "2026-11-25T04:03:54",
+  "segundos": 1.6,
+  "estado": "ok",
+  "pico_memoria_gib": 0.0
+ },
+ {
+  "etapa": "cobertura Musical_Instruments",
+  "inicio": "2026-11-25T04:03:57",
+  "segundos": 1.3,
+  "estado": "ok",
+  "pico_memoria_gib": 0.0
+ },
+ {
+  "etapa": "cobertura Toys_and_Games",
+  "inicio": "2026-11-25T04:03:59",
+  "segundos": 1.7,
+  "estado": "ok",
+  "pico_memoria_gib": 0.0
+ },
+ {
+  "etapa": "cobertura Video_Games",
+  "inicio": "2026-11-25T04:04:01",
+  "segundos": 3.5,
+  "estado": "ok",
+  "pico_memoria_gib": 0.0
+ },
+ {
+  "etapa": "descarga Toys_and_Games",
+  "inicio": "2026-11-25T04:04:04",
+  "segundos": 1.4,
+  "estado": "ok",
+  "pico_memoria_gib": 0.0
+ },
+ {
+  "etapa": "embeddings SigLIP",
+  "inicio": "2026-11-25T04:04:06",
+  "segundos": 207.6,
+  "estado": "ok",
+  "pico_memoria_gib": 4.483
+ },
+ {
+  "etapa": "SASRec + SigLIP",
+  "inicio": "2026-11-25T04:07:34",
+  "segundos": 24.9,
+  "estado": "ok",
+  "pico_memoria_gib": 0.008
+ },
+ {
+  "etapa": "cobertura CDs_and_Vinyl",
+  "inicio": "2026-11-25T04:13:01",
+  "segundos": 27.3,
+  "estado": "ok",
+  "pico_memoria_gib": null
+ },
+ {
+  "etapa": "cobertura Musical_Instruments",
+  "inicio": "2026-11-25T04:13:29",
+  "segundos": 27.3,
+  "estado": "ok",
+  "pico_memoria_gib": null
+ },
+ {
+  "etapa": "cobertura Toys_and_Games",
+  "inicio": "2026-11-25T04:13:56",
+  "segundos": 46.9,
+  "estado": "ok",
+  "pico_memoria_gib": null
+ },
+ {
+  "etapa": "cobertura Video_Games",
+  "inicio": "2026-11-25T04:14:44",
+  "segundos": 27.9,
+  "estado": "ok",
+  "pico_memoria_gib": null
+ },
+ {
+  "etapa": "descarga Toys_and_Games",
+  "inicio": "2026-11-25T04:15:12",
+  "segundos": 37.6,
+  "estado": "ok",
+  "pico_memoria_gib": null
+ },
+ {
+  "etapa": "cobertura CDs_and_Vinyl",
+  "inicio": "2026-11-25T04:30:21",
+  "segundos": 1.1,
+  "estado": "ok",
+  "pico_memoria_gib": 0.0
+ },
+ {
+  "etapa": "cobertura Musical_Instruments",
+  "inicio": "2026-11-25T04:30:24",
+  "segundos": 0.8,
+  "estado": "ok",
+  "pico_memoria_gib": 0.0
+ },
+ {
+  "etapa": "cobertura Toys_and_Games",
+  "inicio": "2026-11-25T04:30:25",
+  "segundos": 0.5,
+  "estado": "ok",
+  "pico_memoria_gib": 0.0
+ },
+ {
+  "etapa": "cobertura Video_Games",
+  "inicio": "2026-11-25T04:30:25",
+  "segundos": 0.9,
+  "estado": "ok",
+  "pico_memoria_gib": 0.0
+ },
+ {
+  "etapa": "descarga Toys_and_Games",
+  "inicio": "2026-11-25T04:30:30",
+  "segundos": 1.7,
+  "estado": "ok",
+  "pico_memoria_gib": 0.0
+ },
+ {
+  "etapa": "cobertura CDs_and_Vinyl",
+  "inicio": "2026-11-25T14:27:35",
+  "segundos": 2.6,
+  "estado": "ok",
+  "pico_memoria_gib": 0.0
+ },
+ {
+  "etapa": "cobertura Musical_Instruments",
+  "inicio": "2026-11-25T14:27:39",
+  "segundos": 1.0,
+  "estado": "ok",
+  "pico_memoria_gib": 0.0
+ },
+ {
+  "etapa": "cobertura Toys_and_Games",
+  "inicio": "2026-11-25T14:27:40",
+  "segundos": 1.0,
+  "estado": "ok",
+  "pico_memoria_gib": 0.0
+ },
+ {
+  "etapa": "cobertura Video_Games",
+  "inicio": "2026-11-25T14:27:41",
+  "segundos": 0.9,
+  "estado": "ok",
+  "pico_memoria_gib": 0.0
+ },
+ {
+  "etapa": "descarga Toys_and_Games",
+  "inicio": "2026-11-25T14:27:53",
+  "segundos": 1.1,
+  "estado": "ok",
+  "pico_memoria_gib": 0.0
+ },
+ {
+  "etapa": "embeddings SigLIP",
+  "inicio": "2026-11-25T14:27:56",
+  "segundos": 1450.2,
+  "estado": "ok",
+  "pico_memoria_gib": 4.483
+ },
+ {
+  "etapa": "SASRec + SigLIP",
+  "inicio": "2026-11-25T14:52:06",
+  "segundos": 7429.5,
+  "estado": "ok",
+  "pico_memoria_gib": 0.008
+ }
+]
