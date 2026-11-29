@@ -26,7 +26,8 @@ ARCHIVOS = {
     "D3 + LatentR3": os.path.join(RES, "latentr3", CATEGORIA, "rl_1e-5", "predicciones", "test_d3", "final_result.json"),
 }
 PARES = [("only SFT", "LatentR3 (RL)"), ("BIGRec", "only SFT"), ("BIGRec", "LatentR3 (RL)"),
-         ("D3", "D3 + LatentR3"), ("LatentR3 (RL)", "D3 + LatentR3")]
+         ("D3", "D3 + LatentR3"), ("LatentR3 (RL)", "D3 + LatentR3"),
+         ("BIGRec", "D3")]   # agregado el 2026-11-28 para los datasets sin RL; el JSON de Toys (2026-11-26) no lo tiene
 N_BOOTSTRAP, SEMILLA = 2000, 0
 
 
@@ -90,7 +91,11 @@ def cambio_pesos():
 
 
 def recompensa():
-    e = json.load(open(os.path.join(RES, "latentr3", CATEGORIA, "rl_1e-5", "entrenamiento.json")))
+    """Recompensa del RL por tramos (None si el dataset no tiene RL)."""
+    ruta = os.path.join(RES, "latentr3", CATEGORIA, "rl_1e-5", "entrenamiento.json")
+    if not os.path.isfile(ruta):
+        return None
+    e = json.load(open(ruta))
     r = np.array(e["recompensa_por_paso"])
     gn = [x["grad_norm"] for x in e["log_history"] if "grad_norm" in x]
     tramos = range(0, len(r), 200)

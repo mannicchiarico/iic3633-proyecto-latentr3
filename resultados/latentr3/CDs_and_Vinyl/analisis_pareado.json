@@ -1,0 +1,71 @@
+{
+ "categoria": "CDs_and_Vinyl",
+ "bootstrap": {
+  "muestras": 2000,
+  "semilla": 0
+ },
+ "pares": {
+  "BIGRec -> only SFT": {
+   "listas idénticas": 0,
+   "mismo conjunto de 10": 17,
+   "mismo top-1": 2359,
+   "filas": 6157,
+   "@5": {
+    "HR BIGRec": 0.08218288127334741,
+    "HR only SFT": 0.07909696280656164,
+    "filas que gana": 70,
+    "filas que pierde": 89,
+    "McNemar exacto p": 0.15321494676013267,
+    "dif. NDCG": -0.0022820088521840623,
+    "dif. NDCG IC95 bootstrap": [
+     -0.005016502060434191,
+     0.00039169354739806826
+    ]
+   },
+   "@10": {
+    "HR BIGRec": 0.1024849764495696,
+    "HR only SFT": 0.0966379730388176,
+    "filas que gana": 86,
+    "filas que pierde": 122,
+    "McNemar exacto p": 0.015031765413701772,
+    "dif. NDCG": -0.003187370666002114,
+    "dif. NDCG IC95 bootstrap": [
+     -0.005933694458325405,
+     -0.00045104384384980284
+    ]
+   }
+  },
+  "BIGRec -> D3": {
+   "listas idénticas": 1,
+   "mismo conjunto de 10": 602,
+   "mismo top-1": 1623,
+   "filas": 6157,
+   "@5": {
+    "HR BIGRec": 0.08218288127334741,
+    "HR D3": 0.11093064804287803,
+    "filas que gana": 227,
+    "filas que pierde": 50,
+    "McNemar exacto p": 4.138532954434271e-28,
+    "dif. NDCG": 0.023944735273168923,
+    "dif. NDCG IC95 bootstrap": [
+     0.02019721769994317,
+     0.028033779478739296
+    ]
+   },
+   "@10": {
+    "HR BIGRec": 0.1024849764495696,
+    "HR D3": 0.129933409127822,
+    "filas que gana": 201,
+    "filas que pierde": 32,
+    "McNemar exacto p": 3.993752927926257e-31,
+    "dif. NDCG": 0.023600545934386236,
+    "dif. NDCG IC95 bootstrap": [
+     0.020099210844715738,
+     0.02723292290010711
+    ]
+   }
+  }
+ },
+ "recompensa RL": null,
+ "pesos SFT -> RL": null
+}

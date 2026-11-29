@@ -1,0 +1,41 @@
+{
+ "categoria": "Video_Games",
+ "bootstrap": {
+  "muestras": 2000,
+  "semilla": 0
+ },
+ "pares": {
+  "BIGRec -> D3": {
+   "listas idénticas": 0,
+   "mismo conjunto de 10": 1068,
+   "mismo top-1": 3392,
+   "filas": 9397,
+   "@5": {
+    "HR BIGRec": 0.0577843992763648,
+    "HR D3": 0.07172501862296478,
+    "filas que gana": 226,
+    "filas que pierde": 95,
+    "McNemar exacto p": 1.8464510540248884e-13,
+    "dif. NDCG": 0.008519136325293216,
+    "dif. NDCG IC95 bootstrap": [
+     0.006189890622785375,
+     0.010833001450580089
+    ]
+   },
+   "@10": {
+    "HR BIGRec": 0.08885814621687772,
+    "HR D3": 0.09864850484197084,
+    "filas que gana": 135,
+    "filas que pierde": 43,
+    "McNemar exacto p": 2.910235422099416e-12,
+    "dif. NDCG": 0.007248540530806217,
+    "dif. NDCG IC95 bootstrap": [
+     0.005306063825287307,
+     0.009231427716043636
+    ]
+   }
+  }
+ },
+ "recompensa RL": null,
+ "pesos SFT -> RL": null
+}
