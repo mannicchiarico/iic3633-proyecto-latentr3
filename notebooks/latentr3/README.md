@@ -139,7 +139,7 @@ Celdas 7 a 10 del notebook; corren en CPU, con modelos diminutos (2 capas, dimen
 - **Segunda corrida del RL con lr 5e-5 en Toys** (celdas 23–25, 28–30 y 35; `LR_RL_PRUEBA` en `latentr3.py`, decisión del 2026-11-26): mismo SFT y configuración, en `rl_5e-5/`. Guarda todos los checkpoints (cada 200 pasos, ~3,1 GB cada uno) y no borra `trainer/`. Mientras corre, `python notebooks/latentr3/revisar_rl.py checkpoints/latentr3/Toys_and_Games/rl_5e-5` resume `recompensa_s1`, `grad_norm` y la suma acumulada del lr por bloques de 50 pasos, leyendo solo los `trainer_state.json`. La celda 24 se interrumpió en el paso 1041 (después del checkpoint 1000) para el diagnóstico; la celda 25 la retoma desde el último checkpoint y la celda 30 evalúa un checkpoint intermedio. El diagnóstico del RL está en las celdas 36–37.
   - Tamaños, medidos fuera del notebook, sin output guardado: ~9 GB por checkpoint del SFT y ~3,1 GB por modelo.
 - **Variantes:** `entrenar_sft`, `evaluar_categoria` y `entrenar_rl` aceptan funciones alternativas (dataset, modelo, congelamiento, trainer), y `generar` pasa `item_ids` si los encodings los traen. Los usa LatentR3-SFT + SigLIP ([`../multimodal/README.md`](../multimodal/README.md)). Con los valores por defecto, el comportamiento es el de siempre: V5 y V6 dan lo mismo que antes (2026-11-28, fuera del notebook).
-- **Exploración del RL (desviaciones del paper):** [`rl_variantes.ipynb`](rl_variantes.ipynb), con el código en `rl_variantes.py`. Prueba variantes del RL en Toys en corridas de 400 pasos, con un monitor de la recompensa en `valid`: LatentRATT en fp32, otro σ del ruido, ventaja contra la muestra sin ruido del mismo prompt, solo ventajas positivas, clip de PPO activo, ventaja centrada en el grupo y un control con SFT solo de LatentRATT. Las verificaciones VR1–VR7 (celda 5) comprueban, entre otras cosas, que con los valores originales da lo mismo que el trainer de los autores.
+- **Exploración del RL (desviaciones del paper):** [`rl_variantes.ipynb`](rl_variantes.ipynb), con el código en `rl_variantes.py`. Prueba variantes del RL en Toys en corridas de 400 pasos, con un monitor de la recompensa en `valid`: LatentRATT en fp32, otro σ del ruido, ventaja contra la muestra sin ruido del mismo prompt, solo ventajas positivas, clip de PPO activo, ventaja centrada en el grupo y un control con SFT solo de LatentRATT. Las verificaciones VR1–VR9 (celda 5) comprueban, entre otras cosas, que con los valores originales da lo mismo que el trainer de los autores.
 - **Retomar:** volver a correr la celda. Cada etapa continúa desde su último checkpoint y se salta si `entrenamiento.json` dice que terminó; la evaluación se salta las partes de 256 filas ya escritas.
 - **Otros procesos:** conviene cerrar los kernels de Jupyter de otros notebooks antes de entrenar; el escritorio y otros procesos ocupan ~1,4-1,9 GB de la GPU (medición fuera del notebook, sin output guardado).
 
@@ -299,7 +299,42 @@ Son corridas de 400 pasos, con un monitor de la recompensa en 256 prompts de `va
 
 La causa es la ventaja contra la muestra sin ruido: no suma cero dentro del grupo. Con σ = 8 el ruido casi siempre baja la recompensa, así que casi todas las ventajas son negativas, y como el RL pondera el log-prob del título objetivo fijo, termina bajando la probabilidad del título correcto. Además B cambiaba tres cosas a la vez (fp32, σ y ventaja), así que no es una ablación.
 
-**Escalera y diseño 2×2 (sección 1b, sin correr).** Las corridas siguientes cambian una cosa por vez: `A_fp32` (solo fp32) → `A_sigma` (más σ) → `E_grupo_centrada` (ventaja centrada en el promedio del grupo, que suma cero por prompt, como en GRPO estándar) → `A_sigma_logppl` y `E_logppl` (recompensa −log PPL en vez de −PPL), más el control. Así se ve si la bajada del log-prob viene de dos piezas esenciales de LatentR3: la comparación por batch, que castiga a los prompts difíciles por ser difíciles, y la recompensa −PPL, que amplifica exponencialmente esas ventajas negativas. Si todas se degradan, la causa sería aplicar el gradiente al log-prob del título fijo (Eq. 8), algo que solo se probaría cambiando el método. D se descarta porque usa la misma ventaja de B. La escalera usa un corte temprano (`rv.CORTE`): se detiene si la recompensa media en `valid` cae más de 0,05 respecto del paso 0 y al menos 2/3 de las filas quedan peor que el SFT.
+**Revisión del RL del paper (2026-11-28).** La pérdida de la Eq. 8 aplica la ventaja al log-prob del **título objetivo**, que no se muestrea, en vez de al token latente muestreado (r^k = r + ε, Eq. 5). Por eso no es un gradiente de política. La línea base deja de ser neutra: con la ventaja por batch, el prompt más fácil de los 2 recibe un empuje a favor del SFT y el más difícil uno en contra. Con la ventaja de grupo, el paso esperado (∝ σ²·H·g) baja la recompensa cerca del óptimo del SFT. La justificación del paper para la ventaja por batch ("ventajas positivas aunque todo el grupo sea malo") solo tiene sentido con esa pérdida. El "KL = 0" del paper es un artefacto: la referencia usa el latente actual. Una simulación con un latente lineal y un log-prob cuadrático lo confirma: con la pérdida de los autores la recompensa empeora en las 16 configuraciones, y con el gradiente de política de la gaussiana se mantiene en el óptimo y mejora desde un punto alejado. Está en [`simulacion_perdida_rl.ipynb`](simulacion_perdida_rl.ipynb) (código en `simulacion_perdida_rl.py`; solo CPU, segundos). Muestra el signo del efecto, no su tamaño en el modelo real.
+
+**Escalera (sección 1b).** Cada corrida cambia una cosa respecto de otra; todas en fp32, lr 1e-5 y 400 pasos desde el SFT. Por defecto corren, en este orden:
+1. `F_score`: ventaja centrada en el grupo, con la pérdida de gradiente de política sobre el latente (−A_k·ε_k/σ², `rv.perdida_score`). Prueba el arreglo de la Eq. 8.
+2. `E_grupo_centrada`: la misma ventaja, con la pérdida de los autores. Es el "w/o Batch Advantage" del paper con un σ útil.
+3. `A_sigma`: el método de los autores (ventaja por batch y Eq. 8) con σ = 8.
+
+Son opcionales `A_fp32` (solo la precisión), `A_sigma_logppl` y `E_logppl` (recompensa −log PPL). Lectura esperada según la simulación: si `E_grupo_centrada` se degrada y `F_score` no, la causa es la Eq. 8; `A_sigma` debería degradarse más rápido. El control (sección 2) dice si queda margen con esta recompensa. Usan un corte temprano (`rv.CORTE`): se detienen si la recompensa media en `valid` cae más de 0,05 respecto del paso 0 y al menos 2/3 de las filas quedan peor que el SFT. La sección «3b. Resumen tras la escalera» mide todas las variantes sin reemplazar el output de B. D se descarta porque usa la misma ventaja de B. VR8 y VR9 verifican la recompensa −log PPL y la pérdida `score`.
+
+**Resultado de la escalera (2026-11-28).** Las tres corrieron con σ = 8. Recompensa media en los 256 prompts de `valid` (sección 3b), con las filas mejor / peor que el SFT:
+
+| Variante | Pasos | Recompensa media | Filas mejor / peor | Tiempo |
+|---|---|---|---|---|
+| SFT de texto | — | −1,9526 | — | — |
+| `F_score` | 400 | −1,9522 | 142 / 114 | 38 min (5,50 s por paso, 3,9 GB) |
+| `A_sigma` | 200 (corte) | −2,9009 | 22 / 234 | 33 min (9,72 s por paso) |
+| `E_grupo_centrada` | 200 (corte) | −6,3104 | 0 / 256 | 33 min (9,76 s por paso) |
+| Control (1 época más del SFT, solo LatentRATT) | 421 | −1,9543 | 132 / 124 | 49 min (6,67 s por paso, 5,0 GB) |
+
+- `E_grupo_centrada` se degrada y `F_score` no, con la misma ventaja, el mismo σ y el mismo ruido. La causa del colapso es la pérdida de la Eq. 8, como predijo la simulación.
+- Ni `F_score` ni el control mejoran sobre el SFT: sus diferencias son ruido, menores incluso que el efecto de medir LatentRATT en fp32 en vez de bf16 (0,0006). Con la recompensa −PPL no queda margen sobre el latente del SFT. El `eval_loss` del control (0,5741) tampoco baja del SFT (0,5729).
+- Al revés de lo esperado, `A_sigma` se degradó menos que `E_grupo_centrada` en el paso 200; en el paso 100 eran iguales. Es una sola corrida por variante, así que no es concluyente.
+- La sección 3b se corrió dos veces: la primera fue antes del control. En la segunda, las cifras de las demás variantes salieron idénticas.
+
+**Escalera en test (2026-11-29).** La sección «4. Evaluación en test de las variantes de la escalera» evaluó las tres y las comparó fila a fila con el only SFT. Como ninguna mejoró en `valid`, `test` no se usó para elegir: mide si la recompensa se traduce en HR/NDCG. Los modelos de E y A son los del paso 200, donde cortaron.
+
+| Modelo | HR@5 | HR@10 | NDCG@5 | NDCG@10 | HR@10 frente al only SFT (gana / pierde, p) | Tiempo |
+|---|---|---|---|---|---|---|
+| only SFT | 0.0760 | 0.1067 | 0.0561 | 0.0660 | — | — |
+| `F_score` | 0.0764 | 0.1072 | 0.0564 | 0.0664 | 10 / 7, p = 0,63 | 4003 s |
+| `A_sigma` | 0.0494 | 0.0754 | 0.0334 | 0.0418 | 58 / 269, p < 1e-30 | 2405 s |
+| `E_grupo_centrada` | 0.0370 | 0.0669 | 0.0227 | 0.0324 | 71 / 339, p < 1e-30 | 3718 s |
+
+- El orden es el mismo que en `valid`: `F_score` queda igual al SFT, `A_sigma` pierde un 29 % de HR@10 y `E_grupo_centrada` un 37 %. La recompensa en `valid` predice las métricas de recomendación.
+- Con la configuración del paper (ventaja por batch y Eq. 8) y un σ que sí explora, el RL empeora la recomendación.
+- F y E tuvieron partes lentas (hasta 5,4 s por fila, frente a ~0,35), sin efecto en las métricas, que coinciden con `calc.py`. Resultados en `resultados/latentr3/Toys_and_Games/rl_variantes/resumen_test.json` y `<variante>/comparacion_test.json`.
 
 ### Valores del paper
 

@@ -1,0 +1,62 @@
+{
+ "only SFT \u2192 F_score": {
+  "listas id\u00e9nticas": 2396,
+  "mismo conjunto de 10": 4214,
+  "mismo top-1": 6403,
+  "filas": 6738,
+  "@5": {
+   "HR only SFT": 0.07598693974473138,
+   "HR F_score": 0.07643217571979816,
+   "filas que gana": 12,
+   "filas que pierde": 9,
+   "McNemar exacto p": 0.6636238098144531,
+   "dif. NDCG": 0.00030780556810865476,
+   "dif. NDCG IC95 bootstrap": [
+    -0.0003191272302576799,
+    0.0009149615058442334
+   ]
+  },
+  "@10": {
+   "HR only SFT": 0.10670822202433956,
+   "HR F_score": 0.10715345799940636,
+   "filas que gana": 10,
+   "filas que pierde": 7,
+   "McNemar exacto p": 0.629058837890625,
+   "dif. NDCG": 0.00032633953742850104,
+   "dif. NDCG IC95 bootstrap": [
+    -0.000131537628690363,
+    0.0007936226460630581
+   ]
+  }
+ },
+ "RL 1e-5 (texto) \u2192 F_score": {
+  "listas id\u00e9nticas": 2413,
+  "mismo conjunto de 10": 4206,
+  "mismo top-1": 6365,
+  "filas": 6738,
+  "@5": {
+   "HR RL 1e-5 (texto)": 0.07672899970317602,
+   "HR F_score": 0.07643217571979816,
+   "filas que gana": 6,
+   "filas que pierde": 8,
+   "McNemar exacto p": 0.79052734375,
+   "dif. NDCG": -0.00010525907214783521,
+   "dif. NDCG IC95 bootstrap": [
+    -0.0006319258244636228,
+    0.0004245955487033488
+   ]
+  },
+  "@10": {
+   "HR RL 1e-5 (texto)": 0.10670822202433956,
+   "HR F_score": 0.10715345799940636,
+   "filas que gana": 10,
+   "filas que pierde": 7,
+   "McNemar exacto p": 0.629058837890625,
+   "dif. NDCG": 0.0001679410549204819,
+   "dif. NDCG IC95 bootstrap": [
+    -0.0003010075766897627,
+    0.000643184477030018
+   ]
+  }
+ }
+}

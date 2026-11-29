@@ -1,0 +1,16 @@
+{
+ "sigma": 8.0,
+ "ventaja": "batch",
+ "solo_positiva": false,
+ "recompensa": "ppl",
+ "perdida": "autores",
+ "fp32": true,
+ "lr": 1e-05,
+ "num_iterations": 1,
+ "pasos_max": 400,
+ "corte": {
+  "caida": 0.05,
+  "frac_peor": 0.6666666666666666
+ },
+ "cortado_en_paso": 200
+}
