@@ -137,7 +137,7 @@ Las verificaciones equivalentes de CDs no tienen output en este notebook, pero s
 
 ### Los 4 datasets
 
-Una corrida, semilla 42, época 2 elegida en los 4. CDs, Instruments y Games se evaluaron en una T4 de Colab (fp16); las métricas se recalcularon en local desde los `final_result.json` importados y coinciden con `calc.py`, con 0 títulos fuera del catálogo y 0 repetidos.
+Una corrida, semilla 42, época 2 elegida en los 4. CDs, Instruments y Games se evaluaron en una T4 de Colab (fp16). Las métricas, la comparación con el paper, el pareado, la decodificación, los títulos HTML de CDs y los tiempos de la T4 están en [`../d3/bigrec_d3_cuatro_datasets.ipynb`](../d3/bigrec_d3_cuatro_datasets.ipynb) (solo CPU, segundos); coinciden con `calc.py`, con 0 títulos fuera del catálogo y 0 repetidos.
 
 | Dataset | Filas | Nuestro BIGRec (HR@5 / HR@10 / NDCG@5 / NDCG@10) | Paper, Tabla 1 | Diferencia en HR@10 |
 |---|---|---|---|---|

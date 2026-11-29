@@ -116,7 +116,7 @@ D3 elige títulos más cortos, como predice su argumento sobre el sesgo hacia t�
 
 ### Los 4 datasets
 
-CDs, Instruments y Games: evaluación en una T4 de Colab (fp16, lotes de 24) con el modelo de BIGRec de cada dataset; métricas recalculadas en local el 2026-11-28 desde los `final_result.json`, que coinciden con `calc.py`, con 0 títulos fuera del catálogo y 0 repetidos.
+CDs, Instruments y Games: evaluación en una T4 de Colab (fp16, lotes de 24) con el modelo de BIGRec de cada dataset. Todo lo de esta sección sale de [`bigrec_d3_cuatro_datasets.ipynb`](./bigrec_d3_cuatro_datasets.ipynb) (solo CPU, segundos; no escribe archivos), que verifica cada `final_result.json` con `calc.py` (0 títulos fuera del catálogo y 0 repetidos).
 
 | Dataset | Filas | Nuestro D3 (HR@5 / HR@10 / NDCG@5 / NDCG@10) | Paper, Tabla 1 | Mejora sobre nuestro BIGRec, % (paper) |
 |---|---|---|---|---|
@@ -125,7 +125,7 @@ CDs, Instruments y Games: evaluación en una T4 de Colab (fp16, lotes de 24) con
 | Toys | 6738 | 0.0873 / 0.1153 / 0.0649 / 0.0740 | 0.0830 / 0.1026 / 0.0610 / 0.0674 | 13,3 / 8,8 / 15,2 / 12,7 (18,4 / 10,2 / 20,1 / 15,8) |
 | Games | 9397 | 0.0717 / 0.0986 / 0.0499 / 0.0586 | 0.0608 / 0.0860 / 0.0423 / 0.0505 | 24,1 / 11,0 / 20,6 / 14,1 (31,9 / 21,3 / 26,6 / 22,0) |
 
-La mejora de D3 sigue el mismo orden que en el paper (CDs > Games > Toys > Instruments), pero en los 4 es entre un 69 y un 76 % de la del paper en HR@5. Comparación pareada con nuestro BIGRec (`../latentr3/analisis_pareado.py` → `resultados/latentr3/<dataset>/analisis_pareado.json`): en CDs y Games D3 gana con p < 1e-11 en HR@5 y HR@10; en Instruments casi solo reordena (HR@10: gana 10 filas y pierde 7, p = 0,63; NDCG@10 +0,0022, IC95 +0,0007; +0,0036).
+La mejora de D3 sigue el mismo orden que en el paper (CDs > Games > Toys > Instruments), pero en los 4 es entre un 69 y un 76 % de la del paper en HR@5. Comparación pareada con nuestro BIGRec (`../latentr3/analisis_pareado.py` → `resultados/latentr3/<dataset>/analisis_pareado.json`): en CDs y Games D3 gana con p < 1e-11 en HR@5 y HR@10, y en Toys con p = 1,5e-8 en HR@10 (gana 94 filas y pierde 31); en Instruments casi solo reordena (HR@10: gana 10 filas y pierde 7, p = 0,63; NDCG@10 +0,0022, IC95 +0,0007; +0,0036).
 
 Efecto de la decodificación, con el cálculo de la celda 12:
 
