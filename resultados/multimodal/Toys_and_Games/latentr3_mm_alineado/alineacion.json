@@ -1,0 +1,245 @@
+{
+ "C1": {
+  "aleatorio": {
+   "pérdida media por token": {
+    "imagen": 6.35774024631905,
+    "barajada": 6.356973905468337,
+    "sin marcador": 6.534393458986113
+   },
+   "comparaciones": {
+    "barajada − imagen": {
+     "filas": 567,
+     "media": -0.000766340850712664,
+     "IC95": [
+      -0.013370773949291821,
+      0.012640131644639768
+     ],
+     "fracción de filas > 0": 0.4991181657848324
+    },
+    "sin marcador − imagen": {
+     "filas": 567,
+     "media": 0.17665321266706335,
+     "IC95": [
+      0.16300529327580435,
+      0.19078729349522164
+     ],
+     "fracción de filas > 0": 0.8765432098765432
+    }
+   },
+   "recuperación": {
+    "ítems": 200,
+    "azar top-1": 0.005,
+    "azar top-10": 0.05,
+    "log p": {
+     "top-1": 0.005,
+     "top-10": 0.05,
+     "rango medio": 99.35
+    },
+    "PMI": {
+     "top-1": 0.005,
+     "top-10": 0.045,
+     "rango medio": 98.275
+    }
+   },
+   "C1": false
+  },
+  "alineado": {
+   "pérdida media por token": {
+    "imagen": 3.2331761634925815,
+    "barajada": 4.021573873458865,
+    "sin marcador": 6.534393458986113
+   },
+   "comparaciones": {
+    "barajada − imagen": {
+     "filas": 567,
+     "media": 0.788397709966283,
+     "IC95": [
+      0.7428694151657385,
+      0.8355133796214798
+     ],
+     "fracción de filas > 0": 0.9488536155202821
+    },
+    "sin marcador − imagen": {
+     "filas": 567,
+     "media": 3.301217295493531,
+     "IC95": [
+      3.2036862328341384,
+      3.3997189189355246
+     ],
+     "fracción de filas > 0": 1.0
+    }
+   },
+   "recuperación": {
+    "ítems": 200,
+    "azar top-1": 0.005,
+    "azar top-10": 0.05,
+    "log p": {
+     "top-1": 0.075,
+     "top-10": 0.25,
+     "rango medio": 70.085
+    },
+    "PMI": {
+     "top-1": 0.135,
+     "top-10": 0.505,
+     "rango medio": 37.62
+    }
+   },
+   "C1": true
+  }
+ },
+ "C2": {
+  "diagnóstico": {
+   "capas nuevas": {
+    "proyector.weight": {
+     "std": 0.042430441826581955,
+     "curtosis": 3.1318328380584717,
+     "máx |x|": 0.23828125,
+     "valor singular máx.": 23.84636116027832,
+     "valor singular mín.": 0.12666836380958557,
+     "borde MP sup. (aleatoria)": 3.1030638635027694,
+     "borde MP inf. (aleatoria)": 0.22278996164829715,
+     "valores singulares sobre el borde": 59
+    },
+    "proyector.bias": {
+     "std": 0.03262694180011749,
+     "curtosis": 3.136625051498413,
+     "máx |x|": 0.11474609375
+    },
+    "sin_imagen.weight": {
+     "std": 0.020029224455356598,
+     "curtosis": 3.1638307571411133,
+     "máx |x|": 0.078125
+    },
+    "attention.query.weight": {
+     "std": 0.020004918798804283,
+     "curtosis": 3.005476236343384,
+     "máx |x|": 0.1005859375,
+     "valor singular máx.": 1.5647388696670532,
+     "valor singular mín.": 0.0005823796964250505,
+     "borde MP sup. (aleatoria)": 1.5680589888922067,
+     "borde MP inf. (aleatoria)": 0.0,
+     "valores singulares sobre el borde": 0
+    },
+    "attention.query.bias": {
+     "std": 0.0,
+     "curtosis": NaN,
+     "máx |x|": 0.0
+    },
+    "attention.key.weight": {
+     "std": 0.019996019080281258,
+     "curtosis": 2.999068260192871,
+     "máx |x|": 0.10888671875,
+     "valor singular máx.": 1.5632171630859375,
+     "valor singular mín.": 0.0004977100761607289,
+     "borde MP sup. (aleatoria)": 1.567361396276661,
+     "borde MP inf. (aleatoria)": 0.0,
+     "valores singulares sobre el borde": 0
+    },
+    "attention.value.weight": {
+     "std": 0.019993526861071587,
+     "curtosis": 3.0001862049102783,
+     "máx |x|": 0.09814453125,
+     "valor singular máx.": 1.5572644472122192,
+     "valor singular mín.": 2.6481318855076097e-05,
+     "borde MP sup. (aleatoria)": 1.5671660469841535,
+     "borde MP inf. (aleatoria)": 0.0,
+     "valores singulares sobre el borde": 0
+    },
+    "attention.value.bias": {
+     "std": 0.0,
+     "curtosis": NaN,
+     "máx |x|": 0.0
+    }
+   },
+   "vectores": {
+    "norma media de los embeddings de token de texto": 1.0169110298156738,
+    "norma media de proyector(imagen)": 10.861847877502441,
+    "norma de la media de proyector(imagen)": 10.566229820251465,
+    "norma de sin_imagen": 0.7851594090461731,
+    "coseno medio entre imágenes proyectadas": 0.9454619884490967,
+    "coseno medio entre features SigLIP": 0.46923333406448364
+   }
+  },
+  "C2": true
+ },
+ "entrenamiento": {
+  "evaluaciones": [
+   {
+    "epoca": 0.9780564263322884,
+    "eval_loss": 3.745485782623291,
+    "eval_runtime": 2.5585
+   },
+   {
+    "epoca": 1.9780564263322884,
+    "eval_loss": 3.549513816833496,
+    "eval_runtime": 2.5381
+   },
+   {
+    "epoca": 2.978056426332288,
+    "eval_loss": 3.4512813091278076,
+    "eval_runtime": 2.5445
+   },
+   {
+    "epoca": 3.978056426332288,
+    "eval_loss": 3.3710336685180664,
+    "eval_runtime": 2.5435
+   },
+   {
+    "epoca": 4.978056426332288,
+    "eval_loss": 3.3210201263427734,
+    "eval_runtime": 2.5455
+   },
+   {
+    "epoca": 5.978056426332288,
+    "eval_loss": 3.2834696769714355,
+    "eval_runtime": 2.5438
+   },
+   {
+    "epoca": 6.978056426332288,
+    "eval_loss": 3.257418394088745,
+    "eval_runtime": 2.5415
+   },
+   {
+    "epoca": 7.978056426332288,
+    "eval_loss": 3.2485523223876953,
+    "eval_runtime": 2.5722
+   },
+   {
+    "epoca": 8.978056426332289,
+    "eval_loss": 3.2355237007141113,
+    "eval_runtime": 3.1023
+   },
+   {
+    "epoca": 9.978056426332289,
+    "eval_loss": 3.231623888015747,
+    "eval_runtime": 2.5361
+   },
+   {
+    "epoca": 10.978056426332289,
+    "eval_loss": 3.224693775177002,
+    "eval_runtime": 2.5351
+   },
+   {
+    "epoca": 11.978056426332289,
+    "eval_loss": 3.231353998184204,
+    "eval_runtime": 2.5416
+   }
+  ],
+  "mejor_eval_loss": 3.224693775177002,
+  "pasos_totales": 468,
+  "segundos_esta_sesion": 470.4038872718811,
+  "memoria_max_gb": 8.350231170654297,
+  "args_extra": {
+   "learning_rate": 0.002,
+   "num_train_epochs": 20,
+   "warmup_steps": 0,
+   "warmup_ratio": 0.03,
+   "lr_scheduler_type": "cosine",
+   "weight_decay": 0.0
+  },
+  "archivos": [
+   "alineacion_train.csv",
+   "alineacion_valid.csv"
+  ]
+ }
+}
