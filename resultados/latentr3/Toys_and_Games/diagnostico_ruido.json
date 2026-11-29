@@ -1,0 +1,68 @@
+{
+ "categoria": "Toys_and_Games",
+ "n_prompts": 48,
+ "num_generations": 8,
+ "seed": 0,
+ "norma_latente_mediana": 94.44675064086914,
+ "norma_token_prompt_mediana": 1.0059773921966553,
+ "recompensa_sin_ruido_media": -1.6705217361450195,
+ "desv_entre_prompts": 0.5263416171073914,
+ "sigma": {
+  "0.0": {
+   "norma_ruido_esperada": 0.0,
+   "desv_dentro_del_grupo": 0.0031751692295074463,
+   "con_ruido_menos_sin_ruido": -0.00027673193835653365,
+   "dentro_sobre_entre": 0.006032525561749935
+  },
+  "1.5": {
+   "norma_ruido_esperada": 58.78775382679627,
+   "desv_dentro_del_grupo": 0.0043443855829536915,
+   "con_ruido_menos_sin_ruido": -0.000806200027000159,
+   "dentro_sobre_entre": 0.00825392734259367
+  },
+  "15.0": {
+   "norma_ruido_esperada": 587.8775382679627,
+   "desv_dentro_del_grupo": 0.5613283514976501,
+   "con_ruido_menos_sin_ruido": -0.6927594542503357,
+   "dentro_sobre_entre": 1.0664715766906738
+  },
+  "150.0": {
+   "norma_ruido_esperada": 5878.775382679627,
+   "desv_dentro_del_grupo": 2.5634987354278564,
+   "con_ruido_menos_sin_ruido": -4.575125217437744,
+   "dentro_sobre_entre": 4.870408535003662
+  }
+ },
+ "ablacion": {
+  "latente nulo": {
+   "recompensa_media": -2.6056644916534424,
+   "diferencia_media": -0.9351428151130676
+  },
+  "embedding promedio del prompt": {
+   "recompensa_media": -2.5839996337890625,
+   "diferencia_media": -0.9134777188301086
+  },
+  "embedding crudo de <|Thought|>": {
+   "recompensa_media": -2.9601709842681885,
+   "diferencia_media": -1.2896493673324585
+  }
+ },
+ "checkpoints": {
+  "5e-5 checkpoint-400": {
+   "norma_latente_mediana": 96.4454116821289,
+   "recompensa_media": -1.672153353691101,
+   "recompensa_mediana": -1.5585894584655762,
+   "prompts_peores_que_sft": 20,
+   "ppl_max": 3.33358097076416
+  },
+  "5e-5 checkpoint-1000": {
+   "norma_latente_mediana": 167.4751968383789,
+   "recompensa_media": -4964.53955078125,
+   "recompensa_mediana": -48.669517517089844,
+   "prompts_peores_que_sft": 34,
+   "ppl_max": 71531.2578125
+  }
+ },
+ "segundos": 23.463746547698975,
+ "memoria_max_gb": 3.397489547729492
+}
