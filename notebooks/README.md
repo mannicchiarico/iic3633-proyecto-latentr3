@@ -129,3 +129,11 @@ Son las cifras de la Tabla 3 del paper (App. A), salvo CDs test: el paper report
 - **Fuentes externas:** el código oficial de cada modelo se clona en la raíz del repositorio (ignorado por git), con el commit fijado; ver [Fuentes externas](../README.md#fuentes-externas). Cada `.py` verifica el sha256 de los archivos que carga antes de importarlos y se detiene si no corresponden al commit.
 - **Celdas:** en todos los README las celdas se numeran desde 0 (posición en el JSON del notebook).
 - Los notebooks de los baselines tradicionales no escriben archivos. BIGRec escribe checkpoints y predicciones en `checkpoints/bigrec/`, y LatentR3 en `checkpoints/latentr3/` (ver sus README).
+
+## Diversidad y sesgo de popularidad (LLM)
+
+`diversidad.ipynb` (código en `diversidad.py`) calcula, desde los `final_result.json` de `resultados/`, la cobertura del catálogo, el Gini y la entropía de la exposición, la popularidad media y la fracción de cola larga de los top-5 y top-10, y la concentración del top-1, por dataset y modelo LLM. Todo es por título, como HR y NDCG; la popularidad es la de `multimodal/sasrec_mm.py` (usuarios distintos en `train`; cola larga ≤ 5). Solo CPU, ~1 min:
+
+Se corre desde `notebooks/` como los demás notebooks; también `python notebooks/diversidad.py` desde la raíz (sin output de respaldo). Escribe `resultados/diversidad/llm.json`. Al agregar predicciones nuevas a `resultados/` (p. ej. LatentR3-SFT + SigLIP alineado), volver a correr el notebook, que las incluye solas.
+
+Los baselines tradicionales no guardan su top-10, así que no tienen estas métricas (habría que volver a correr la mejor combinación guardándolo).
