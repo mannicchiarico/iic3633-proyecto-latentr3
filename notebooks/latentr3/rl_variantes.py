@@ -6,7 +6,14 @@ En nuestro entorno el RL publicado colapsa (lr 5e-4, 1e-4, 5e-5) o no cambia nad
   casi no cambia la recompensa. Se elige con un barrido (`lr3.diagnosticar_ruido`).
 - `ventaja="grupo"`: ventaja s^k − s^1 contra la muestra sin ruido del mismo prompt, en vez del promedio del batch
   (Eq. 7), que mide la dificultad del prompt. Con perturbaciones gaussianas es un estimador de gradiente tipo
-  "evolution strategies" (Salimans et al. 2017, arXiv 1703.03864).
+  "evolution strategies" (Salimans et al. 2017, arXiv 1703.03864). Resultado (B, 2026-11-28): estas ventajas no suman
+  cero, y con σ = 8 el ruido casi siempre baja la recompensa, así que casi todas son negativas y el RL desaprende el
+  título objetivo (Eq. 8 con el título fijo).
+- `ventaja="grupo_centrada"`: s^k − promedio de las 8 muestras del mismo prompt (línea base por grupo de GRPO,
+  arXiv 2402.03300). Suma cero en cada prompt, así que no hay empuje neto contra el título; la muestra sin ruido entra
+  en el promedio. Corrige el sesgo de "grupo" sin quitar el empuje sin freno de las ventajas negativas (causa 2).
+- `recompensa="logppl"`: −log PPL (log-prob medio por token del título) en vez de −PPL (Eq. 6). Ordena igual las
+  muestras, pero no amplifica exponencialmente a los prompts difíciles; aísla el papel de la PPL en la ventaja.
 - `solo_positiva`: A = max(A, 0). Quita el empuje sin freno del log-prob del título objetivo hacia −∞ (Eq. 8 con el
   título fijo, sin clip activo ni KL); equivale a imitar las mejores muestras (reward-weighted regression, Peters y
   Schaal 2007).
@@ -33,9 +40,13 @@ SALIDA = os.path.join(RAIZ, "checkpoints", "latentr3", CATEGORIA, "rl_variantes"
 RESULTADOS = os.path.join(RAIZ, "resultados", "latentr3", CATEGORIA, "rl_variantes")
 DIR_SFT = os.path.join(RAIZ, "checkpoints", "latentr3", CATEGORIA, "sft", "modelo")
 SIGMAS_BARRIDO = (0.0, 1.5, 3.0, 5.0, 8.0, 10.0, 15.0)
-PASOS_CORTOS = 400      # ~1,6 h con los 14,43 s por paso del RL completo de Toys
+PASOS_CORTOS = 400      # 67 min con los 9,82 s por paso medidos en B (2026-11-28)
 N_VALID = 256           # prompts fijos de valid para el monitor
 CADA = 100              # pasos entre mediciones del monitor
+# Corte temprano: se detiene si, en una medición, la recompensa media en valid cae más de `caida` respecto del paso 0
+# y al menos `frac_peor` de las filas quedan peor que el SFT. Con B habría cortado en el paso 200 (caída 0,765,
+# 245 de 256 filas peor), sin cortar en el 100 (caída 0,0008).
+CORTE = {"caida": 0.05, "frac_peor": 2 / 3}
 
 
 # ---------- Precisión de LatentRATT ----------
@@ -87,12 +98,16 @@ def cargar_para_generar(fp32):
 
 # ---------- Trainer con las variantes ----------
 
-def trainer_variante(sigma=1.5, ventaja="batch", solo_positiva=False):
-    """NoiseGRPORecTrainer (copia parcheada) con σ, tipo de ventaja y recorte configurables.
+def trainer_variante(sigma=1.5, ventaja="batch", solo_positiva=False, recompensa="ppl"):
+    """NoiseGRPORecTrainer (copia parcheada) con σ, tipo de ventaja, recorte y recompensa configurables.
 
-    Con sigma=1.5, ventaja="batch" y solo_positiva=False es el trainer original (VR1 lo comprueba).
+    recompensa="ppl" es la Eq. 6 (−PPL del título objetivo); "logppl" usa −log PPL = log-prob medio por token del
+    título. Las dos ordenan igual las muestras, pero −PPL es exponencial: los prompts difíciles (PPL alta) dan
+    recompensas y ventajas negativas mucho más grandes, y la normalización por la norma (Eq. 7) las hace dominar.
+    Con sigma=1.5, ventaja="batch", solo_positiva=False y recompensa="ppl" es el trainer original (VR1 lo comprueba).
     """
-    assert ventaja in ("batch", "grupo")
+    assert ventaja in ("batch", "grupo", "grupo_centrada")
+    assert recompensa in ("ppl", "logppl")
 
     class NoiseGRPORecTrainerVariante(lr3.NoiseGRPORecTrainer):
         def _puntuar_grupo(self, prompt_inputs, device):
@@ -121,8 +136,11 @@ def trainer_variante(sigma=1.5, ventaja="batch", solo_positiva=False):
                     self.ref_model, prompt_completion_ids, original_embeds, prompt_completion_mask, logits_to_keep)
             rewards_per_func = torch.zeros(len(prompt_ids), len(self.reward_funcs), device=device)
             for i in range(len(self.reward_funcs)):
-                rewards_per_func[:, i] = -(-old_per_token_logps.clone().sum(dim=-1) / labels_length).exp().to(
-                    torch.float32)
+                logp_medio = old_per_token_logps.clone().sum(dim=-1) / labels_length
+                if recompensa == "ppl":   # Eq. 6, como los autores (L196-198)
+                    rewards_per_func[:, i] = -(-logp_medio).exp().to(torch.float32)
+                else:                     # −log PPL
+                    rewards_per_func[:, i] = logp_medio.to(torch.float32)
             return {"prompt_ids": prompt_ids, "prompt_mask": prompt_mask, "completion_ids": completion_ids,
                     "completion_mask": completion_mask, "old_per_token_logps": old_per_token_logps,
                     "ref_per_token_logps": ref_per_token_logps, "original_embeds": original_embeds,
@@ -146,8 +164,10 @@ def trainer_variante(sigma=1.5, ventaja="batch", solo_positiva=False):
                 xx = temp_rewards[:, 0].unsqueeze(1).expand_as(temp_rewards).reshape(-1)
                 xx = lr3.swap_adjacent_blocks(xx, n)
                 advantages = rewards - xx.mean()
-            else:                    # contra la muestra sin ruido del mismo prompt (s^1)
+            elif ventaja == "grupo":   # contra la muestra sin ruido del mismo prompt (s^1)
                 advantages = (temp_rewards - temp_rewards[:, :1]).reshape(-1)
+            else:                      # contra el promedio del grupo del mismo prompt (suma cero por prompt)
+                advantages = (temp_rewards - temp_rewards.mean(dim=1, keepdim=True)).reshape(-1)
             advantages = advantages / (torch.norm(advantages) + 1e-6)   # misma normalización (Eq. 7)
             if solo_positiva:
                 advantages = advantages.clamp(min=0)
@@ -202,20 +222,39 @@ def _resumen_valid(r, referencia=None):
     return salida
 
 
-def monitor(tokenizer, filas, ruta_json, cada=CADA, pasos_max=None):
+def _debe_cortar(medicion, inicial, n_filas, corte):
+    """Regla de CORTE: caída de la media respecto del paso 0 mayor que `caida` y fracción de filas peor ≥ `frac_peor`."""
+    return (corte is not None and inicial["media"] - medicion["media"] > corte["caida"]
+            and medicion["filas_peor_que_sft"] >= corte["frac_peor"] * n_filas)
+
+
+def monitor(tokenizer, filas, ruta_json, cada=CADA, pasos_max=None, corte=None, retomar=False):
     """Callback: mide la recompensa en valid al empezar y cada `cada` pasos, la escribe en `ruta_json` y, con
     pasos_max, corta el entrenamiento ahí. El calendario de lr sigue siendo el de la época completa (warmup 200 y
-    coseno sobre todos los pasos), así que los primeros pasos son los mismos que en una corrida completa."""
+    coseno sobre todos los pasos), así que los primeros pasos son los mismos que en una corrida completa.
+
+    Con `corte` (p. ej. CORTE) también se detiene antes si la recompensa cae (`_debe_cortar`); el paso queda en
+    `cortado_en_paso`. La recompensa por fila del paso 0 se guarda junto a `ruta_json` (`referencia_valid.npy`); con
+    retomar=True (hay un checkpoint) se cargan el historial y esa referencia, para comparar contra el SFT y no contra
+    el checkpoint."""
     from transformers import TrainerCallback
+    ruta_ref = os.path.join(os.path.dirname(ruta_json), "referencia_valid.npy")
 
     class MonitorValid(TrainerCallback):
         def __init__(self):
             self.historial, self.referencia, self.inicio = [], None, time.time()
+            self.cortado_en_paso = None
+            if retomar and os.path.isfile(ruta_json) and os.path.isfile(ruta_ref):
+                with open(ruta_json) as f:
+                    self.historial = json.load(f)
+                self.referencia = np.load(ruta_ref)
 
         def _medir(self, paso, modelo):
             r = recompensa_valid(modelo, tokenizer, filas)
             if self.referencia is None:
                 self.referencia = r
+                os.makedirs(os.path.dirname(ruta_ref), exist_ok=True)
+                np.save(ruta_ref, r)
             self.historial.append({"paso": paso, "segundos": time.time() - self.inicio,
                                    **_resumen_valid(r, self.referencia)})
             os.makedirs(os.path.dirname(ruta_json), exist_ok=True)
@@ -230,29 +269,64 @@ def monitor(tokenizer, filas, ruta_json, cada=CADA, pasos_max=None):
         def on_step_end(self, args, state, control, model=None, **kwargs):
             if state.global_step % cada == 0:
                 self._medir(state.global_step, model)
+                if _debe_cortar(self.historial[-1], self.historial[0], len(filas), corte):
+                    self.cortado_en_paso = state.global_step
+                    print(f"[monitor] corte temprano en el paso {state.global_step}: la recompensa en valid cayó")
+                    control.should_training_stop = True
             if pasos_max is not None and state.global_step >= pasos_max:
                 control.should_training_stop = True
 
     return MonitorValid()
 
 
+def _parchar_barra_notebook():
+    """Evita un error de la barra de progreso de transformers 4.51.3 en Jupyter (utils/notebook.py L155-188).
+
+    Si el monitor corta el entrenamiento 2 pasos después de empezar la sesión (la prueba rápida, pasos=2),
+    on_train_end llama a update() con value igual al valor inicial de la barra. average_time_per_item queda en None,
+    pero predicted_remaining conserva el valor del paso anterior, y update_bar divide por None (TypeError) después de
+    entrenar y antes de guardar el modelo. Solo cambia la etiqueta de la barra.
+    """
+    from transformers.utils import notebook
+    original = notebook.NotebookProgressBar.update_bar
+    if getattr(original, "parcheado", False):
+        return
+
+    def update_bar(self, value, comment=None):
+        if getattr(self, "average_time_per_item", None) is None:   # no existe antes del primer update
+            self.predicted_remaining = None
+        return original(self, value, comment)
+
+    update_bar.parcheado = True
+    notebook.NotebookProgressBar.update_bar = update_bar
+
+
 # ---------- Corridas ----------
 
 def correr_variante(nombre, base, sigma, ventaja, solo_positiva, fp32, lr=lr3.LR_RL, num_iterations=1,
-                    pasos=PASOS_CORTOS, dir_sft=DIR_SFT, salida_base=SALIDA, n_valid=N_VALID):
+                    pasos=PASOS_CORTOS, dir_sft=DIR_SFT, salida_base=SALIDA, n_valid=N_VALID, corte=None,
+                    recompensa="ppl"):
     """RL corto de una variante desde el SFT de texto. Escribe en <salida_base>/<nombre>/ (modelo, entrenamiento.json,
-    monitor.json y configuracion.json); se salta si ya terminó."""
+    monitor.json y configuracion.json); se salta si ya terminó. Con corte (p. ej. CORTE) se detiene antes si la
+    recompensa en valid cae; el modelo guardado es el del paso del corte."""
     salida = os.path.join(salida_base, nombre)
+    if lr3.entrenado(salida):
+        print(f"{nombre}: ya terminó; se salta.")
+        with open(os.path.join(salida, "entrenamiento.json")) as f:
+            return json.load(f)
     tok = lr3.para_generar(lr3.tokenizer_con_latente(dir_sft))
     filas = filas_valid(base, tok, n_valid)
+    _parchar_barra_notebook()
+    retomar = lr3._ultimo_checkpoint(os.path.join(salida, "trainer")) is not None
+    mon = monitor(tok, filas, os.path.join(salida, "monitor.json"), pasos_max=pasos, corte=corte, retomar=retomar)
     registro = lr3.entrenar_rl(
         CATEGORIA, base, salida, dir_sft, lr=lr, cargar_modelo=lambda d: modelo_rl(d, fp32),
-        clase_trainer=trainer_variante(sigma, ventaja, solo_positiva),
-        config_extra={"num_iterations": num_iterations},
-        callbacks=[monitor(tok, filas, os.path.join(salida, "monitor.json"), pasos_max=pasos)],
-        **lr3.CONFIG_RL)
-    configuracion = {"sigma": sigma, "ventaja": ventaja, "solo_positiva": solo_positiva, "fp32": fp32, "lr": lr,
-                     "num_iterations": num_iterations, "pasos_max": pasos}
+        clase_trainer=trainer_variante(sigma, ventaja, solo_positiva, recompensa),
+        config_extra={"num_iterations": num_iterations}, callbacks=[mon], **lr3.CONFIG_RL)
+    configuracion = {"sigma": sigma, "ventaja": ventaja, "solo_positiva": solo_positiva, "recompensa": recompensa,
+                     "fp32": fp32, "lr": lr,
+                     "num_iterations": num_iterations, "pasos_max": pasos, "corte": corte,
+                     "cortado_en_paso": mon.cortado_en_paso}
     with open(os.path.join(salida, "configuracion.json"), "w") as f:
         json.dump(configuracion, f, indent=1)
     return registro
@@ -288,12 +362,14 @@ def elegir_sigma(diagnostico, factor=10.0):
 # ---------- Verificaciones sin GPU ----------
 
 def verificar(base, tokenizer, salida_tmp):
-    """VR1–VR5 en CPU, con un LatentModel diminuto y 2 filas reales de train (como lr3.verificar_p3).
+    """VR1–VR8 en CPU, con un LatentModel diminuto y 2 filas reales de train (como lr3.verificar_p3).
 
     VR1: con σ 1,5, ventaja por batch y sin recorte, la variante da el mismo ruido, recompensas y ventajas que el
     trainer original. VR2: la ventaja "grupo" es (s − s^1)/‖·‖. VR3: solo_positiva deja A ≥ 0. VR4: LatentRATT en fp32
     funciona con el LLM en bf16 y conserva pasos de 1e-5 que en bf16 se pierden. VR5: el monitor da para la fila 0 la
-    misma recompensa que el trainer.
+    misma recompensa que el trainer. VR6: la ventaja "grupo_centrada" es (s − promedio del grupo)/‖·‖ y suma cero en
+    cada prompt. VR7: la regla de corte no corta B en el paso 100 y sí en el 200. VR8: con recompensa="logppl" la
+    ventaja se calcula sobre el log-prob medio del título.
     """
     lr3._reiniciar_accelerate()
     try:
@@ -340,6 +416,33 @@ def _verificar(base, tokenizer, salida_tmp):
     obtenida = torch.cat([s["advantages"] for s in g])
     assert torch.allclose(obtenida, esperada, atol=1e-5) and torch.all(obtenida.view(-1, n)[:, 0] == 0)
     salida["VR2 ventaja por grupo: dif. máx."] = float((obtenida - esperada).abs().max())
+    # VR6
+    c = puntuar(_trainer_diminuto(trainer_variante(1.5, "grupo_centrada", False), modelo, tok, datos, salida_tmp))
+    S = torch.cat([-(-s["old_per_token_logps"].sum(-1) / s["completion_ids"].size(1)).exp() for s in c]).view(-1, n)
+    esperada = (S - S.mean(dim=1, keepdim=True)).reshape(-1)
+    esperada = esperada / (torch.norm(esperada) + 1e-6)
+    obtenida = torch.cat([s["advantages"] for s in c])
+    suma = obtenida.view(-1, n).sum(dim=1).abs().max()
+    assert torch.allclose(obtenida, esperada, atol=1e-5) and suma < 1e-4   # float32 con recompensas ~1e5 en el diminuto
+    salida["VR6 ventaja centrada: dif. máx. / suma por prompt"] = [float((obtenida - esperada).abs().max()),
+                                                                   float(suma)]
+    # VR8: recompensa −log PPL (con ventaja centrada, para comparar sin la línea base entre prompts)
+    q = puntuar(_trainer_diminuto(trainer_variante(1.5, "grupo_centrada", False, "logppl"), modelo, tok, datos,
+                                  salida_tmp))
+    L = torch.cat([s["old_per_token_logps"].sum(-1) / s["completion_ids"].size(1) for s in q]).view(-1, n)
+    esperada = (L - L.mean(dim=1, keepdim=True)).reshape(-1)
+    esperada = esperada / (torch.norm(esperada) + 1e-6)
+    obtenida = torch.cat([s["advantages"] for s in q])
+    assert torch.allclose(obtenida, esperada, atol=1e-5)
+    assert torch.equal(torch.cat([s["noise"] for s in q]), torch.cat([s["noise"] for s in c]))   # mismo ruido que VR6
+    salida["VR8 recompensa −log PPL: dif. máx."] = float((obtenida - esperada).abs().max())
+    # VR7: regla de corte con las mediciones de B (pasos 100 y 200)
+    b0 = {"media": -1.9532224531285465}
+    b100 = {"media": -1.9540126048959792, "filas_peor_que_sft": 137}
+    b200 = {"media": -2.7177248653024435, "filas_peor_que_sft": 245}
+    salida["VR7 corte con B en pasos 100 / 200"] = [_debe_cortar(b100, b0, N_VALID, CORTE),
+                                                     _debe_cortar(b200, b0, N_VALID, CORTE)]
+    assert salida["VR7 corte con B en pasos 100 / 200"] == [False, True]
     # VR3
     p = puntuar(_trainer_diminuto(trainer_variante(1.5, "batch", True), modelo, tok, datos, salida_tmp))
     ventajas = torch.cat([s["advantages"] for s in p])

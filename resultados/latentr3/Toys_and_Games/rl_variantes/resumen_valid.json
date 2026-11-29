@@ -1,0 +1,16 @@
+{
+ "SFT de texto (referencia)": {
+  "media": -1.9526289734058082,
+  "mediana": -1.6630743145942688,
+  "ppl_max": 33.63142776489258,
+  "filas_mejor_que_sft": 0,
+  "filas_peor_que_sft": 0
+ },
+ "B_grupo": {
+  "media": -2.9923804439604282,
+  "mediana": -2.384842038154602,
+  "ppl_max": 46.342472076416016,
+  "filas_mejor_que_sft": 1,
+  "filas_peor_que_sft": 255
+ }
+}
