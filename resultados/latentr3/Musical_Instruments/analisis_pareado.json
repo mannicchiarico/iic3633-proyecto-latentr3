@@ -1,0 +1,41 @@
+{
+ "categoria": "Musical_Instruments",
+ "bootstrap": {
+  "muestras": 2000,
+  "semilla": 0
+ },
+ "pares": {
+  "BIGRec -> D3": {
+   "listas idénticas": 0,
+   "mismo conjunto de 10": 5724,
+   "mismo top-1": 3011,
+   "filas": 8313,
+   "@5": {
+    "HR BIGRec": 0.1014074341392999,
+    "HR D3": 0.10489594610850475,
+    "filas que gana": 101,
+    "filas que pierde": 72,
+    "McNemar exacto p": 0.032969756410882636,
+    "dif. NDCG": 0.003186905325365435,
+    "dif. NDCG IC95 bootstrap": [
+     0.0010129121086296952,
+     0.005347698962545284
+    ]
+   },
+   "@10": {
+    "HR BIGRec": 0.1231805605677854,
+    "HR D3": 0.12354144111632383,
+    "filas que gana": 10,
+    "filas que pierde": 7,
+    "McNemar exacto p": 0.629058837890625,
+    "dif. NDCG": 0.002210824988607126,
+    "dif. NDCG IC95 bootstrap": [
+     0.000737463650788319,
+     0.0036319132219842956
+    ]
+   }
+  }
+ },
+ "recompensa RL": null,
+ "pesos SFT -> RL": null
+}
