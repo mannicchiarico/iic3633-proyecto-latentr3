@@ -2,7 +2,7 @@
 
 Primer paso de la versión multimodal del proyecto: medir qué ítems tienen imagen, representar las imágenes de Toys con un codificador visual preentrenado y comparar un baseline secuencial con y sin esas features. Es la base sobre la que se mediría el aporte de las imágenes a LatentR3.
 
-**Estado:** `multimodal.ipynb` corrido en Colab por el compañero M (2026-11-25; resultados importados a `resultados/multimodal/` el 2026-11-27). Corre en Colab ([`../../colab/README.md`](../../colab/README.md)) o en local. **LatentR3-SFT + SigLIP** (`latentr3_mm.ipynb`, al final de este README): implementado y verificado en CPU el 2026-11-28; falta correrlo en la GPU.
+**Estado:** `multimodal.ipynb` corrido en Colab por el compañero M (2026-11-25; resultados importados a `resultados/multimodal/` el 2026-11-27). Corre en Colab ([`../../colab/README.md`](../../colab/README.md)) o en local. **LatentR3-SFT + SigLIP** (`latentr3_mm.ipynb`, al final de este README): SFT, evaluación y ablación sin imágenes corridos en la GPU el 2026-11-28. El modelo no usa las imágenes (ver [Resultados](#resultados-1)). El RL multimodal no se corrió. **Alineación del proyector** (`latentr3_mm_alineado.ipynb`, al final): corrida el 2026-11-28 hasta las pruebas en `valid`. La alineación funciona, pero el modelo del SFT tampoco usa las imágenes; faltan las evaluaciones en test.
 
 ## Fuente y versión
 
@@ -135,15 +135,136 @@ Largos de los splits completos con los marcadores (medidos fuera del notebook): 
 1. Entorno `.venv-rocm` o `.venv-cuda`. Directorio de trabajo: `notebooks/multimodal/`. Hacen falta `checkpoints/multimodal/Toys_and_Games/siglip.npz` (se verifica su sha256), `repo_latentr3/` en el commit `c558b44` y Qwen2.5-1.5B en la caché de Hugging Face.
 2. Correr las celdas 2–3 (entorno) y 5 (verificaciones, segundos).
 3. Celda 7 (opcional): prueba rápida con 1024 filas, evaluación de 100 filas normal y sin imágenes, y 2 pasos de RL; ya corrida (VM5). Escribe en `checkpoints/latentr3_mm/Toys_and_Games/_prueba/` y lo borra al final.
-4. Celda 9: SFT, ~6,8–7,2 h (estimado). El extremo bajo escala las 6,73 h del SFT de texto por la razón entre las pruebas rápidas (19,665 frente a 19,367 s por paso); el alto, por tokens por fila (167,33 frente a 155,92). GPU ~9–10 GB asignados (13,7 reservados en la prueba); RAM ~11 GB.
-5. Celdas 11 y 12: evaluación normal y ablación, ~0,75 h cada una (estimado: 6738 filas × ~0,40 s medidos en la prueba).
+4. Celda 9: SFT, 6,78 h medidas (24399 s; 18,94 s por paso). GPU 9,05 GB asignados (14,59 reservados); RAM ~11 GB.
+5. Celdas 11 y 12: evaluación normal y ablación, 2505 y 2517 s medidos (~0,37 s por fila), 9,64 GB.
 6. Celda 14: métricas verificadas con `calc.py`, comparación pareada con el only SFT de texto, BIGRec y D3, y grupos por popularidad y por imagen en el historial. También copia los resultados a `resultados/`.
-7. Celda 16 (opcional): RL con `CORRER_RL = True`, ~7,5–11 h más ~1,5 h de evaluación (estimado e incierto: solo se midieron 2 pasos). El extremo bajo es 1684 pasos × 16,1 s; el alto escala las 6,77 h del RL de texto por la razón entre las pruebas rápidas (16,1 frente a 9,8 s por paso).
+7. Celda 16: diagnóstico del proyector (~1 s en CPU) y evaluación de D3 + SFT + SigLIP (el mismo modelo con `length_penalty` 0), ~42 min y ~9,6 GB de GPU (estimado con las celdas 11 y 12). Solo necesita las celdas 2–3. Escribe `sft/predicciones/test_d3/` y `analisis_d3.json`.
+8. Celda 18 (opcional): RL con `CORRER_RL = True`, ~7,5–11 h más ~1,5 h de evaluación (estimado e incierto: solo se midieron 2 pasos). El extremo bajo es 1684 pasos × 16,1 s; el alto escala las 6,77 h del RL de texto por la razón entre las pruebas rápidas (16,1 frente a 9,8 s por paso).
 
 Retomar: volver a correr la celda. El SFT y el RL continúan desde su último checkpoint, y las evaluaciones se saltan las partes ya escritas.
+
+### Resultados
+
+Test de Toys (6738 filas, 0 títulos fuera del catálogo), celda 14. "Sin imágenes" es el mismo modelo con todas las imágenes reemplazadas por `sin_imagen`.
+
+| Modelo | HR@5 | HR@10 | NDCG@5 | NDCG@10 |
+|---|---|---|---|---|
+| SFT + SigLIP | 0.0797 | 0.1075 | 0.0584 | 0.0674 |
+| SFT + SigLIP, sin imágenes | 0.0800 | 0.1077 | 0.0587 | 0.0677 |
+| LatentR3 only SFT (texto) | 0.0760 | 0.1067 | 0.0561 | 0.0660 |
+| BIGRec | 0.0770 | 0.1060 | 0.0563 | 0.0657 |
+| D3 | 0.0873 | 0.1153 | 0.0649 | 0.0740 |
+
+- **El modelo no usa las imágenes.** Con y sin imágenes, el HR@10 difiere en 18 filas (8 a favor y 10 en contra; McNemar p = 0,81), y el IC95 de la diferencia de NDCG@10 incluye el 0. Tampoco cambia ningún grupo (cola larga, historial con o sin imagen). La loss de `valid` es la del SFT de texto hasta el cuarto decimal (0,5729).
+- **Frente al SFT de texto**, la ventaja es chica: solo es significativa en @5 (p = 0,057 con imágenes y 0,040 sin ellas) y no en @10. Como la ablación la tiene igual, no viene de lo visual. Puede venir de los marcadores extra del prompt, del vector `sin_imagen` o de la variación entre corridas; con una semilla no se puede separar.
+- **No supera a D3,** que gana de forma significativa (HR@10: 164 filas a favor y 111 en contra, p = 0,0017). Esa ventaja viene de la decodificación de D3 (`length_penalty` 0), no del modelo. La comparación justa es D3 + SFT + SigLIP, en la celda 16, que todavía no se corre.
+- **Por qué el modelo ignora las imágenes:** el proyector quedó con pesos estadísticamente iguales a los de su inicialización aleatoria. Su std es 0,02005, la curtosis es la de una gaussiana y los valores singulares quedan dentro del rango de una matriz aleatoria. El bias sí se movió, así que recibió gradiente, pero muy poco. Las imágenes entran como una proyección al azar de SigLIP, y el modelo usa los títulos.
+
+El detalle (pareado, grupos) está en `analisis.json`, y el diagnóstico en `mm.diagnosticar_proyector`.
 
 ### Dónde quedan los resultados
 
 - **Local (no versionado):** `checkpoints/latentr3_mm/Toys_and_Games/`, con `sft/modelo/`, `sft/entrenamiento.json`, `sft/predicciones/test/` y `sft/predicciones/test_sin_imagenes/` (y, si se corre el RL, `rl_1e-5/`).
 - **Versionado** (lo copia la celda 14): `resultados/multimodal/Toys_and_Games/latentr3_mm/`, con `entrenamiento.json`, `predicciones/{test,test_sin_imagenes}/` (`final_result.json` y `registro.json`) y `analisis.json`.
+
+## Alineación del proyector (`latentr3_mm_alineado.ipynb`)
+
+En `latentr3_mm.ipynb` el proyector quedó con pesos aleatorios y el modelo no usa las imágenes. Este notebook agrega una etapa antes del SFT, como la etapa 1 de LLaVA: con el LLM congelado, se entrena solo el proyector para que el LLM escriba el título de un ítem a partir de su imagen. Después va el mismo SFT, sin cambios, con el proyector inicializado desde esa etapa. Es una extensión propia, no es parte del paper.
+
+**Estado:** corrido el 2026-11-28 hasta las pruebas en `valid` (ver [Resultados](#resultados-2)). Faltan las evaluaciones en test y el análisis final.
+
+### Método
+
+- **Datos:** los 5669 ítems con imagen que aparecen en `train`, en el historial o como objetivo. Se dividen por ítem en 5102 para entrenar y 567 para validar, con semilla 42. No se usan interacciones ni los 29 ítems con imagen que solo aparecen en `valid` o `test`.
+- **Tarea:** `Here is a photo of one of the toys and games: <|image_pad|>\nIts title is: ` → `"título"\n` + EOS, con la pérdida solo sobre el título.
+- **Qué se entrena:** solo el proyector lineal (1152 → 1536; 1,77 M parámetros). Qwen2.5-1.5B base queda congelado, sin token latente ni LatentRATT. `sin_imagen` se sigue aprendiendo en el SFT.
+- **Hiperparámetros:** los de la etapa 1 de LLaVA (lr 2e-3, batch 128, coseno, warmup 3 %, wd 0), con hasta 20 épocas y parada temprana por época, porque hay ~5100 pares en vez de 595K.
+- **SFT y evaluación:** los de `latentr3_mm.ipynb`, sin cambios.
+
+**Fuentes:**
+- LLaVA, §4.2 y App. C: https://arxiv.org/abs/2304.08485
+- LLaVA-1.5, Tabla 9: https://arxiv.org/abs/2310.03744
+- LLaRA, §4.3 y Tabla 3: https://arxiv.org/abs/2312.02445
+- CoLLM, §4.2 y Tabla 5: https://arxiv.org/abs/2310.19488
+
+Las decisiones, las cifras y las alternativas descartadas están en `docs/context/multimodal.md` §7.
+
+### Cómo saber si funcionó (fijado antes de correr)
+
+- **C1:** en los 567 ítems de validación, el título se predice mejor con su imagen que con la de otro ítem y que sin imagen, con IC95 pareado sobre 0. Además se mide una recuperación de 200 × 200 títulos. Se mide también para el proyector aleatorio, como control.
+- **C2:** el proyector tiene valores singulares fuera del rango de una matriz aleatoria (`diagnosticar_proyector`).
+- **C3:** después del SFT, quitar las imágenes empeora la pérdida de `valid` y las métricas de test (McNemar p < 0,05 en HR@10, o IC95 de NDCG@10 sobre 0).
+- **C4:** la mejora frente al texto y frente al SFT + SigLIP sin alinear solo se reporta.
+- **C5:** ¿la información visual pasa por el **token latente**? La imagen llega a la respuesta por dos vías: a través del latente (la pasada 1 calcula el latente con LatentRATT) y directamente (la pasada 2 atiende a los tokens de imagen). C5 quita las imágenes de una sola pasada y mide la pérdida de `valid`:
+  - C5a: con imágenes solo en la pasada 1, la pérdida baja frente a no tener imágenes;
+  - C5b: si el latente no ve las imágenes, la pérdida sube frente a lo normal.
+  - Se mide también en el modelo sin alinear, para ver cuánto aporta la alineación. En test es opcional.
+
+Hay una sola semilla. El SFT no corre si C1 o C2 fallan.
+
+Pruebas agregadas después, que no estaban fijadas antes de correr (2026-11-28):
+- **C3b** (después de C1 y C2, antes del SFT): en `valid`, cada ítem del historial lleva la imagen de otro ítem. Separa el uso de lo que muestra cada imagen ("barajada − normal") del efecto del vector común que comparten todas las imágenes proyectadas, que "sin imágenes" también quita.
+- **C1 con los pesos del SFT** (después de C3, C3b y C5): repite C1 con el LLM y el proyector del SFT, con Qwen base más el proyector del SFT y con M5. Dice si el LLM del SFT todavía sabe leer la imagen.
+
+### Verificaciones (celda 5, solo CPU)
+
+- **VA1:** los datos son los de arriba y la pérdida cubre solo el título.
+- **VA2:** solo el proyector recibe gradiente.
+- **VA3:** el proyector alineado llega intacto al SFT.
+- **VA4 y VA5:** las pérdidas de C1 y C3 coinciden con la del modelo.
+- **VA6:** la ablación por pasadas de C5 cambia solo la pasada indicada.
+- **Regresión:** VM1–VM4, VM6, V5 y V6 dan lo mismo que antes.
+
+Todas pasaron fuera del notebook el 2026-11-28 (22,3 s).
+
+- **VA8** (al inicio de la celda de C1 con los pesos del SFT): un checkpoint del SFT carga en el modelo de una sola pasada sin perder tensores y da los mismos logits (diferencia 4,8e-7); copiar el proyector del SFT a un modelo base no toca ningún otro tensor. Pasó el 2026-11-28.
+
+### Cómo correrlo
+
+Desde `notebooks/multimodal/`. La GPU tiene que estar libre: no correrlo junto con otro entrenamiento o evaluación. Las duraciones medidas lo dicen; las demás son estimadas:
+1. «Entorno y configuración» y «Verificaciones sin GPU» (~30 s).
+2. «Prueba rápida en la GPU (VA7)» (~10–15 min). Mide tiempo y memoria, comprueba que `perdida_valid` reproduce la `eval_loss` de Trainer y prueba las variantes de C5.
+3. «Alineación (A1)»: medido, 7,8 min. Con micro-batch 32 se quedó sin memoria; ahora usa 16 con acumulación 8 (mismo batch de 128), con 8,35 GB asignados.
+4. «C1 y C2: ¿funcionó la alineación?» (~5 min). Escribe `alineacion.json`.
+5. «C3b: imágenes barajadas». Antes del SFT mide M5 (~10 min); después del SFT, volver a correrla para medir el modelo alineado.
+6. «SFT con el proyector alineado»: medido, 6,59 h. Solo corre si pasan C1 y C2 (o con `FORZAR_SFT = True`).
+7. «C3 y C5 en `valid`»: ~26 min, también para el modelo sin alinear como referencia.
+8. «C1 con los pesos del SFT»: ~6–7 min (3 modelos). Escribe `c1_sft.json`.
+9. «Evaluación en test»: normal y sin imágenes (~42 min cada una).
+10. «C5 en test (opcional)», con `EVALUAR_C5_TEST = True` (~42 min por variante). Por los resultados en `valid`, ya no se recomienda.
+11. «C3 en test, C4 y diagnóstico»: C3 en test, C4, C5 en test (si se corrió) y diagnóstico del proyector después del SFT (CPU, ~1 min).
+
+### Resultados
+
+Toys, una semilla, 2026-11-28. Las cifras completas están en `docs/context/multimodal.md` §7.7–§7.9.
+
+**Alineación:** funciona. En los 567 ítems de validación, la pérdida del título por token es 3,233 con la imagen del ítem, 4,022 con la de otro ítem y 6,534 sin imagen. La imagen propia gana en el 94,9 % de los ítems. En la recuperación de 200 × 200 títulos, el título correcto queda entre los 10 primeros en el 50,5 % de los casos (azar: 5 %). El proyector tiene 59 valores singulares sobre el borde de una matriz aleatoria.
+
+**SFT con el proyector alineado:** mejor `eval_loss` 0,5747 (época 2), frente a 0,5729 del SFT + SigLIP sin alinear. Con una semilla, la diferencia no permite concluir nada. El proyector cambió solo un 3 % en el SFT y sigue alineado.
+
+**¿Usa las imágenes?** No. En `valid`:
+
+| Prueba | SFT alineado | Sin alinear |
+|---|---|---|
+| Quitar las imágenes (C3) | +0,0001, IC95 incluye 0 | −0,00004, IC95 incluye 0 |
+| Barajar las imágenes (C3b) | +0,00002, IC95 incluye 0 | −0,00004, IC95 incluye 0 |
+| Imágenes solo en el token latente o solo en la vía directa (C5) | sin efecto | sin efecto |
+
+**¿Por qué?** C1 con los pesos del SFT:
+
+| Modelo | Pérdida: imagen propia / de otro ítem | Recuperación top-10 | ¿Lee la imagen? |
+|---|---|---|---|
+| Qwen base + proyector alineado | 3,233 / 4,022 | 50,5 % | sí |
+| Qwen base + proyector del SFT | 3,234 / 3,993 | 48,0 % | sí |
+| LLM y proyector del SFT | 1,684 / 1,685 | 5,0 % (azar) | no |
+| SFT sin alinear (control) | 1,394 / 1,395 | 5,5 % | no |
+
+El proyector del SFT sigue funcionando con Qwen base, pero el LLM después del SFT ya no distingue la imagen de un ítem de la de otro: el SFT le quitó la capacidad de leer la imagen. Nuestra lectura, sin medirla: en el SFT nada obliga a conservarla, porque el título de cada ítem ya está en el prompt justo antes de su imagen. Para que el modelo use las imágenes haría falta presión durante el SFT, por ejemplo quitar el título de una parte de los ítems del historial.
+
+Faltan las evaluaciones en test (C3 en test y C4).
+
+### Dónde quedan los resultados
+
+- **Local (no versionado):** `checkpoints/latentr3_mm_alineado/Toys_and_Games/`, con `alineacion/` (CSV de ítems, `modelo/`, `entrenamiento.json`) y `sft/` (igual que en `latentr3_mm`).
+- **Versionado:** `resultados/multimodal/Toys_and_Games/latentr3_mm_alineado/`, con `alineacion.json`, `alineacion_valid.csv`, `c3b_valid_m5.json`, `c3b_valid_alineado.json`, `c3_valid.json`, `c5_valid.json`, `c1_sft.json`, `analisis.json`, `entrenamiento_alineacion.json`, `entrenamiento.json` y `predicciones/{test,test_sin_imagenes}/`.
 
