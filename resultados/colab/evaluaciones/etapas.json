@@ -5,5 +5,110 @@
   "segundos": 6273.0,
   "estado": "ok",
   "pico_memoria_gib": 9.401
+ },
+ {
+  "etapa": "Toys_and_Games bigrec_t4 (validación)",
+  "inicio": "2026-11-27T00:49:42",
+  "segundos": 0.0,
+  "estado": "ok",
+  "pico_memoria_gib": 0.0
+ },
+ {
+  "etapa": "Video_Games bigrec",
+  "inicio": "2026-11-27T00:49:47",
+  "segundos": 278.0,
+  "estado": "error",
+  "pico_memoria_gib": 8.388
+ },
+ {
+  "etapa": "Toys_and_Games bigrec_t4 (validación)",
+  "inicio": "2026-11-27T06:34:20",
+  "segundos": 0.0,
+  "estado": "ok",
+  "pico_memoria_gib": 0.0
+ },
+ {
+  "etapa": "Toys_and_Games bigrec_t4 (validación)",
+  "inicio": "2026-11-27T18:55:47",
+  "segundos": 0.0,
+  "estado": "ok",
+  "pico_memoria_gib": 0.0
+ },
+ {
+  "etapa": "Video_Games bigrec",
+  "inicio": "2026-11-27T18:55:51",
+  "segundos": 4136.5,
+  "estado": "ok",
+  "pico_memoria_gib": 9.25
+ },
+ {
+  "etapa": "Video_Games d3",
+  "inicio": "2026-11-27T20:04:48",
+  "segundos": 7107.2,
+  "estado": "ok",
+  "pico_memoria_gib": 9.25
+ },
+ {
+  "etapa": "Musical_Instruments bigrec",
+  "inicio": "2026-11-27T22:03:15",
+  "segundos": 9785.0,
+  "estado": "ok",
+  "pico_memoria_gib": 11.154
+ },
+ {
+  "etapa": "Musical_Instruments d3",
+  "inicio": "2026-11-28T00:46:20",
+  "segundos": 9713.2,
+  "estado": "ok",
+  "pico_memoria_gib": 11.154
+ },
+ {
+  "etapa": "Toys_and_Games bigrec_t4 (validación)",
+  "inicio": "2026-11-28T16:00:08",
+  "segundos": 0.0,
+  "estado": "ok",
+  "pico_memoria_gib": 0.0
+ },
+ {
+  "etapa": "Video_Games bigrec",
+  "inicio": "2026-11-28T16:00:13",
+  "segundos": 0.0,
+  "estado": "ok",
+  "pico_memoria_gib": 0.0
+ },
+ {
+  "etapa": "Video_Games d3",
+  "inicio": "2026-11-28T16:00:13",
+  "segundos": 0.0,
+  "estado": "ok",
+  "pico_memoria_gib": 0.0
+ },
+ {
+  "etapa": "Musical_Instruments bigrec",
+  "inicio": "2026-11-28T16:00:13",
+  "segundos": 0.0,
+  "estado": "ok",
+  "pico_memoria_gib": 0.0
+ },
+ {
+  "etapa": "Musical_Instruments d3",
+  "inicio": "2026-11-28T16:00:13",
+  "segundos": 0.0,
+  "estado": "ok",
+  "pico_memoria_gib": 0.0
+ },
+ {
+  "etapa": "CDs_and_Vinyl bigrec",
+  "inicio": "2026-11-28T16:00:13",
+  "segundos": 3584.6,
+  "estado": "ok",
+  "pico_memoria_gib": 8.475
+ },
+ {
+  "etapa": "CDs_and_Vinyl d3",
+  "inicio": "2026-11-28T16:59:58",
+  "segundos": 3381.1,
+  "estado": "ok",
+  "pico_memoria_gib": 8.475
  }
 ]
