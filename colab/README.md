@@ -32,9 +32,11 @@ No hace falta instalar nada en tu computador ni clonar el repo: el notebook lo h
 | Sesión | Qué corre | Duración en una T4 (medida en la sesión 1: 0,92 s por fila, 3,6× la GPU local) |
 |---|---|---|
 | 1 | **Validación:** BIGRec Toys, comparado con la corrida local | 1,7 h (medido; aprobada el 2026-11-26) |
-| 2 | Video_Games: BIGRec y D3 | ≈ 4,8 h (estimado; si se corta, retoma por partes) |
-| 3 | Musical_Instruments: BIGRec y D3 | ≈ 4,2 h (estimado) |
-| 4 | CDs_and_Vinyl: BIGRec y D3 (cuando quien coordina suba el modelo) | ≈ 3,1 h (estimado: 6157 filas × 0,92 s × 2) |
+| 2 | Video_Games: BIGRec y D3 | 4,0 h (medido: 7350 + 7077 s; hecha el 2026-11-27, retomada por partes tras un corte) |
+| 3 | Musical_Instruments: BIGRec y D3 | 5,4 h (medido: 9688 + 9685 s; hecha el 2026-11-27/28) |
+| 4 | CDs_and_Vinyl: BIGRec y D3 | 1,9 h (medido: 3477 + 3355 s; hecha el 2026-11-28) |
+
+**Estado (2026-11-28):** las 4 sesiones están hechas, y sus resultados se importaron a `resultados/` el 2026-11-28 (export `resultados_evaluaciones_20261128-1756`).
 
 Si un modelo aún no está en Drive, el notebook se salta ese dataset; vuelve a correrlo cuando quien coordina avise que lo subió.
 

@@ -11,12 +11,12 @@ El repositorio contiene los notebooks, el código de los autores, el código ada
 | GRU4Rec | Corrido en las 4 categorías, salvo CE todas las posiciones | [notebooks/gru4rec/README.md](notebooks/gru4rec/README.md) |
 | SASRec | Corrido en las 4 categorías | [notebooks/sasrec/README.md](notebooks/sasrec/README.md) |
 | Caser | Corrido en las 4 categorías | [notebooks/caser/README.md](notebooks/caser/README.md) |
-| BIGRec | Solo Toys_and_Games; Games e Instruments se entrenan en local y se evalúan en Colab | [notebooks/bigrec/README.md](notebooks/bigrec/README.md) |
-| D3 | Solo Toys_and_Games; Games e Instruments se evalúan en Colab | [notebooks/d3/README.md](notebooks/d3/README.md) |
+| BIGRec | Corrido en las 4 categorías: SFT en local; Games, Instruments y CDs evaluados en una T4 de Colab (fp16) | [notebooks/bigrec/README.md](notebooks/bigrec/README.md) |
+| D3 | Corrido en las 4 categorías, con el modelo de BIGRec; Games, Instruments y CDs evaluados en Colab (fp16) | [notebooks/d3/README.md](notebooks/d3/README.md) |
 | Base | Corrido en las 4 categorías | [notebooks/base_cot/README.md](notebooks/base_cot/README.md) |
 | COT | Solo Toys_and_Games | [notebooks/base_cot/README.md](notebooks/base_cot/README.md) |
-| LatentR3 | Corrido en Toys_and_Games (SFT + RL con lr 1e-5); en Toys el RL no mejora sobre el SFT. Falta CDs. Alcance: Toys y CDs | [notebooks/latentr3/README.md](notebooks/latentr3/README.md) |
-| Multimodal (SASRec + SigLIP) | Implementado; solo está hecha la extracción de URLs de imágenes | [notebooks/multimodal/README.md](notebooks/multimodal/README.md) |
+| LatentR3 | Corrido en Toys_and_Games (SFT + RL con lr 1e-5); en Toys el RL no mejora sobre el SFT. En CDs_and_Vinyl solo el SFT ("only SFT"), sin RL. Alcance: Toys y CDs | [notebooks/latentr3/README.md](notebooks/latentr3/README.md) |
+| Multimodal (SASRec + SigLIP; LatentR3-SFT + SigLIP en Toys) | Cobertura (4 datasets), embeddings SigLIP y SASRec + SigLIP en Toys corridos en Colab (`resultados/multimodal/`). LatentR3-SFT + SigLIP en Toys: SFT, evaluación y ablación sin imágenes corridos (`latentr3_mm.ipynb`); el modelo no usa las imágenes. RL multimodal sin correr. Alineación del proyector antes del SFT (`latentr3_mm_alineado.ipynb`): alineación, SFT y pruebas en `valid` corridas; la alineación funciona, pero el LLM después del SFT no lee las imágenes. Faltan las evaluaciones en test | [notebooks/multimodal/README.md](notebooks/multimodal/README.md) |
 
 Las tareas que corren en Colab gratis (evaluación de BIGRec/D3 y la parte multimodal) están en [colab/README.md](colab/README.md).
 

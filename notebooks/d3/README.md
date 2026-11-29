@@ -2,7 +2,7 @@
 
 D3 (Bao et al., [EMNLP 2024](https://aclanthology.org/2024.emnlp-main.589/)) es el modelo de BIGRec con otra decodificación: se quita la normalización por largo en el beam search (los "ghost tokens") y, en su versión completa, se agrega un *text-free assistant* (TFA) que mezcla logits de un modelo tradicional. Aquí se evalúa solo la primera pieza, sin reentrenar. Corresponde a la fila "D3" de la Tabla 1 del paper (HR@K y NDCG@K con K = 5 y 10).
 
-**Estado:** corrido en `Toys_and_Games` (celdas 2 a 15). `CDs_and_Vinyl`, `Musical_Instruments` y `Video_Games` no están corridos (`DATASETS = ['toys_data']`).
+**Estado:** corrido en los 4 datasets. `Toys_and_Games` en local (celdas 2 a 15). `CDs_and_Vinyl`, `Musical_Instruments` y `Video_Games` se evaluaron en una T4 de Colab en fp16 con los modelos de BIGRec entrenados en local ([`../../colab/evaluar_bigrec_t4.ipynb`](../../colab/evaluar_bigrec_t4.ipynb)); importados a `resultados/` el 2026-11-28. Este notebook sigue con `DATASETS = ['toys_data']`: las cifras de los otros 3 se recalcularon fuera de él (ver Resultados).
 
 ## Fuente y versión
 
@@ -55,12 +55,13 @@ git -C DecodingMatters checkout 585c8427dd327a33155b5566f32bc22e21b5236c
 
 ## Limitaciones y desviaciones respecto del paper
 
-- Solo `Toys_and_Games`: no hay evidencia propia para las otras tres categorías.
+- CDs, Instruments y Games se evaluaron en fp16 en una T4, no en bf16 (validación en Toys: HR@10 −0,00045).
 - Una sola corrida determinista, sin intervalos ni varias semillas (el paper reporta una corrida, App. E).
 - Entorno distinto del de los autores (ROCm 7.14 en una GPU de 16 GB, con lotes de 24): puede haber diferencias numéricas.
 - D3 sin TFA y sobre el modelo de BIGRec: no es D3 completo.
-- Nuestros BIGRec y D3 en Toys superan al paper (HR@5 0.0770 y 0.0873 frente a 0.0701 y 0.0830). La causa no está identificada, así que no se debe leer como mejora del método.
-- La mejora relativa de D3 sobre BIGRec es menor que la del paper (tabla de Resultados).
+- Nuestro D3 supera al paper en Toys, Instruments y Games, y lo iguala en CDs; nuestro BIGRec lo supera en los 4. La causa no está identificada, así que no se debe leer como mejora del método.
+- La mejora relativa de D3 sobre BIGRec es menor que la del paper en los 4 datasets (tabla de Resultados).
+- En CDs, 87 objetivos de test tienen como título un fragmento de HTML (ver `../bigrec/README.md`); suman ~0,010 de HR@10 también a D3.
 
 ## Cómo correrlo
 
@@ -113,6 +114,30 @@ Efecto de la decodificación en Toys (celda 12): el modelo y los beams son los m
 
 D3 elige títulos más cortos, como predice su argumento sobre el sesgo hacia títulos largos.
 
+### Los 4 datasets
+
+CDs, Instruments y Games: evaluación en una T4 de Colab (fp16, lotes de 24) con el modelo de BIGRec de cada dataset; métricas recalculadas en local el 2026-11-28 desde los `final_result.json`, que coinciden con `calc.py`, con 0 títulos fuera del catálogo y 0 repetidos.
+
+| Dataset | Filas | Nuestro D3 (HR@5 / HR@10 / NDCG@5 / NDCG@10) | Paper, Tabla 1 | Mejora sobre nuestro BIGRec, % (paper) |
+|---|---|---|---|---|
+| CDs | 6157 | 0.1109 / 0.1299 / 0.0904 / 0.0966 | 0.1122 / 0.1272 / 0.0906 / 0.0955 | 35,0 / 26,8 / 36,0 / 32,3 (48,2 / 36,9 / 47,1 / 42,1) |
+| Instruments | 8313 | 0.1049 / 0.1235 / 0.0909 / 0.0969 | 0.0984 / 0.1167 / 0.0848 / 0.0907 | 3,4 / 0,3 / 3,6 / 2,3 (4,9 / 0,8 / 5,1 / 3,2) |
+| Toys | 6738 | 0.0873 / 0.1153 / 0.0649 / 0.0740 | 0.0830 / 0.1026 / 0.0610 / 0.0674 | 13,3 / 8,8 / 15,2 / 12,7 (18,4 / 10,2 / 20,1 / 15,8) |
+| Games | 9397 | 0.0717 / 0.0986 / 0.0499 / 0.0586 | 0.0608 / 0.0860 / 0.0423 / 0.0505 | 24,1 / 11,0 / 20,6 / 14,1 (31,9 / 21,3 / 26,6 / 22,0) |
+
+La mejora de D3 sigue el mismo orden que en el paper (CDs > Games > Toys > Instruments), pero en los 4 es entre un 69 y un 76 % de la del paper en HR@5. Comparación pareada con nuestro BIGRec (`../latentr3/analisis_pareado.py` → `resultados/latentr3/<dataset>/analisis_pareado.json`): en CDs y Games D3 gana con p < 1e-11 en HR@5 y HR@10; en Instruments casi solo reordena (HR@10: gana 10 filas y pierde 7, p = 0,63; NDCG@10 +0,0022, IC95 +0,0007; +0,0036).
+
+Efecto de la decodificación, con el cálculo de la celda 12:
+
+| Dataset | Top-1 distinto | Top-10 distinto como conjunto | Largo medio del top-1, BIGRec / D3 |
+|---|---|---|---|
+| CDs | 73,64 % | 90,22 % | 54,65 / 22,56 |
+| Instruments | 63,78 % | 31,14 % | 99,04 / 69,23 |
+| Toys | 58,44 % | 84,86 % | 74,18 / 52,71 |
+| Games | 63,90 % | 88,63 % | 67,85 / 44,49 |
+
+En CDs, el top-1 más frecuente de D3 es "Greatest Hits" (649 de 6157 filas).
+
 Paper, Tabla 1, fila D3 (copiada en el dict `PAPER` del código de la celda 14; su output solo muestra Toys), y fila BIGRec como referencia:
 
 | Modelo | Dataset | HR@5 | HR@10 | NDCG@5 | NDCG@10 |
@@ -128,7 +153,7 @@ Paper, Tabla 1, fila D3 (copiada en el dict `PAPER` del código de la celda 14; 
 Las celdas se numeran desde 0.
 
 - Local, no versionado: `checkpoints/bigrec/Toys_and_Games/predicciones/d3/` (partes, `registro.json`, `final_result.json`) y `.../predicciones/bigrec/`.
-- Copias versionadas: `../../resultados/bigrec/Toys_and_Games/predicciones/d3/` y `.../predicciones/bigrec/` (`final_result.json` y `registro.json`); modelo y entrenamiento en `../../resultados/bigrec/Toys_and_Games/entrenamiento.json`.
+- Copias versionadas: `../../resultados/bigrec/<categoría>/predicciones/d3/` y `.../predicciones/bigrec/` (`final_result.json` y `registro.json`) en los 4 datasets; entrenamiento en `../../resultados/bigrec/<categoría>/entrenamiento.json`.
 - Celda 6: checkpoint elegido. Celda 8: evaluación (avisos de memoria, tiempo por fila). Celda 10: métricas. Celda 12: efecto de la decodificación. Celda 14: tabla contra el paper. Celda 15: mejora relativa.
 
 ## Problemas conocidos

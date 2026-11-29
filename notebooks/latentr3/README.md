@@ -2,7 +2,7 @@
 
 LatentR3 completo: Qwen2.5-1.5B con **LatentRATT**, una capa de atención que produce un token latente de razonamiento a partir de los estados ocultos del prompt. Se entrena en dos etapas, un SFT de todo el modelo y un RL (LR-GRPO) que solo ajusta LatentRATT, y se evalúa con decodificación restringida al catálogo, como BIGRec. Se evalúan tres variantes por dataset: "only SFT" (Tabla 2 del paper), LatentR3 (BIGRec + LatentR3, Tabla 1) y D3 + LatentR3 (Tabla 1). Cada dataset tiene su propio modelo, entrenado desde Qwen2.5-1.5B base.
 
-**Estado:** corrido completo en Toys (SFT, RL con lr 1e-5 y las tres evaluaciones; 2026-11-25). CDs queda pendiente. En Toys, el RL no cambia las métricas respecto del SFT (ver "Resultados"). Los JSON están en [`../../resultados/latentr3/`](../../resultados/latentr3/), junto con la prueba de tiempo previa (ver "Costos medidos").
+**Estado:** corrido completo en Toys (SFT, RL con lr 1e-5 y las tres evaluaciones; 2026-11-25). En CDs están el SFT y su evaluación ("only SFT", 2026-11-27); el RL de CDs no se ha corrido. En Toys, el RL no cambia las métricas respecto del SFT (ver "Resultados"). Los JSON están en [`../../resultados/latentr3/`](../../resultados/latentr3/), junto con la prueba de tiempo previa (ver "Costos medidos").
 
 ## Fuente y versión
 
@@ -131,14 +131,15 @@ Celdas 7 a 10 del notebook; corren en CPU, con modelos diminutos (2 capas, dimen
 - **Directorio de trabajo:** `notebooks/latentr3/`. Los datos se leen desde `../../repo_latentr3/data`.
 - **Fuentes externas:** `repo_latentr3/` clonado en el commit `c558b44` (ver "Fuente y versión"). Opcional, para V3: `DecodingMatters/` en la raíz, como para BIGRec.
 - **Variable que hay que editar:** `DATASETS = ['toys_data']` (celda 3) define qué se entrena y evalúa; agregar uno no toca los demás.
-- **Orden de las celdas:** 2-4 entorno y configuración; 6 datos; 8-10 verificaciones V1–V9 (solo CPU); 12-16 prueba rápida (opcional, ver abajo); 18 y 20 SFT y su evaluación; 22 y 24 RL y su evaluación (LatentR3 y D3 + LatentR3); 26 métricas; 28 comparación con el paper.
+- **Orden de las celdas:** 2-4 entorno y configuración; 6 datos; 8-10 verificaciones V1–V9 (solo CPU); 12-16 prueba rápida (opcional, ver abajo); 18 y 20 SFT y su evaluación; 22 y 24 RL y su evaluación (LatentR3 y D3 + LatentR3); 26 métricas; 28 comparación con el paper. 38–41: LatentR3 en CDs (verificaciones, SFT y su evaluación), en celdas aparte para no volver a correr las de Toys; se lanzan reiniciando el kernel y corriendo 2–4; las celdas 40 (SFT) y 41 (evaluación) no dependen de la 39 (verificaciones).
 - **Prueba rápida (celdas 12-16):** en Toys, con 1024 filas de `train` (8 pasos por época), 256 de `valid`, 100 de `test` y 64 prompts para el RL (2 pasos). Comprueba el pipeline completo (0 títulos fuera del catálogo, métricas iguales a las de `calc.py`, solo cambia LatentRATT en el RL), vuelve a medir tiempos y escribe en `checkpoints/latentr3/_prueba/`, que se borra al final (`BORRAR_PRUEBA`). Duración estimada de 12 a 16 minutos de GPU (estimada, sin medición).
 - **Archivos que escribe** en `checkpoints/latentr3/<categoría>/` (ignorado por git):
   - `sft/trainer/`: checkpoints por época, máximo 2; se borran al terminar. `sft/modelo/`: mejor época. `sft/entrenamiento.json` y `sft/predicciones/test/`.
   - `rl_1e-5/trainer/`: checkpoint cada 200 pasos, máximo 2; se borran al terminar. `rl_1e-5/modelo/`. `rl_1e-5/entrenamiento.json`, `rl_1e-5/predicciones/test/` (LatentR3) y `rl_1e-5/predicciones/test_d3/` (D3 + LatentR3).
+- **Segunda corrida del RL con lr 5e-5 en Toys** (celdas 23–25, 28–30 y 35; `LR_RL_PRUEBA` en `latentr3.py`, decisión del 2026-11-26): mismo SFT y configuración, en `rl_5e-5/`. Guarda todos los checkpoints (cada 200 pasos, ~3,1 GB cada uno) y no borra `trainer/`. Mientras corre, `python notebooks/latentr3/revisar_rl.py checkpoints/latentr3/Toys_and_Games/rl_5e-5` resume `recompensa_s1`, `grad_norm` y la suma acumulada del lr por bloques de 50 pasos, leyendo solo los `trainer_state.json`. La celda 24 se interrumpió en el paso 1041 (después del checkpoint 1000) para el diagnóstico; la celda 25 la retoma desde el último checkpoint y la celda 30 evalúa un checkpoint intermedio. El diagnóstico del RL está en las celdas 36–37.
   - Tamaños, medidos fuera del notebook, sin output guardado: ~9 GB por checkpoint del SFT y ~3,1 GB por modelo.
 - **Variantes:** `entrenar_sft`, `evaluar_categoria` y `entrenar_rl` aceptan funciones alternativas (dataset, modelo, congelamiento, trainer), y `generar` pasa `item_ids` si los encodings los traen. Los usa LatentR3-SFT + SigLIP ([`../multimodal/README.md`](../multimodal/README.md)). Con los valores por defecto, el comportamiento es el de siempre: V5 y V6 dan lo mismo que antes (2026-11-28, fuera del notebook).
-- **Exploración del RL (desviaciones del paper):** [`rl_variantes.ipynb`](rl_variantes.ipynb), con el código en `rl_variantes.py`. Prueba variantes del RL en Toys en corridas de 400 pasos, con un monitor de la recompensa en `valid`: LatentRATT en fp32, otro σ del ruido, ventaja contra la muestra sin ruido del mismo prompt, solo ventajas positivas, clip de PPO activo y un control con SFT solo de LatentRATT. Las verificaciones VR1–VR5 (celda 5) comprueban que con los valores originales da lo mismo que el trainer de los autores.
+- **Exploración del RL (desviaciones del paper):** [`rl_variantes.ipynb`](rl_variantes.ipynb), con el código en `rl_variantes.py`. Prueba variantes del RL en Toys en corridas de 400 pasos, con un monitor de la recompensa en `valid`: LatentRATT en fp32, otro σ del ruido, ventaja contra la muestra sin ruido del mismo prompt, solo ventajas positivas, clip de PPO activo, ventaja centrada en el grupo y un control con SFT solo de LatentRATT. Las verificaciones VR1–VR7 (celda 5) comprueban, entre otras cosas, que con los valores originales da lo mismo que el trainer de los autores.
 - **Retomar:** volver a correr la celda. Cada etapa continúa desde su último checkpoint y se salta si `entrenamiento.json` dice que terminó; la evaluación se salta las partes de 256 filas ya escritas.
 - **Otros procesos:** conviene cerrar los kernels de Jupyter de otros notebooks antes de entrenar; el escritorio y otros procesos ocupan ~1,4-1,9 GB de la GPU (medición fuera del notebook, sin output guardado).
 
@@ -161,11 +162,14 @@ Todos los tiempos son de la GPU RX 9070 XT (16 GB) en Toys, con la LatentRATT re
 | SFT completo en Toys (3 épocas, 1263 pasos) | RX 9070 XT | 9,76 GB (máximo asignado; 15,10 GB reservados) | no medido | 6,73 h; 18,77 s por paso (mediana); `valid` 0,020 s por fila | medido (celda 18) | `resultados/latentr3/Toys_and_Games/sft/entrenamiento.json` |
 | RL completo en Toys (1 época, 1684 pasos) | RX 9070 XT | 9,62 GB (máximo asignado; 15,33 GB reservados) | no medido | 6,77 h; 14,43 s por paso (mediana) | medido (celda 22) | `resultados/latentr3/Toys_and_Games/rl_1e-5/entrenamiento.json` |
 | Evaluación del SFT en Toys (lotes de 12, 6738 filas) | RX 9070 XT | 8,94 GB | no medido | 2334 s (0,346 s por fila) | medido (celda 20) | `.../sft/predicciones/test/registro.json` |
-| Evaluación de LatentR3 en Toys (lotes de 12) | RX 9070 XT | 12,05 GB | no medido | 2503 s (0,371 s por fila) | medido (celda 24) | `.../rl_1e-5/predicciones/test/registro.json` |
-| Evaluación de D3 + LatentR3 en Toys (lotes de 12) | RX 9070 XT | 9,01 GB | no medido | 2325 s (0,345 s por fila) | medido (celda 24) | `.../rl_1e-5/predicciones/test_d3/registro.json` |
+| Evaluación de LatentR3 en Toys (lotes de 12) | RX 9070 XT | 12,05 GB | no medido | 2503 s (0,371 s por fila) | medido (celda 27) | `.../rl_1e-5/predicciones/test/registro.json` |
+| Evaluación de D3 + LatentR3 en Toys (lotes de 12) | RX 9070 XT | 9,01 GB | no medido | 2325 s (0,345 s por fila) | medido (celda 27) | `.../rl_1e-5/predicciones/test_d3/registro.json` |
+| SFT completo en CDs (3 épocas, 1152 pasos) | RX 9070 XT | 9,74 GB (máximo asignado; 13,01 GB reservados) | no medido | 5,76 h (20718 s); 17,76 s por paso (mediana); `valid` 0,017 s por fila | medido (celda 40) | `resultados/latentr3/CDs_and_Vinyl/sft/entrenamiento.json` |
+| Evaluación del SFT en CDs (lotes de 12, 6157 filas) | RX 9070 XT | 8,09 GB | no medido | 1500 s (0,244 s por fila) | medido (celda 41) | `resultados/latentr3/CDs_and_Vinyl/sft/predicciones/test/registro.json` |
 
 Notas:
 - En Toys, la corrida real tardó más que la estimación: SFT 18,77 s por paso frente a 15,1 s y RL 14,43 s frente a 9,62 s. Toys tomó 15,3 h en total frente a las 12,2 h estimadas (sin contar las corridas divergentes del RL con 5e-4 y 1e-4, de unos 400 pasos cada una). La tabla de horas estimadas no se recalculó.
+- En CDs, el SFT tardó 5,76 h frente a las 4,1 h estimadas.
 - La generación de `gen.json` se midió con el LLM de BIGRec en Toys más una LatentRATT nueva, porque el modelo base sin ajustar genera títulos largos y sería más lento (medición fuera del notebook, sin output guardado).
 - Las memorias del RL distinguen asignada y máxima: 7,82 GB (`rl.json`, `pico_gb`) frente a 8,58 GB (`_tiempo_rl`, `memoria_max_gb`); los 8,8 GB de la fila de 50 pasos no tienen archivo.
 - Memoria del SFT: los pesos (2,9 GB), los gradientes (2,9 GB) y los estados de AdamW (5,8 GB) ocupan 11,6 GB fijos, y el backward suma ~2,8 GB transitorios (copias fp32 de los logits y gradientes densos del tamaño de la matriz de embeddings). El pico es casi igual con micro-batch 2 (14,43 GB) y 1 (14,61 GB). Medición fuera del notebook, sin output guardado; el `sft1.json` y el `sft2.json` registran 11,70 GB sin los estados de Adam.
@@ -196,20 +200,31 @@ Las tablas del SFT y de la evaluación no tienen un JSON equivalente; el `estima
 
 ## Resultados
 
-Toys, criterio por título, 6738 filas de `test`, 0 títulos fuera del catálogo y 0 repetidos en las tres variantes. Las métricas se calculan en la celda 26 y se verifican con `gao` de `calc.py`; la comparación está en la celda 28.
+Criterio por título. Toys: 6738 filas de `test`, 0 títulos fuera del catálogo y 0 repetidos en las tres variantes; las métricas se calculan en la celda 32 y se verifican con `gao` de `calc.py`, y la comparación está en la celda 34. CDs: 6157 filas de `test`, 0 fuera del catálogo y 0 repetidos; métricas y verificación con `calc.py` en la celda 41.
 
 | Dataset | Variante | HR@5 | HR@10 | NDCG@5 | NDCG@10 |
 |---|---|---|---|---|---|
 | Toys | only SFT | 0.0760 | 0.1067 | 0.0561 | 0.0660 |
 | Toys | LatentR3 (RL, lr 1e-5) | 0.0767 | 0.1067 | 0.0565 | 0.0662 |
 | Toys | D3 + LatentR3 | 0.0901 | 0.1141 | 0.0662 | 0.0740 |
+| Toys | LatentR3 (RL, lr 5e-5) | colapsó hacia el paso ~496; pendiente terminar la época y evaluar | | | |
 | Toys | Nuestro BIGRec (referencia) | 0.0770 | 0.1060 | 0.0563 | 0.0657 |
 | Toys | Nuestro D3 (referencia) | 0.0873 | 0.1153 | 0.0649 | 0.0740 |
-| CDs | las tres variantes | no corrido | no corrido | no corrido | no corrido |
+| CDs | only SFT | 0.0791 | 0.0966 | 0.0642 | 0.0698 |
+| CDs | LatentR3 (RL) y D3 + LatentR3 | no corrido | no corrido | no corrido | no corrido |
+| CDs | Nuestro BIGRec (referencia; evaluado en una T4 de Colab, fp16) | 0.0822 | 0.1025 | 0.0664 | 0.0730 |
+| CDs | Nuestro D3 (referencia; ídem) | 0.1109 | 0.1299 | 0.0904 | 0.0966 |
 
-Con 10 beams solo hay 10 predicciones, así que HR@20 y NDCG@20 de la celda 26 son iguales a @10.
+Con 10 beams solo hay 10 predicciones, así que HR@20 y NDCG@20 de las celdas 32 y 41 son iguales a @10.
 
-SFT: loss de `valid` 0,7311 / 0,5729 / 0,6205 por época; se usa la época 2 (celda 18), igual que en nuestro BIGRec (0,5748 en la época 2).
+SFT: loss de `valid` por época, Toys 0,7311 / 0,5729 / 0,6205 (celda 18) y CDs 1,1998 / 1,0248 / 1,2496 (celda 40). En los dos se usa la época 2, igual que en nuestro BIGRec de Toys (0,5748 en la época 2).
+
+**CDs, only SFT frente a las referencias** (sin las predicciones del paper; nuestro BIGRec de CDs llegó el 2026-11-28):
+- Queda bajo la Tabla 2 del paper (0.0830 / 0.1005 / 0.0662 / 0.0719) por −0,0039 / −0,0039 / −0,0020 / −0,0021 (−4,7 % / −3,8 % / −3,1 % / −2,9 %). En Toys, en cambio, el HR@10 es igual al de la Tabla 2.
+- Queda sobre el "only SFT" reproducido en el issue #2 con el código de los autores y 2 GPUs (0.0770 / 0.0908 / 0.0639 / 0.0684) y sobre el BIGRec del paper (0.0757 / 0.0929 / 0.0616 / 0.0672).
+- Con una sola semilla no se puede decir si la diferencia con el paper es significativa.
+- **Queda bajo nuestro BIGRec de CDs** (0.0822 / 0.1025 / 0.0664 / 0.0730), al revés que en el paper, donde only SFT supera a BIGRec (HR@10 0.1005 frente a 0.0929). Pareado (`analisis_pareado.py` → [`../../resultados/latentr3/CDs_and_Vinyl/analisis_pareado.json`](../../resultados/latentr3/CDs_and_Vinyl/analisis_pareado.json)): en HR@10 only SFT gana 86 filas y pierde 122 (McNemar p = 0,015); diferencia de NDCG@10 −0,0032 (IC95 −0,0059; −0,0005); en HR@5, 70 / 89 (p = 0,15). Parte puede venir de la plataforma: nuestro BIGRec de CDs se evaluó en una T4 en fp16 con lotes de 24, y el only SFT en local en bf16 con lotes de 12. En Toys, la T4 movió HR@10 solo −0,00045.
+- En CDs, 87 objetivos de test tienen como título un fragmento de HTML que el filtro de los autores no quita, y todos los modelos aciertan ~80 % de ellos; suman ~0,010 de HR@10. Sin esas filas, only SFT da 0.0685 / 0.0863 / 0.0535 / 0.0592 (detalle en `../bigrec/README.md`).
 
 **Comparación pareada** (fila a fila sobre las mismas 6738 filas; `analisis_pareado.py`, que escribe [`../../resultados/latentr3/Toys_and_Games/analisis_pareado.json`](../../resultados/latentr3/Toys_and_Games/analisis_pareado.json); McNemar exacto y bootstrap de 2000 muestras, semilla 0):
 
@@ -224,14 +239,71 @@ Qué muestran:
 - **El RL no cambia las métricas en Toys.** Entre el SFT y el RL ninguna diferencia es significativa. El RL reordena las listas (solo 2505 de 6738 son idénticas, aunque 6402 conservan el top-1), pero casi no cambia los aciertos. El paper reporta +2 % en HR@5 y +4 % en HR@10 entre "only SFT" y BIGRec + LatentR3 (Tablas 1 y 2).
 - **El RL sí optimizó su objetivo:** la recompensa de entrenamiento (−PPL) pasa de −1,615 a −1,555 de media en tramos de 200 pasos, sin valores no finitos y con `grad_norm` estable en ~0,004. Como cada paso usa prompts nuevos (1 época), no es memorización, pero esa mejora de la perplejidad no se traduce en aciertos del top-10.
 - **Los pesos se movieron poco:** solo cambian los 6 tensores de LatentRATT (de 344). El cambio relativo en norma es de 0,3 % a 0,8 % en las matrices y de 2,6 % a 23 % en los sesgos (`value.bias`). Era lo esperable con lr 1e-5 (ver "Problemas conocidos").
-- **El "only SFT" iguala a nuestro BIGRec:** en el SFT, el token latente no aporta nada medible.
+- **El "only SFT" iguala a nuestro BIGRec:** el token latente no mejora las métricas, aunque el modelo sí lo usa (sin él, la perplejidad del objetivo sube de 1,67 a ~2,6; ver "Diagnóstico del RL").
 - **D3 + LatentR3 coincide con el paper** (0.0898 / 0.1152 / 0.0670 / 0.0752), pero no supera a nuestro D3. Toda la ganancia sobre LatentR3 viene de la decodificación (`length_penalty` 0), igual que de BIGRec a D3.
-- La "mejora relativa media" de la celda 28 (+0,4 % del RL sobre BIGRec y +1,1 % de D3 + LatentR3 sobre D3) está dentro del ruido.
+- La "mejora relativa media" de la celda 34 (+0,4 % del RL sobre BIGRec y +1,1 % de D3 + LatentR3 sobre D3) está dentro del ruido.
 - No está aislado si la falta de efecto se debe al lr (1e-5), a la semilla única, a las 2 GPUs simuladas o al entorno.
+
+### Diagnóstico del RL (2026-11-27)
+
+Con lr 5e-4, 1e-4 y 5e-5 el RL colapsa (la recompensa pasa de −1,6 a −10² … −10¹²), y con 1e-5 no cambia nada. El código de los parches no es la causa: P3 reproduce la ventaja por batch de 2 GPUs, y la recompensa, `labels_length`, el relleno a la izquierda y el congelamiento son correctos. La causa más probable está en el método tal como lo implementan los autores (Eq. 5–8 y `grpo_trainer.py`), en nuestro entorno. Son dos problemas que se suman:
+
+**1. Con σ = 1,5 el ruido no cambia la recompensa, así que la ventaja no dice nada sobre el token latente.** La celda 37 lo mide en 48 prompts de `train` (medido primero con el mismo código fuera del notebook; el output de la celda 37 es la referencia y puede variar en la tercera o cuarta cifra por el no determinismo del bf16):
+
+| σ | Norma del ruido | Variación dentro del grupo de 8 | Con ruido − sin ruido | Dentro / entre prompts |
+|---|---|---|---|---|
+| 0 (8 copias idénticas) | 0 | 0,0032 | −0,0003 | 0,006 |
+| **1,5 (el del código)** | 58,8 | **0,0043** | −0,0008 | **0,008** |
+| 15 | 588 | 0,56 | −0,69 | 1,07 |
+| 150 | 5879 | 2,56 | −4,58 | 4,87 |
+
+- El token latente tiene norma ~94 (un token normal del prompt, ~1,0). Aun así, el LLM es casi insensible a un ruido de norma 59: con σ = 1,5 la variación apenas supera la que da el bf16 con 8 copias idénticas (0,0032).
+- En los logs de las tres corridas pasa lo mismo: la recompensa media con ruido y la sin ruido difieren en ~0,0001, mientras que de un paso a otro (otros prompts) varía ~0,09.
+- La ventaja se calcula contra la media de las muestras sin ruido de solo 2 prompts (Eq. 7). Por eso queda determinada por cuál de los dos títulos es más fácil: las 8 muestras del prompt fácil reciben ventaja positiva y las 8 del difícil, negativa.
+- El LLM sí usa el token latente. Al reemplazarlo, la recompensa media baja de −1,67 a −2,61 (vector nulo), −2,58 (embedding promedio del prompt) o −2,96 (embedding crudo de `<|Thought|>`). El problema es que σ = 1,5 es chico para su escala. El paper no da σ.
+
+**2. Con el objetivo fijo, la ventaja negativa empuja el log-prob del título correcto hacia −∞ sin freno.** La loss (Eq. 8) pondera el log-prob del **título objetivo**, no el de una respuesta generada:
+- Con ventaja positiva sube su probabilidad, un efecto acotado porque el log-prob no pasa de 0.
+- Con ventaja negativa la baja sin límite.
+- Nada lo frena:
+  - con `num_iterations` = 1 la razón π/π_old vale 1 y el clip no actúa (`clip_ratio` = 0 en todos los pasos);
+  - β = 0, así que no hay KL;
+  - AdamW mueve los pesos ~lr por paso aunque el gradiente sea casi solo ruido (`grad_norm` ~0,004).
+
+La firma está en los datos:
+- En los colapsos, la perplejidad del objetivo **supera la de elegir uniformemente entre los 151 936 tokens del vocabulario**: mediana de 1,0e12 en los últimos 100 pasos con 5e-4, picos de 4,7e8 con 1e-4 y de 3,1e5 con 5e-5. El modelo aprende a darle al título correcto menos probabilidad que el azar, algo que solo pasa si se lo empuja activamente.
+- Con LatentRATT del checkpoint 1000 de 5e-5, la norma del token latente sube de 94 a 167; la recompensa mediana es −48,7, con 34 de 48 prompts peores que el SFT y una perplejidad máxima de 71 531.
+- El checkpoint 400, antes del quiebre, da la misma recompensa media que el SFT en esos prompts (−1,67), con 20 de 48 peores. La subida de −1,60 a −1,57 del log de entrenamiento era variación entre lotes.
+
+Con lr 1e-5 el redondeo en bf16 frena casi todas las actualizaciones (L2d en `docs/context/latentr3_replicacion.md`) y no pasa nada; con lr mayor, el quiebre llega antes (5e-4: paso ~100; 1e-4: ~235; 5e-5: ~496). La idea de que el quiebre dependía de la suma acumulada del lr (~0,013) no se cumple: 5e-5 se rompió con ~0,019.
+
+Cualquier arreglo sería una desviación del paper, aún no decidida: ventaja por grupo (la ablación del paper, Tabla 2, la reporta peor), acotar las ventajas negativas, KL o clip activos, o un σ mayor (con σ ≈ 15 el ruido varía la recompensa tanto como los prompts).
+
+**Exploración (2026-11-28):** [`rl_variantes.ipynb`](rl_variantes.ipynb), con el código en `rl_variantes.py`. Prueba cambios dirigidos a cada causa, todos desviaciones del paper:
+- **A:** LatentRATT en fp32, para que los pasos chicos no se redondeen a cero.
+- **B:** A + un σ elegido con un barrido + ventaja contra la muestra sin ruido del mismo prompt, en vez del promedio del batch.
+- **C:** B + solo ventajas positivas.
+- **D:** B + `num_iterations` = 2, para que actúe el clip de PPO.
+- **Control:** 1 época más del SFT solo en LatentRATT.
+
+Son corridas de 400 pasos, con un monitor de la recompensa en 256 prompts de `valid`; solo la mejor se evalúa en `test`. Las verificaciones VR1–VR7 (celda 5) comprueban, entre otras cosas, que con los valores originales la variante da exactamente lo mismo que el trainer de los autores. Para esto, `entrenar_rl` acepta `config_extra` y `callbacks`, y `entrenar_sft` acepta `args_extra`; con los valores por defecto, nada cambia.
+
+**Resultado de B (2026-11-28).** El barrido eligió σ = 8: con σ = 1,5 la recompensa varía dentro del grupo casi lo mismo que el ruido numérico del bf16 (0,0040 frente a 0,0032), y con σ = 8 varía 0,0635. B corrió 400 pasos (67 min, 9,82 s por paso) y empeoró el SFT:
+
+| Paso | Recompensa media en `valid` | Filas mejor / peor que el SFT |
+|---|---|---|
+| 0 | −1,953 | — |
+| 100 | −1,954 | 119 / 137 |
+| 200 | −2,718 | 11 / 245 |
+| 400 | −2,992 | 1 / 255 |
+
+La causa es la ventaja contra la muestra sin ruido: no suma cero dentro del grupo. Con σ = 8 el ruido casi siempre baja la recompensa, así que casi todas las ventajas son negativas, y como el RL pondera el log-prob del título objetivo fijo, termina bajando la probabilidad del título correcto. Además B cambiaba tres cosas a la vez (fp32, σ y ventaja), así que no es una ablación.
+
+**Escalera y diseño 2×2 (sección 1b, sin correr).** Las corridas siguientes cambian una cosa por vez: `A_fp32` (solo fp32) → `A_sigma` (más σ) → `E_grupo_centrada` (ventaja centrada en el promedio del grupo, que suma cero por prompt, como en GRPO estándar) → `A_sigma_logppl` y `E_logppl` (recompensa −log PPL en vez de −PPL), más el control. Así se ve si la bajada del log-prob viene de dos piezas esenciales de LatentR3: la comparación por batch, que castiga a los prompts difíciles por ser difíciles, y la recompensa −PPL, que amplifica exponencialmente esas ventajas negativas. Si todas se degradan, la causa sería aplicar el gradiente al log-prob del título fijo (Eq. 8), algo que solo se probaría cambiando el método. D se descarta porque usa la misma ventaja de B. La escalera usa un corte temprano (`rv.CORTE`): se detiene si la recompensa media en `valid` cae más de 0,05 respecto del paso 0 y al menos 2/3 de las filas quedan peor que el SFT.
 
 ### Valores del paper
 
-Fuente: celda 28 del notebook, que copia las Tablas 1 y 2 del paper y el issue #2 del repo de los autores. "Only SFT" es la Tabla 2 (solo Toys y CDs); BIGRec + LatentR3 y D3 + LatentR3 son la Tabla 1.
+Fuente: celda 34 del notebook, que copia las Tablas 1 y 2 del paper y el issue #2 del repo de los autores. "Only SFT" es la Tabla 2 (solo Toys y CDs); BIGRec + LatentR3 y D3 + LatentR3 son la Tabla 1.
 
 | Dataset | Fuente | HR@5 | HR@10 | NDCG@5 | NDCG@10 |
 |---|---|---|---|---|---|
@@ -256,9 +328,13 @@ Las celdas se numeran desde 0 (posición en el JSON del notebook).
 | Log del SFT (loss de `valid` por época, tiempos, memoria) | `checkpoints/latentr3/<categoría>/sft/entrenamiento.json` | [`resultados/latentr3/Toys_and_Games/sft/entrenamiento.json`](../../resultados/latentr3/Toys_and_Games/sft/entrenamiento.json) | 18 |
 | Predicciones del SFT | `.../sft/predicciones/test/` (`final_result.json`, `registro.json`) | [`.../sft/predicciones/test/`](../../resultados/latentr3/Toys_and_Games/sft/predicciones/test/) | 20 |
 | Log del RL (recompensa por paso, tiempos, memoria) | `.../rl_1e-5/entrenamiento.json` | [`.../rl_1e-5/entrenamiento.json`](../../resultados/latentr3/Toys_and_Games/rl_1e-5/entrenamiento.json) | 22 |
-| Predicciones de LatentR3 y de D3 + LatentR3 | `.../rl_1e-5/predicciones/test/` y `test_d3/` | [`.../rl_1e-5/predicciones/`](../../resultados/latentr3/Toys_and_Games/rl_1e-5/predicciones/) | 24 |
-| Métricas de las tres variantes (con 0 títulos fuera del catálogo y verificación con `calc.py`) | calculadas desde los `final_result.json` | se recalculan desde las predicciones versionadas | 26 |
-| Comparación con el paper y con nuestro BIGRec y D3 | calculada en el notebook | se recalcula desde las predicciones versionadas | 28 |
+| Predicciones de LatentR3 y de D3 + LatentR3 | `.../rl_1e-5/predicciones/test/` y `test_d3/` | [`.../rl_1e-5/predicciones/`](../../resultados/latentr3/Toys_and_Games/rl_1e-5/predicciones/) | 27 |
+| Métricas de las tres variantes (con 0 títulos fuera del catálogo y verificación con `calc.py`) | calculadas desde los `final_result.json` | se recalculan desde las predicciones versionadas | 32 |
+| Comparación con el paper y con nuestro BIGRec y D3 | calculada en el notebook | se recalcula desde las predicciones versionadas | 34 |
+| CDs: log del SFT | `checkpoints/latentr3/CDs_and_Vinyl/sft/entrenamiento.json` | [`resultados/latentr3/CDs_and_Vinyl/sft/entrenamiento.json`](../../resultados/latentr3/CDs_and_Vinyl/sft/entrenamiento.json) | 40 |
+| CDs: predicciones del SFT y sus métricas (verificadas con `calc.py`) | `checkpoints/latentr3/CDs_and_Vinyl/sft/predicciones/test/` | [`resultados/latentr3/CDs_and_Vinyl/sft/predicciones/test/`](../../resultados/latentr3/CDs_and_Vinyl/sft/predicciones/test/) | 41 |
+| Log del RL con 5e-5 (todos los checkpoints) y su evaluación | `.../rl_5e-5/trainer/checkpoint-*/trainer_state.json`, `.../rl_5e-5/entrenamiento.json` y `predicciones/` | pendiente (al terminar) | 24, 25, 29, 30 |
+| Diagnóstico del RL (ruido, token latente, checkpoints de 5e-5) | — | [`.../diagnostico_ruido.json`](../../resultados/latentr3/Toys_and_Games/diagnostico_ruido.json) (lo escribe la celda) | 37 |
 | Comparación pareada (McNemar, bootstrap), recompensa por tramos y cambio de pesos SFT → RL | `analisis_pareado.py` (fuera del notebook) | [`.../analisis_pareado.json`](../../resultados/latentr3/Toys_and_Games/analisis_pareado.json) | no hay celda |
 | Prueba de tiempo en Toys | scripts aparte, hoy no están en el repo | [`../../resultados/latentr3/_tiempo/`](../../resultados/latentr3/_tiempo/) (`tiempos.json`, `sft1.json`, `sft2.json`, `gen.json`, `rl.json`) y [`../../resultados/latentr3/_tiempo_rl/tiempos.json`](../../resultados/latentr3/_tiempo_rl/tiempos.json) | no hay celda |
 
@@ -272,8 +348,9 @@ Los pesos (`modelo/`) y los estados del entrenador (`trainer/`) no se versionan.
 | `grpo_eval.sh` no corre | Llama a `src/grpo_full/noise_eval.py`, que no existe (la ruta correcta es `src/grpo_attention_tuning/noise_eval.py`) | No se usa; la evaluación está en `latentr3.py` | Ninguno |
 | La evaluación del SFT de Toys (celda 20, lotes de 24) no cabe en 16 GB | El prompt más largo de un lote de 24 lleva el pico a ~14,3 GB (lote 3 de `test`, prompts de hasta 290 tokens): sin margen, `OutOfMemoryError` con 1,62 GB reservados sin usar (2026-11-25, también con el kernel recién reiniciado) | Lotes de 12 (`BATCH_GEN_SFT`): las 120 filas más largas de Toys llegan a 9,63 GB, sin títulos fuera del catálogo y sin cambios en los pesos. `expandable_segments` se descartó: el lote de 24 cabe, pero los pesos cambian durante la generación (lote 3) y desde el lote 5 son NaN, sin error, y todas las predicciones siguientes salen fuera del catálogo (esa corrida quedó en `checkpoints/latentr3/Toys_and_Games/sft/predicciones/test_corrupta_expandable/`, con HR@10 0,0010; no es un resultado) | Lotes de 12: algunas filas pueden cambiar su top-10 (ver Adaptaciones) |
 | El RL con lr 5e-4 divergió en Toys | Estable hasta el paso ~98 (`recompensa_s1` −1,61, `grad_norm` ~0,004). Con el lr del warmup sobre ~2,5e-4, `grad_norm` crece 10× en 8 pasos y la recompensa se dispara; en los pasos 300–400 la mediana de `recompensa_s1` queda en −3e11 a −2e12 con `grad_norm` ~0,06 (2026-11-25) | Se detuvo en el paso ~400 (checkpoints en `rl_5e-4/trainer/`) y se probó lr 1e-4, de la grilla de los autores | El lr no es el que pudieron usar los autores en Toys (no está publicado) |
-| El RL con lr 1e-4 también divergió en Toys | Estable hasta el paso ~220, pero sin mejorar la recompensa; `grad_norm` sube desde el ~220 y la recompensa se dispara desde el ~245; en el checkpoint 400 la mediana de `recompensa_s1` es −1422 y la de `grad_norm` 11,38 (2026-11-25). Las dos corridas se rompen con la misma suma acumulada de lr (~0,013), lo que sugiere que depende de cuánto se alejan los pesos de LatentRATT y no del lr en sí | Un script de vigilancia lo detuvo en el paso 400 (checkpoints en `rl_1e-4/trainer/`); se usa lr 1e-5, también de la grilla, que suma ~0,0084 en la corrida completa | Con 1e-5 los pesos se mueven poco: es probable que el RL quede cerca del modelo del SFT |
-| `attention_grpo.sh` no calcula métricas | El script termina sin llamar a `calc.py` | Las métricas se calculan en la celda 26 y se verifican con `gao` de `calc.py` | Ninguno |
+| El RL con lr 1e-4 también divergió en Toys | Estable hasta el paso ~220, pero sin mejorar la recompensa; `grad_norm` sube desde el ~220 y la recompensa se dispara desde el ~245; en el checkpoint 400 la mediana de `recompensa_s1` es −1422 y la de `grad_norm` 11,38 (2026-11-25). Las dos corridas se rompen con una suma acumulada de lr parecida (~0,013), pero 5e-5 se rompió con ~0,019, así que no es esa la regla (ver "Diagnóstico del RL") | Un script de vigilancia lo detuvo en el paso 400 (checkpoints en `rl_1e-4/trainer/`); se usa lr 1e-5, también de la grilla, que suma ~0,0084 en la corrida completa | Con 1e-5 los pesos se mueven poco: es probable que el RL quede cerca del modelo del SFT |
+| El RL con lr 5e-5 también colapsó en Toys | Estable hasta el paso ~490 (`recompensa_s1` −1,57 a −1,62, `grad_norm` de 0,0041 a 0,0086); desde el ~496 la loss sube de ~0,002 a 0,05–0,09 y en los pasos 501–600 la recompensa mediana es −108 y −486 con `grad_norm` 0,27 y 2,3; en los pasos 951–1000, −6927 (2026-11-26). Causa probable: "Diagnóstico del RL" | Se interrumpió en el paso 1041 para el diagnóstico (celdas 36–37); la celda 25 lo retoma hasta terminar la época. Se guardan todos los checkpoints en `rl_5e-5/trainer/` | Sin efecto en los resultados de 1e-5 |
+| `attention_grpo.sh` no calcula métricas | El script termina sin llamar a `calc.py` | Las métricas se calculan en la celda 32 y se verifican con `gao` de `calc.py` | Ninguno |
 | El SFT no cabe en 16 GB | Pesos, gradientes y estados de AdamW ocupan 11,6 GB fijos más ~2,8 GB transitorios en el backward; el error de `_tiempo/tiempos.json` muestra 14,13 GiB asignados de 15,92 GiB; achicar el micro-batch casi no ayuda (pico de 14,43 GB con micro-batch 2 y 14,61 GB con micro-batch 1, sin output guardado) | F3 (estados de AdamW en la RAM). El asignador sin fragmentación (`expandable_segments`) no basta (demanda ~15,1 GB) | Ninguno (bit a bit idéntico a AdamW tras 5 pasos); +~0,9 s por paso |
 | El RL con 1 GPU falla en `swap_adjacent_blocks` | La ventaja de la Eq. 7 necesita 2 grupos por micro-paso | P3 | El gradiente es el mismo que con 2 GPUs; cambian el RNG del ruido y el redondeo |
 | `Memory access fault` en el backward de LatentRATT | hipBLASLt (ROCm 7.14, gfx1201) tiene un defecto en multiplicaciones por lotes con k = 1 (kernel 107193, `-m 1536 -n 160 -k 1 --batch_count 8`): lee más allá del final de un operando y solo falla cuando ese tensor termina justo en un borde de asignación de múltiplo de 2 MiB, por lo que aparece al azar. Esa multiplicación solo está en el backward de LatentRATT: fallaba siempre en el RL (5 de 5 corridas con `train()`) y a veces en el SFT. Se reprodujo aislado con `torch.bmm` | P5. Usar rocBLAS para todo también lo evita, pero hace el RL 6,9 veces más lento (64,7 s por paso frente a 9,4 s; medición fuera del notebook, sin output guardado), por eso se descartó. Con P5: 50 pasos de RL, 20 pasos con otra disposición de memoria y 15 pasos de SFT sin fallos (medición fuera del notebook, sin output guardado) | Diferencia relativa de 4e-5 en bf16 en los gradientes del RL |
