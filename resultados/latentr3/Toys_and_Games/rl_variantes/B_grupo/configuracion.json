@@ -1,0 +1,9 @@
+{
+ "sigma": 8.0,
+ "ventaja": "grupo",
+ "solo_positiva": false,
+ "fp32": true,
+ "lr": 1e-05,
+ "num_iterations": 1,
+ "pasos_max": 400
+}

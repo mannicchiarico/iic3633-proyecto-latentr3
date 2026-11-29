@@ -1,0 +1,71 @@
+{
+ "categoria": "Toys_and_Games",
+ "n_prompts": 48,
+ "num_generations": 8,
+ "seed": 0,
+ "norma_latente_mediana": 94.44675064086914,
+ "norma_token_prompt_mediana": 1.0059773921966553,
+ "recompensa_sin_ruido_media": -1.6705217361450195,
+ "desv_entre_prompts": 0.5263416171073914,
+ "sigma": {
+  "0.0": {
+   "norma_ruido_esperada": 0.0,
+   "desv_dentro_del_grupo": 0.0031751692295074463,
+   "con_ruido_menos_sin_ruido": -0.00027673193835653365,
+   "dentro_sobre_entre": 0.006032525561749935
+  },
+  "1.5": {
+   "norma_ruido_esperada": 58.78775382679627,
+   "desv_dentro_del_grupo": 0.003975568804889917,
+   "con_ruido_menos_sin_ruido": -0.0008208478684537113,
+   "dentro_sobre_entre": 0.007553210016340017
+  },
+  "3.0": {
+   "norma_ruido_esperada": 117.57550765359254,
+   "desv_dentro_del_grupo": 0.005726903676986694,
+   "con_ruido_menos_sin_ruido": -0.00045083463191986084,
+   "dentro_sobre_entre": 0.010880582965910435
+  },
+  "5.0": {
+   "norma_ruido_esperada": 195.95917942265424,
+   "desv_dentro_del_grupo": 0.010304748080670834,
+   "con_ruido_menos_sin_ruido": -0.002558663487434387,
+   "dentro_sobre_entre": 0.019578060135245323
+  },
+  "8.0": {
+   "norma_ruido_esperada": 313.53468707624677,
+   "desv_dentro_del_grupo": 0.06345916539430618,
+   "con_ruido_menos_sin_ruido": -0.03281503543257713,
+   "dentro_sobre_entre": 0.12056649476289749
+  },
+  "10.0": {
+   "norma_ruido_esperada": 391.9183588453085,
+   "desv_dentro_del_grupo": 0.18660728633403778,
+   "con_ruido_menos_sin_ruido": -0.15897779166698456,
+   "dentro_sobre_entre": 0.3545364439487457
+  },
+  "15.0": {
+   "norma_ruido_esperada": 587.8775382679627,
+   "desv_dentro_del_grupo": 0.5729109048843384,
+   "con_ruido_menos_sin_ruido": -0.7226244807243347,
+   "dentro_sobre_entre": 1.0884772539138794
+  }
+ },
+ "ablacion": {
+  "latente nulo": {
+   "recompensa_media": -2.6056644916534424,
+   "diferencia_media": -0.9351428151130676
+  },
+  "embedding promedio del prompt": {
+   "recompensa_media": -2.5839996337890625,
+   "diferencia_media": -0.9134777188301086
+  },
+  "embedding crudo de <|Thought|>": {
+   "recompensa_media": -2.9601709842681885,
+   "diferencia_media": -1.2896493673324585
+  }
+ },
+ "checkpoints": {},
+ "segundos": 23.14544415473938,
+ "memoria_max_gb": 6.299455642700195
+}
