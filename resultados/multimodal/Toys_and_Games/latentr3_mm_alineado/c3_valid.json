@@ -1,0 +1,32 @@
+{
+ "alineado": {
+  "eval_loss con imágenes": 0.5746287264261473,
+  "eval_loss sin imágenes": 0.5747675837368569,
+  "sin − con (por fila)": {
+   "filas": 6737,
+   "media": 0.00010426113309250354,
+   "IC95": [
+    -3.3274251559411384e-05,
+    0.00023742759916846892
+   ],
+   "fracción de filas > 0": 0.510464598485973
+  },
+  "C3 valid": false
+ },
+ "sin alinear (M5)": {
+  "eval_loss con imágenes": 0.572855908167203,
+  "eval_loss sin imágenes": 0.5728431629475748,
+  "sin − con (por fila)": {
+   "filas": 6737,
+   "media": -4.1782000830869235e-05,
+   "IC95": [
+    -0.0001443099696324165,
+    5.775992237823255e-05
+   ],
+   "fracción de filas > 0": 0.4950274602938994
+  },
+  "C3 valid": false
+ },
+ "reproduce eval_loss de M5 (dif.)": 8.265327231116171e-05,
+ "eval_loss del SFT alineado (Trainer)": 0.574705958366394
+}

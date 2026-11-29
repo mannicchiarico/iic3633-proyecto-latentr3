@@ -1,0 +1,98 @@
+{
+ "alineado": {
+  "eval_loss": {
+   "normal": 0.5746287264261473,
+   "solo vía latente": 0.5747234208337985,
+   "sin vía latente": 0.5746067676881124,
+   "sin imágenes": 0.5747675837368569
+  },
+  "diferencias": {
+   "sin imágenes − solo vía latente (C5a)": {
+    "filas": 6737,
+    "media": 1.3148151452666796e-05,
+    "IC95": [
+     -7.41306556899636e-05,
+     0.00010600290143435046
+    ],
+    "fracción de filas > 0": 0.49933204690515065
+   },
+   "sin vía latente − normal (C5b)": {
+    "filas": 6737,
+    "media": 5.316164812007585e-07,
+    "IC95": [
+     -8.48948091617172e-05,
+     8.945125813367474e-05
+    ],
+    "fracción de filas > 0": 0.4960664984414428
+   },
+   "sin imágenes − sin vía latente (vía directa)": {
+    "filas": 6737,
+    "media": 0.00010372951661130278,
+    "IC95": [
+     -3.172407146049385e-05,
+     0.0002385852901062572
+    ],
+    "fracción de filas > 0": 0.51565978922369
+   },
+   "sin imágenes − normal (total, C3)": {
+    "filas": 6737,
+    "media": 0.00010426113309250354,
+    "IC95": [
+     -3.4875661273374526e-05,
+     0.00024173129509149724
+    ],
+    "fracción de filas > 0": 0.510464598485973
+   }
+  },
+  "C5a": false,
+  "C5b": false
+ },
+ "sin alinear (M5)": {
+  "eval_loss": {
+   "normal": 0.572855908167203,
+   "solo vía latente": 0.5727966496626948,
+   "sin vía latente": 0.5728128132153335,
+   "sin imágenes": 0.5728431629475748
+  },
+  "diferencias": {
+   "sin imágenes − solo vía latente (C5a)": {
+    "filas": 6737,
+    "media": 2.5300979124024373e-05,
+    "IC95": [
+     -5.871524736123771e-05,
+     0.00010782805840672395
+    ],
+    "fracción de filas > 0": 0.43609915392607984
+   },
+   "sin vía latente − normal (C5b)": {
+    "filas": 6737,
+    "media": -3.8888405388251143e-05,
+    "IC95": [
+     -0.00011909701902216522,
+     4.331445024069261e-05
+    ],
+    "fracción de filas > 0": 0.432833605462372
+   },
+   "sin imágenes − sin vía latente (vía directa)": {
+    "filas": 6737,
+    "media": -2.8935954426180947e-06,
+    "IC95": [
+     -0.00010213746078204846,
+     0.00010023916274331423
+    ],
+    "fracción de filas > 0": 0.502003859284548
+   },
+   "sin imágenes − normal (total, C3)": {
+    "filas": 6737,
+    "media": -4.1782000830869235e-05,
+    "IC95": [
+     -0.00014328894696485607,
+     6.297910524974107e-05
+    ],
+    "fracción de filas > 0": 0.4950274602938994
+   }
+  },
+  "C5a": false,
+  "C5b": false
+ }
+}

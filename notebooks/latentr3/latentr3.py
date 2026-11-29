@@ -326,7 +326,7 @@ def _escribir(ruta, datos):
 
 def entrenar_sft(categoria, base, salida, sample_train=-1, sample_valid=-1, micro_batch=MICRO_SFT, checkpointing=True,
                  optim_cpu=True, borrar_intermedios=True, modelo_base=BASE_MODEL, crear_tokenizer=None,
-                 crear_dataset=None, crear_modelo=None, args_extra=None):
+                 crear_dataset=None, crear_modelo=None, args_extra=None, archivos=None):
     """SFT de LatentR3 en una categoría (latent_attention_train.py). Retoma desde el último checkpoint y se salta si
     ya terminó.
 
@@ -336,6 +336,7 @@ def entrenar_sft(categoria, base, salida, sample_train=-1, sample_valid=-1, micr
     crear_tokenizer, crear_dataset y crear_modelo (por defecto tokenizer_con_latente, dataset_sft y
     modelo_base_latente) permiten entrenar una variante con el mismo procedimiento (la usa
     ../multimodal/latentr3_mm.py). args_extra cambia argumentos de TrainingArguments (lo usa rl_variantes.py).
+    archivos = (train, valid) reemplaza los CSV del split (lo usa ../multimodal/alineacion_mm.py).
     """
     from transformers import Trainer, EarlyStoppingCallback, DataCollatorForSeq2Seq
     crear_tokenizer = crear_tokenizer or tokenizer_con_latente
@@ -353,8 +354,10 @@ def entrenar_sft(categoria, base, salida, sample_train=-1, sample_valid=-1, micr
     os.makedirs(salida, exist_ok=True)
 
     tokenizer = crear_tokenizer(modelo_base)
-    train = crear_dataset(tokenizer, buscar_archivo(base, "train", categoria), categoria, sample_train)
-    valid = crear_dataset(tokenizer, buscar_archivo(base, "valid", categoria), categoria, sample_valid)
+    archivo_train, archivo_valid = archivos or (buscar_archivo(base, "train", categoria),
+                                                buscar_archivo(base, "valid", categoria))
+    train = crear_dataset(tokenizer, archivo_train, categoria, sample_train)
+    valid = crear_dataset(tokenizer, archivo_valid, categoria, sample_valid)
     modelo = crear_modelo(tokenizer, modelo_base)
     args = args_sft(dir_trainer, micro_batch, checkpointing, **(args_extra or {}))
     cronometro = _cronometro()

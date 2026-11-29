@@ -1,0 +1,38 @@
+{
+ "eval_loss": {
+  "normal": 0.572855908167203,
+  "barajada": 0.5728166258808236,
+  "sin imágenes": 0.5728431629475748
+ },
+ "filas": 6737,
+ "diferencias": {
+  "barajada − normal (propia de cada ítem)": {
+   "filas": 6737,
+   "media": -4.4635303936139354e-05,
+   "IC95": [
+    -0.00013851791430392738,
+    4.493595574242637e-05
+   ],
+   "fracción de filas > 0": 0.49918361288407304
+  },
+  "sin imágenes − barajada (vector común)": {
+   "filas": 6737,
+   "media": 2.853303105270119e-06,
+   "IC95": [
+    -9.666083112256197e-05,
+    0.00010695114747721868
+   ],
+   "fracción de filas > 0": 0.49205877987234675
+  },
+  "sin imágenes − normal (total, C3)": {
+   "filas": 6737,
+   "media": -4.1782000830869235e-05,
+   "IC95": [
+    -0.0001444368612389522,
+    5.7840001933908297e-05
+   ],
+   "fracción de filas > 0": 0.4950274602938994
+  }
+ },
+ "C3b": false
+}

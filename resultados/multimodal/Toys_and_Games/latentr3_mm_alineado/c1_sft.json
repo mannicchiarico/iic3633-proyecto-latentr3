@@ -1,0 +1,134 @@
+{
+ "SFT alineado (LLM y proyector del SFT)": {
+  "pérdida media por token": {
+   "imagen": 1.6842640960792399,
+   "barajada": 1.6847924612484049,
+   "sin marcador": 1.7109671599262035
+  },
+  "comparaciones": {
+   "barajada − imagen": {
+    "filas": 567,
+    "media": 0.0005283651691645441,
+    "IC95": [
+     -0.00019417700280860482,
+     0.0012783349322844605
+    ],
+    "fracción de filas > 0": 0.5026455026455027
+   },
+   "sin marcador − imagen": {
+    "filas": 567,
+    "media": 0.026703063846963464,
+    "IC95": [
+     0.024764851977316964,
+     0.02862441867347282
+    ],
+    "fracción de filas > 0": 0.8853615520282186
+   }
+  },
+  "recuperación": {
+   "ítems": 200,
+   "azar top-1": 0.005,
+   "azar top-10": 0.05,
+   "log p": {
+    "top-1": 0.01,
+    "top-10": 0.05,
+    "rango medio": 99.54
+   },
+   "PMI": {
+    "top-1": 0.005,
+    "top-10": 0.05,
+    "rango medio": 99.765
+   }
+  },
+  "C1": false,
+  "lee lo propio de cada imagen": false
+ },
+ "Qwen base + proyector del SFT alineado": {
+  "pérdida media por token": {
+   "imagen": 3.2341541369793987,
+   "barajada": 3.9930607744310107,
+   "sin marcador": 6.534393458986113
+  },
+  "comparaciones": {
+   "barajada − imagen": {
+    "filas": 567,
+    "media": 0.7589066374516127,
+    "IC95": [
+     0.7158321302056329,
+     0.8043231300271878
+    ],
+    "fracción de filas > 0": 0.9506172839506173
+   },
+   "sin marcador − imagen": {
+    "filas": 567,
+    "media": 3.3002393220067145,
+    "IC95": [
+     3.203747437613323,
+     3.3989722391855306
+    ],
+    "fracción de filas > 0": 1.0
+   }
+  },
+  "recuperación": {
+   "ítems": 200,
+   "azar top-1": 0.005,
+   "azar top-10": 0.05,
+   "log p": {
+    "top-1": 0.075,
+    "top-10": 0.245,
+    "rango medio": 70.92
+   },
+   "PMI": {
+    "top-1": 0.145,
+    "top-10": 0.48,
+    "rango medio": 38.935
+   }
+  },
+  "C1": true,
+  "lee lo propio de cada imagen": true
+ },
+ "M5 (LLM y proyector del SFT sin alinear)": {
+  "pérdida media por token": {
+   "imagen": 1.3936828319707015,
+   "barajada": 1.3951536750030509,
+   "sin marcador": 1.4305920182542955
+  },
+  "comparaciones": {
+   "barajada − imagen": {
+    "filas": 567,
+    "media": 0.0014708430323492122,
+    "IC95": [
+     -0.0013748579191596778,
+     0.00441992915497482
+    ],
+    "fracción de filas > 0": 0.47266313932980597
+   },
+   "sin marcador − imagen": {
+    "filas": 567,
+    "media": 0.03690918628359364,
+    "IC95": [
+     0.03404915002187433,
+     0.03966036080093165
+    ],
+    "fracción de filas > 0": 0.9294532627865961
+   }
+  },
+  "recuperación": {
+   "ítems": 200,
+   "azar top-1": 0.005,
+   "azar top-10": 0.05,
+   "log p": {
+    "top-1": 0.005,
+    "top-10": 0.05,
+    "rango medio": 99.24
+   },
+   "PMI": {
+    "top-1": 0.0,
+    "top-10": 0.055,
+    "rango medio": 96.255
+   }
+  },
+  "C1": false,
+  "lee lo propio de cada imagen": false
+ }
+}
