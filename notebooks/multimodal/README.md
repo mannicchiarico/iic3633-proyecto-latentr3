@@ -154,18 +154,20 @@ Test de Toys (6738 filas, 0 títulos fuera del catálogo), celda 14. "Sin imáge
 | LatentR3 only SFT (texto) | 0.0760 | 0.1067 | 0.0561 | 0.0660 |
 | BIGRec | 0.0770 | 0.1060 | 0.0563 | 0.0657 |
 | D3 | 0.0873 | 0.1153 | 0.0649 | 0.0740 |
+| D3 + SFT + SigLIP (`length_penalty` 0) | 0.0895 | 0.1138 | 0.0661 | 0.0741 |
+| D3 + LatentR3 (texto) | 0.0901 | 0.1141 | 0.0662 | 0.0740 |
 
 - **El modelo no usa las imágenes.** Con y sin imágenes, el HR@10 difiere en 18 filas (8 a favor y 10 en contra; McNemar p = 0,81), y el IC95 de la diferencia de NDCG@10 incluye el 0. Tampoco cambia ningún grupo (cola larga, historial con o sin imagen). La loss de `valid` es la del SFT de texto hasta el cuarto decimal (0,5729).
 - **Frente al SFT de texto**, la ventaja es chica: solo es significativa en @5 (p = 0,057 con imágenes y 0,040 sin ellas) y no en @10. Como la ablación la tiene igual, no viene de lo visual. Puede venir de los marcadores extra del prompt, del vector `sin_imagen` o de la variación entre corridas; con una semilla no se puede separar.
-- **No supera a D3,** que gana de forma significativa (HR@10: 164 filas a favor y 111 en contra, p = 0,0017). Esa ventaja viene de la decodificación de D3 (`length_penalty` 0), no del modelo. La comparación justa es D3 + SFT + SigLIP, en la celda 16, que todavía no se corre.
+- **No supera a D3,** que gana de forma significativa (HR@10: 164 filas a favor y 111 en contra, p = 0,0017). Esa ventaja viene de la decodificación de D3 (`length_penalty` 0), no del modelo: con la misma decodificación (D3 + SFT + SigLIP, celda 16), el modelo multimodal queda igual que D3 (HR@10 109 / 119 filas, p = 0,55) y que D3 + LatentR3 de texto (105 / 107, p = 0,95). Tampoco le gana a D3 en las filas con todo el historial con imagen (HR@10 0,1198 frente a 0,1233).
 - **Por qué el modelo ignora las imágenes:** el proyector quedó con pesos estadísticamente iguales a los de su inicialización aleatoria. Su std es 0,02005, la curtosis es la de una gaussiana y los valores singulares quedan dentro del rango de una matriz aleatoria. El bias sí se movió, así que recibió gradiente, pero muy poco. Las imágenes entran como una proyección al azar de SigLIP, y el modelo usa los títulos.
 
-El detalle (pareado, grupos) está en `analisis.json`, y el diagnóstico en `mm.diagnosticar_proyector`.
+El detalle (pareado, grupos) está en `analisis.json`; el de D3 + SFT + SigLIP y el diagnóstico del proyector (`mm.diagnosticar_proyector`), en `analisis_d3.json`.
 
 ### Dónde quedan los resultados
 
-- **Local (no versionado):** `checkpoints/latentr3_mm/Toys_and_Games/`, con `sft/modelo/`, `sft/entrenamiento.json`, `sft/predicciones/test/` y `sft/predicciones/test_sin_imagenes/` (y, si se corre el RL, `rl_1e-5/`).
-- **Versionado** (lo copia la celda 14): `resultados/multimodal/Toys_and_Games/latentr3_mm/`, con `entrenamiento.json`, `predicciones/{test,test_sin_imagenes}/` (`final_result.json` y `registro.json`) y `analisis.json`.
+- **Local (no versionado):** `checkpoints/latentr3_mm/Toys_and_Games/`, con `sft/modelo/`, `sft/entrenamiento.json`, `sft/predicciones/test/`, `sft/predicciones/test_sin_imagenes/` y `sft/predicciones/test_d3/` (y, si se corre el RL, `rl_1e-5/`).
+- **Versionado** (lo copian las celdas 14 y 16): `resultados/multimodal/Toys_and_Games/latentr3_mm/`, con `entrenamiento.json`, `predicciones/{test,test_sin_imagenes,test_d3}/` (`final_result.json` y `registro.json`), `analisis.json` y `analisis_d3.json`.
 
 ## Alineación del proyector (`latentr3_mm_alineado.ipynb`)
 
@@ -240,7 +242,7 @@ Toys, una semilla, 2026-11-28. Las cifras completas están en `docs/context/mult
 
 **Alineación:** funciona. En los 567 ítems de validación, la pérdida del título por token es 3,233 con la imagen del ítem, 4,022 con la de otro ítem y 6,534 sin imagen. La imagen propia gana en el 94,9 % de los ítems. En la recuperación de 200 × 200 títulos, el título correcto queda entre los 10 primeros en el 50,5 % de los casos (azar: 5 %). El proyector tiene 59 valores singulares sobre el borde de una matriz aleatoria.
 
-**SFT con el proyector alineado:** mejor `eval_loss` 0,5747 (época 2), frente a 0,5729 del SFT + SigLIP sin alinear. Con una semilla, la diferencia no permite concluir nada. El proyector cambió solo un 3 % en el SFT y sigue alineado.
+**SFT con el proyector alineado:** mejor `eval_loss` 0,5747 (época 2), frente a 0,5729 del SFT + SigLIP sin alinear. Con una semilla, la diferencia no permite concluir nada. El proyector cambió solo un 3 % en el SFT y sigue alineado: el coseno entre la proyección de cada imagen antes y después del SFT es 0,9999 en promedio. El vector de imagen tiene una norma ~10 veces la de un embedding de texto. Está en [`proyector_tras_sft.ipynb`](proyector_tras_sft.ipynb) (solo CPU, segundos).
 
 **¿Usa las imágenes?** No. En `valid`:
 

@@ -1,0 +1,336 @@
+{
+ "métricas": {
+  "D3": {
+   "HR@1": 0.04111012169783319,
+   "HR@3": 0.06930840011872959,
+   "HR@5": 0.08726625111308994,
+   "HR@10": 0.11531611754229741,
+   "HR@20": 0.11531611754229741,
+   "NDCG@1": 0.04111012169783319,
+   "NDCG@3": 0.05756047791364604,
+   "NDCG@5": 0.06491076913172104,
+   "NDCG@10": 0.07400875912418675,
+   "NDCG@20": 0.07400875912418675,
+   "fuera del catálogo": 0,
+   "repetidos": 0,
+   "filas": 6738
+  },
+  "D3 + LatentR3 (RL texto)": {
+   "HR@1": 0.040516473731077474,
+   "HR@3": 0.07272187592757495,
+   "HR@5": 0.09008607895517957,
+   "HR@10": 0.11412882160878599,
+   "HR@20": 0.11412882160878599,
+   "NDCG@1": 0.040516473731077474,
+   "NDCG@3": 0.059067549562185274,
+   "NDCG@5": 0.0662011943381023,
+   "NDCG@10": 0.07403231016309901,
+   "NDCG@20": 0.07403231016309901,
+   "fuera del catálogo": 0,
+   "repetidos": 0,
+   "filas": 6738
+  },
+  "SFT + SigLIP": {
+   "HR@1": 0.037102997922232116,
+   "HR@3": 0.06129415256752745,
+   "HR@5": 0.07969723953695458,
+   "HR@10": 0.10745028198278421,
+   "HR@20": 0.10745028198278421,
+   "NDCG@1": 0.037102997922232116,
+   "NDCG@3": 0.05085025661228467,
+   "NDCG@5": 0.05841181243806768,
+   "NDCG@10": 0.06739923028334704,
+   "NDCG@20": 0.06739923028334704,
+   "fuera del catálogo": 0,
+   "repetidos": 0,
+   "filas": 6738
+  },
+  "D3 + SFT + SigLIP": {
+   "HR@1": 0.04140694568121104,
+   "HR@3": 0.07183140397744138,
+   "HR@5": 0.08949243098842387,
+   "HR@10": 0.11383199762540813,
+   "HR@20": 0.11383199762540813,
+   "NDCG@1": 0.04140694568121104,
+   "NDCG@3": 0.05883437101619868,
+   "NDCG@5": 0.06613487474450214,
+   "NDCG@10": 0.07405401456501542,
+   "NDCG@20": 0.07405401456501542,
+   "fuera del catálogo": 0,
+   "repetidos": 0,
+   "filas": 6738
+  }
+ },
+ "pareado": {
+  "SFT + SigLIP → D3": {
+   "listas idénticas": 0,
+   "mismo conjunto de 10": 12,
+   "mismo top-1": 2093,
+   "filas": 6738,
+   "@5": {
+    "HR SFT + SigLIP": 0.07969723953695458,
+    "HR D3": 0.08726625111308994,
+    "filas que gana": 156,
+    "filas que pierde": 105,
+    "McNemar exacto p": 0.0019123851646573318,
+    "dif. NDCG": 0.00649895669365327,
+    "dif. NDCG IC95 bootstrap": [
+     0.0036235005841254316,
+     0.009641737185144442
+    ]
+   },
+   "@10": {
+    "HR SFT + SigLIP": 0.10745028198278421,
+    "HR D3": 0.11531611754229741,
+    "filas que gana": 164,
+    "filas que pierde": 111,
+    "McNemar exacto p": 0.0016653032084298757,
+    "dif. NDCG": 0.006609528840839646,
+    "dif. NDCG IC95 bootstrap": [
+     0.003896725754282157,
+     0.009313233217134445
+    ]
+   }
+  },
+  "SFT + SigLIP → D3 + SFT + SigLIP": {
+   "listas idénticas": 2,
+   "mismo conjunto de 10": 1065,
+   "mismo top-1": 2819,
+   "filas": 6738,
+   "@5": {
+    "HR SFT + SigLIP": 0.07969723953695458,
+    "HR D3 + SFT + SigLIP": 0.08949243098842387,
+    "filas que gana": 120,
+    "filas que pierde": 54,
+    "McNemar exacto p": 6.178035816936493e-07,
+    "dif. NDCG": 0.007723062306434396,
+    "dif. NDCG IC95 bootstrap": [
+     0.005308561938330559,
+     0.010282344070536124
+    ]
+   },
+   "@10": {
+    "HR SFT + SigLIP": 0.10745028198278421,
+    "HR D3 + SFT + SigLIP": 0.11383199762540813,
+    "filas que gana": 80,
+    "filas que pierde": 37,
+    "McNemar exacto p": 8.717436729426461e-05,
+    "dif. NDCG": 0.006654784281668356,
+    "dif. NDCG IC95 bootstrap": [
+     0.004570522857385248,
+     0.008853193158784134
+    ]
+   }
+  },
+  "D3 → D3 + SFT + SigLIP": {
+   "listas idénticas": 0,
+   "mismo conjunto de 10": 31,
+   "mismo top-1": 3526,
+   "filas": 6738,
+   "@5": {
+    "HR D3": 0.08726625111308994,
+    "HR D3 + SFT + SigLIP": 0.08949243098842387,
+    "filas que gana": 95,
+    "filas que pierde": 80,
+    "McNemar exacto p": 0.2898925237752064,
+    "dif. NDCG": 0.0012241056127811263,
+    "dif. NDCG IC95 bootstrap": [
+     -0.0014197084856795185,
+     0.0037063211638662247
+    ]
+   },
+   "@10": {
+    "HR D3": 0.11531611754229741,
+    "HR D3 + SFT + SigLIP": 0.11383199762540813,
+    "filas que gana": 109,
+    "filas que pierde": 119,
+    "McNemar exacto p": 0.5512435649994101,
+    "dif. NDCG": 4.525544082870978e-05,
+    "dif. NDCG IC95 bootstrap": [
+     -0.002455629200942186,
+     0.0025703082711690953
+    ]
+   }
+  },
+  "D3 + LatentR3 (RL texto) → D3 + SFT + SigLIP": {
+   "listas idénticas": 0,
+   "mismo conjunto de 10": 33,
+   "mismo top-1": 3678,
+   "filas": 6738,
+   "@5": {
+    "HR D3 + LatentR3 (RL texto)": 0.09008607895517957,
+    "HR D3 + SFT + SigLIP": 0.08949243098842387,
+    "filas que gana": 77,
+    "filas que pierde": 81,
+    "McNemar exacto p": 0.811456607204291,
+    "dif. NDCG": -6.631959360011816e-05,
+    "dif. NDCG IC95 bootstrap": [
+     -0.0024749161422494364,
+     0.0022050036798530273
+    ]
+   },
+   "@10": {
+    "HR D3 + LatentR3 (RL texto)": 0.11412882160878599,
+    "HR D3 + SFT + SigLIP": 0.11383199762540813,
+    "filas que gana": 105,
+    "filas que pierde": 107,
+    "McNemar exacto p": 0.9452656464419973,
+    "dif. NDCG": 2.1704401916547502e-05,
+    "dif. NDCG IC95 bootstrap": [
+     -0.0022054277041145647,
+     0.002153854214569583
+    ]
+   }
+  }
+ },
+ "grupos": {
+  "objetivo con ≤5 interacciones": {
+   "filas": 2079,
+   "D3 HR@5": 0.04040404040404041,
+   "D3 NDCG@5": 0.03063529621826446,
+   "D3 HR@10": 0.05916305916305916,
+   "D3 NDCG@10": 0.036695927477551,
+   "D3 + LatentR3 (RL texto) HR@5": 0.042328042328042326,
+   "D3 + LatentR3 (RL texto) NDCG@5": 0.03234074654403372,
+   "D3 + LatentR3 (RL texto) HR@10": 0.05916305916305916,
+   "D3 + LatentR3 (RL texto) NDCG@10": 0.037828414383570555,
+   "SFT + SigLIP HR@5": 0.04425204425204425,
+   "SFT + SigLIP NDCG@5": 0.03091735857934327,
+   "SFT + SigLIP HR@10": 0.05916305916305916,
+   "SFT + SigLIP NDCG@10": 0.0356892742089214,
+   "D3 + SFT + SigLIP HR@5": 0.04377104377104377,
+   "D3 + SFT + SigLIP NDCG@5": 0.032990976707299516,
+   "D3 + SFT + SigLIP HR@10": 0.059644059644059645,
+   "D3 + SFT + SigLIP NDCG@10": 0.03817638669781278
+  },
+  "objetivo con >5": {
+   "filas": 4659,
+   "D3 HR@5": 0.1081777205408886,
+   "D3 NDCG@5": 0.08020561956895533,
+   "D3 HR@10": 0.14037347070186734,
+   "D3 NDCG@10": 0.09065897955633004,
+   "D3 + LatentR3 (RL texto) HR@5": 0.11139729555698648,
+   "D3 + LatentR3 (RL texto) NDCG@5": 0.08131084683088334,
+   "D3 + LatentR3 (RL texto) HR@10": 0.13865636402661516,
+   "D3 + LatentR3 (RL texto) NDCG@10": 0.09018768670863216,
+   "SFT + SigLIP HR@5": 0.09551405881090362,
+   "SFT + SigLIP NDCG@5": 0.07068074774012541,
+   "SFT + SigLIP HR@10": 0.12899763897832153,
+   "SFT + SigLIP NDCG@10": 0.08154926219550228,
+   "D3 + SFT + SigLIP HR@5": 0.1098948272161408,
+   "D3 + SFT + SigLIP NDCG@5": 0.0809247790199567,
+   "D3 + SFT + SigLIP HR@10": 0.13801244902339557,
+   "D3 + SFT + SigLIP NDCG@10": 0.09006379956950447
+  },
+  "historial completo con imagen": {
+   "filas": 5067,
+   "D3 HR@5": 0.0941385435168739,
+   "D3 NDCG@5": 0.07073699517847866,
+   "D3 HR@10": 0.12334714821393329,
+   "D3 NDCG@10": 0.08019676589894971,
+   "D3 + LatentR3 (RL texto) HR@5": 0.09591474245115453,
+   "D3 + LatentR3 (RL texto) NDCG@5": 0.07123215663649564,
+   "D3 + LatentR3 (RL texto) HR@10": 0.12236037102822182,
+   "D3 + LatentR3 (RL texto) NDCG@10": 0.07979184633085734,
+   "SFT + SigLIP HR@5": 0.08545490428261299,
+   "SFT + SigLIP NDCG@5": 0.0635153625788238,
+   "SFT + SigLIP HR@10": 0.11387408723110322,
+   "SFT + SigLIP NDCG@10": 0.07273201233345752,
+   "D3 + SFT + SigLIP HR@5": 0.09591474245115453,
+   "D3 + SFT + SigLIP NDCG@5": 0.07152836741571215,
+   "D3 + SFT + SigLIP HR@10": 0.11979475034537201,
+   "D3 + SFT + SigLIP NDCG@10": 0.07929679283279151
+  },
+  "historial con algún ítem sin imagen": {
+   "filas": 1671,
+   "D3 HR@5": 0.06642728904847396,
+   "D3 NDCG@5": 0.0472438107960403,
+   "D3 HR@10": 0.09096349491322561,
+   "D3 NDCG@10": 0.05524476730627892,
+   "D3 + LatentR3 (RL texto) HR@5": 0.07241172950329144,
+   "D3 + LatentR3 (RL texto) NDCG@5": 0.050945726973673305,
+   "D3 + LatentR3 (RL texto) HR@10": 0.08916816277678037,
+   "D3 + LatentR3 (RL texto) NDCG@10": 0.05656757661310968,
+   "SFT + SigLIP HR@5": 0.06223818073010173,
+   "SFT + SigLIP NDCG@5": 0.04293623579940085,
+   "SFT + SigLIP HR@10": 0.08797127468581688,
+   "SFT + SigLIP NDCG@10": 0.05122855006317379,
+   "D3 + SFT + SigLIP HR@5": 0.07001795332136446,
+   "D3 + SFT + SigLIP NDCG@5": 0.04978010073790571,
+   "D3 + SFT + SigLIP HR@10": 0.09575104727707959,
+   "D3 + SFT + SigLIP NDCG@10": 0.05815625425213616
+  }
+ },
+ "diagnóstico del proyector": {
+  "capas nuevas": {
+   "proyector.weight": {
+    "std": 0.02005387470126152,
+    "curtosis": 2.9843480587005615,
+    "máx |x|": 0.1103515625,
+    "valor singular máx.": 1.465778112411499,
+    "valor singular mín.": 0.1070062518119812,
+    "borde MP sup. (aleatoria)": 1.4665992440765006,
+    "borde MP inf. (aleatoria)": 0.1052970882050728,
+    "valores singulares sobre el borde": 0
+   },
+   "proyector.bias": {
+    "std": 0.0019065992673859,
+    "curtosis": 3.1448471546173096,
+    "máx |x|": 0.007476806640625
+   },
+   "sin_imagen.weight": {
+    "std": 0.02019740268588066,
+    "curtosis": 2.9281742572784424,
+    "máx |x|": 0.06494140625
+   },
+   "attention.query.weight": {
+    "std": 0.020003769546747208,
+    "curtosis": 2.9975972175598145,
+    "máx |x|": 0.1005859375,
+    "valor singular máx.": 1.6649589538574219,
+    "valor singular mín.": 0.0002217214205302298,
+    "borde MP sup. (aleatoria)": 1.567968906296185,
+    "borde MP inf. (aleatoria)": 0.0,
+    "valores singulares sobre el borde": 1
+   },
+   "attention.query.bias": {
+    "std": 0.0015949307708069682,
+    "curtosis": 4.806931018829346,
+    "máx |x|": 0.0111083984375
+   },
+   "attention.key.weight": {
+    "std": 0.020010624080896378,
+    "curtosis": 2.9932444095611572,
+    "máx |x|": 0.10205078125,
+    "valor singular máx.": 1.5728644132614136,
+    "valor singular mín.": 4.852623533224687e-06,
+    "borde MP sup. (aleatoria)": 1.5685061898510635,
+    "borde MP inf. (aleatoria)": 0.0,
+    "valores singulares sobre el borde": 1
+   },
+   "attention.value.weight": {
+    "std": 0.020025135949254036,
+    "curtosis": 2.993501901626587,
+    "máx |x|": 0.10498046875,
+    "valor singular máx.": 1.692724585533142,
+    "valor singular mín.": 0.0003908256476279348,
+    "borde MP sup. (aleatoria)": 1.569643683377166,
+    "borde MP inf. (aleatoria)": 0.0,
+    "valores singulares sobre el borde": 1
+   },
+   "attention.value.bias": {
+    "std": 0.002778819762170315,
+    "curtosis": 3.7188103199005127,
+    "máx |x|": 0.01287841796875
+   }
+  },
+  "vectores": {
+   "norma media de los embeddings de token de texto": 1.033254861831665,
+   "norma media de proyector(imagen)": 0.8941547274589539,
+   "norma de la media de proyector(imagen)": 0.6739648580551147,
+   "norma de sin_imagen": 0.7915548086166382,
+   "coseno medio entre imágenes proyectadas": 0.5698690414428711,
+   "coseno medio entre features SigLIP": 0.46923333406448364
+  }
+ }
+}
