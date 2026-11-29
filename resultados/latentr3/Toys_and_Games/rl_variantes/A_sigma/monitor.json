@@ -1,0 +1,29 @@
+[
+ {
+  "paso": 0,
+  "segundos": 30.862606287002563,
+  "media": -1.9532224531285465,
+  "mediana": -1.6629825830459595,
+  "ppl_max": 33.82875061035156,
+  "filas_mejor_que_sft": 0,
+  "filas_peor_que_sft": 0
+ },
+ {
+  "paso": 100,
+  "segundos": 1013.0984628200531,
+  "media": -1.955725175794214,
+  "mediana": -1.663195013999939,
+  "ppl_max": 34.353939056396484,
+  "filas_mejor_que_sft": 112,
+  "filas_peor_que_sft": 144
+ },
+ {
+  "paso": 200,
+  "segundos": 1994.1882004737854,
+  "media": -2.900850408244878,
+  "mediana": -2.28211510181427,
+  "ppl_max": 46.7000732421875,
+  "filas_mejor_que_sft": 19,
+  "filas_peor_que_sft": 237
+ }
+]

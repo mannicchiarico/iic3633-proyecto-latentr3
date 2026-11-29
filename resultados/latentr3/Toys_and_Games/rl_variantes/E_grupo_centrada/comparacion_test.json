@@ -1,0 +1,62 @@
+{
+ "only SFT \u2192 E_grupo_centrada": {
+  "listas id\u00e9nticas": 3,
+  "mismo conjunto de 10": 280,
+  "mismo top-1": 2274,
+  "filas": 6738,
+  "@5": {
+   "HR only SFT": 0.07598693974473138,
+   "HR E_grupo_centrada": 0.03695458593054319,
+   "filas que gana": 47,
+   "filas que pierde": 310,
+   "McNemar exacto p": 1.2322634832815352e-48,
+   "dif. NDCG": -0.0334210240258825,
+   "dif. NDCG IC95 bootstrap": [
+    -0.03787556982958889,
+    -0.029097720206550864
+   ]
+  },
+  "@10": {
+   "HR only SFT": 0.10670822202433956,
+   "HR E_grupo_centrada": 0.06693380825170674,
+   "filas que gana": 71,
+   "filas que pierde": 339,
+   "McNemar exacto p": 5.7588678216055704e-43,
+   "dif. NDCG": -0.03362392604688456,
+   "dif. NDCG IC95 bootstrap": [
+    -0.037841949615994554,
+    -0.029605678827735755
+   ]
+  }
+ },
+ "RL 1e-5 (texto) \u2192 E_grupo_centrada": {
+  "listas id\u00e9nticas": 4,
+  "mismo conjunto de 10": 284,
+  "mismo top-1": 2269,
+  "filas": 6738,
+  "@5": {
+   "HR RL 1e-5 (texto)": 0.07672899970317602,
+   "HR E_grupo_centrada": 0.03695458593054319,
+   "filas que gana": 46,
+   "filas que pierde": 314,
+   "McNemar exacto p": 3.491600678601381e-50,
+   "dif. NDCG": -0.03383408866613898,
+   "dif. NDCG IC95 bootstrap": [
+    -0.038239959267982224,
+    -0.029529830687200376
+   ]
+  },
+  "@10": {
+   "HR RL 1e-5 (texto)": 0.10670822202433956,
+   "HR E_grupo_centrada": 0.06693380825170674,
+   "filas que gana": 71,
+   "filas que pierde": 339,
+   "McNemar exacto p": 5.7588678216055704e-43,
+   "dif. NDCG": -0.033782324529392574,
+   "dif. NDCG IC95 bootstrap": [
+    -0.0379839297931673,
+    -0.029717223965287753
+   ]
+  }
+ }
+}

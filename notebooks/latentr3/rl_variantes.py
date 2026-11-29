@@ -22,9 +22,15 @@ En nuestro entorno el RL publicado colapsa (lr 5e-4, 1e-4, 5e-5) o no cambia nad
 - Control: seguir el SFT solo en LatentRATT (CE, mismo objetivo que la recompensa −PPL). Si tampoco mejora, ningún RL
   con esta recompensa puede mejorar mucho.
 
+- `perdida="score"` (L2j, 2026-11-28): reemplaza la pérdida de la Eq. 8 (ventaja × log-prob del título objetivo, que
+  no es la acción muestreada) por el gradiente de política de la gaussiana de la Eq. 5 sobre el latente:
+  −mean_k A_k · log N(r^k; r_θ, σ²I), cuyo gradiente respecto de r_θ es −A_k ε_k / σ² (REINFORCE; Williams 1992).
+  Solo se retropropaga por LatentRATT; la recompensa, la ventaja y el ruido son los mismos. Simulación en
+  `simulacion_perdida_rl.ipynb` (código en `simulacion_perdida_rl.py`).
+
 No se agrega un KL contra el SFT: con el LLM congelado, la referencia y la política dan los mismos log-probs sobre los
 mismos embeddings (el latente con ruido lo calcula la política), así que el KL de la Eq. 8 vale 0 (el paper lo dice en
-la Sec. 3.2.2).
+la Sec. 3.2.2). Ojo (L2j): eso es un artefacto, no un ancla al SFT; ninguna variante tiene región de confianza.
 """
 import os
 import json
@@ -98,18 +104,42 @@ def cargar_para_generar(fp32):
 
 # ---------- Trainer con las variantes ----------
 
-def trainer_variante(sigma=1.5, ventaja="batch", solo_positiva=False, recompensa="ppl"):
-    """NoiseGRPORecTrainer (copia parcheada) con σ, tipo de ventaja, recorte y recompensa configurables.
+def perdida_score(embeds, where_thought_ids, noise, advantages, sigma):
+    """Pérdida de gradiente de política de la gaussiana de la Eq. 5 sobre el latente (L2j):
+    −mean_k A_k · log N(r^k; r_θ, σ²I) con r^k = r_θ (sin gradiente) + ε_k, cuyo gradiente respecto de r_θ es
+    −A_k ε_k / (σ² · B). Se escribe como −mean_k A_k (ε_k · r_θ) / σ², que tiene el mismo gradiente. La fila sin ruido
+    (ε = 0) no aporta. r_θ es la fila del token latente en `embeds` (salida de LatentRATT)."""
+    r = embeds[torch.arange(embeds.size(0), device=embeds.device), where_thought_ids[:, 1]]
+    return -(advantages.float() * (noise.float() * r.float()).sum(-1)).mean() / sigma ** 2
+
+
+def trainer_variante(sigma=1.5, ventaja="batch", solo_positiva=False, recompensa="ppl", perdida="autores"):
+    """NoiseGRPORecTrainer (copia parcheada) con σ, tipo de ventaja, recorte, recompensa y pérdida configurables.
 
     recompensa="ppl" es la Eq. 6 (−PPL del título objetivo); "logppl" usa −log PPL = log-prob medio por token del
     título. Las dos ordenan igual las muestras, pero −PPL es exponencial: los prompts difíciles (PPL alta) dan
     recompensas y ventajas negativas mucho más grandes, y la normalización por la norma (Eq. 7) las hace dominar.
-    Con sigma=1.5, ventaja="batch", solo_positiva=False y recompensa="ppl" es el trainer original (VR1 lo comprueba).
+    perdida="autores" es la Eq. 8 del código (compute_loss sin cambios); "score" usa `perdida_score`.
+    Con sigma=1.5, ventaja="batch", solo_positiva=False, recompensa="ppl" y perdida="autores" es el trainer original
+    (VR1 lo comprueba).
     """
     assert ventaja in ("batch", "grupo", "grupo_centrada")
     assert recompensa in ("ppl", "logppl")
+    assert perdida in ("autores", "score")
 
     class NoiseGRPORecTrainerVariante(lr3.NoiseGRPORecTrainer):
+        if perdida == "score":
+            def compute_loss(self, model, inputs, return_outputs=False, num_items_in_batch=None):
+                # Mismo latente que compute_loss de los autores (generate_embs con gradiente solo en LatentRATT), pero
+                # sin la segunda pasada del LLM: la pérdida solo depende de r_θ, del ruido y de la ventaja
+                if return_outputs:
+                    raise ValueError("The GRPOTrainer does not support returning outputs")
+                input_ids = torch.cat([inputs["prompt_ids"], inputs["completion_ids"]], dim=1)
+                attention_mask = torch.cat([inputs["prompt_mask"], inputs["completion_mask"]], dim=1)
+                embeds = self.model.generate_embs(input_ids, attention_mask)
+                where_thought_ids = torch.nonzero(input_ids == self.model.model.embed_tokens.num_embeddings - 1)
+                return perdida_score(embeds, where_thought_ids, inputs["noise"], inputs["advantages"], sigma)
+
         def _puntuar_grupo(self, prompt_inputs, device):
             # Cuerpo de _puntuar_grupo de autores/grpo_trainer.py (L143-207, = original L105-157) con σ configurable
             prompt_completion_ids, prompt_completion_mask = prompt_inputs["input_ids"], prompt_inputs["attention_mask"]
@@ -305,7 +335,7 @@ def _parchar_barra_notebook():
 
 def correr_variante(nombre, base, sigma, ventaja, solo_positiva, fp32, lr=lr3.LR_RL, num_iterations=1,
                     pasos=PASOS_CORTOS, dir_sft=DIR_SFT, salida_base=SALIDA, n_valid=N_VALID, corte=None,
-                    recompensa="ppl"):
+                    recompensa="ppl", perdida="autores"):
     """RL corto de una variante desde el SFT de texto. Escribe en <salida_base>/<nombre>/ (modelo, entrenamiento.json,
     monitor.json y configuracion.json); se salta si ya terminó. Con corte (p. ej. CORTE) se detiene antes si la
     recompensa en valid cae; el modelo guardado es el del paso del corte."""
@@ -321,10 +351,10 @@ def correr_variante(nombre, base, sigma, ventaja, solo_positiva, fp32, lr=lr3.LR
     mon = monitor(tok, filas, os.path.join(salida, "monitor.json"), pasos_max=pasos, corte=corte, retomar=retomar)
     registro = lr3.entrenar_rl(
         CATEGORIA, base, salida, dir_sft, lr=lr, cargar_modelo=lambda d: modelo_rl(d, fp32),
-        clase_trainer=trainer_variante(sigma, ventaja, solo_positiva, recompensa),
+        clase_trainer=trainer_variante(sigma, ventaja, solo_positiva, recompensa, perdida),
         config_extra={"num_iterations": num_iterations}, callbacks=[mon], **lr3.CONFIG_RL)
     configuracion = {"sigma": sigma, "ventaja": ventaja, "solo_positiva": solo_positiva, "recompensa": recompensa,
-                     "fp32": fp32, "lr": lr,
+                     "perdida": perdida, "fp32": fp32, "lr": lr,
                      "num_iterations": num_iterations, "pasos_max": pasos, "corte": corte,
                      "cortado_en_paso": mon.cortado_en_paso}
     with open(os.path.join(salida, "configuracion.json"), "w") as f:
@@ -362,14 +392,16 @@ def elegir_sigma(diagnostico, factor=10.0):
 # ---------- Verificaciones sin GPU ----------
 
 def verificar(base, tokenizer, salida_tmp):
-    """VR1–VR8 en CPU, con un LatentModel diminuto y 2 filas reales de train (como lr3.verificar_p3).
+    """VR1–VR9 en CPU, con un LatentModel diminuto y 2 filas reales de train (como lr3.verificar_p3).
 
     VR1: con σ 1,5, ventaja por batch y sin recorte, la variante da el mismo ruido, recompensas y ventajas que el
     trainer original. VR2: la ventaja "grupo" es (s − s^1)/‖·‖. VR3: solo_positiva deja A ≥ 0. VR4: LatentRATT en fp32
     funciona con el LLM en bf16 y conserva pasos de 1e-5 que en bf16 se pierden. VR5: el monitor da para la fila 0 la
     misma recompensa que el trainer. VR6: la ventaja "grupo_centrada" es (s − promedio del grupo)/‖·‖ y suma cero en
     cada prompt. VR7: la regla de corte no corta B en el paso 100 y sí en el 200. VR8: con recompensa="logppl" la
-    ventaja se calcula sobre el log-prob medio del título.
+    ventaja se calcula sobre el log-prob medio del título. VR9: con perdida="score" el gradiente respecto del latente es
+    −A ε / (σ² B), el valor coincide con la fórmula, solo LatentRATT recibe gradiente y el ruido y las ventajas son los
+    de la pérdida de los autores.
     """
     lr3._reiniciar_accelerate()
     try:
@@ -463,4 +495,37 @@ def _verificar(base, tokenizer, salida_tmp):
     s1 = float(-(-a[0]["old_per_token_logps"][0].sum() / a[0]["completion_ids"].size(1)).exp())
     assert abs(r - s1) < 1e-5, (r, s1)
     salida["VR5 monitor = recompensa del trainer (fila 0)"] = [r, s1]
+    # VR9: pérdida "score" (F_score). (a) gradiente respecto de r_θ = −A ε / (σ² B), con 0 en la fila sin ruido;
+    # (b) en el trainer, el valor coincide con la fórmula sobre el latente de generate_embs y solo LatentRATT recibe
+    # gradiente; (c) con la misma semilla, el ruido y las ventajas son los de la variante con la pérdida de los autores
+    sigma = 1.5
+    f = puntuar(_trainer_diminuto(trainer_variante(sigma, "grupo_centrada", False, "ppl", "score"), modelo, tok, datos,
+                                  salida_tmp))
+    for clave in ["noise", "advantages"]:
+        assert torch.equal(torch.cat([s[clave] for s in f]), torch.cat([s[clave] for s in c])), clave
+    g0 = f[0]
+    ids = torch.cat([g0["prompt_ids"], g0["completion_ids"]], dim=1)
+    mascara = torch.cat([g0["prompt_mask"], g0["completion_mask"]], dim=1)
+    donde = torch.nonzero(ids == modelo.model.embed_tokens.num_embeddings - 1)
+    with torch.no_grad():
+        emb = modelo.generate_embs(ids, mascara)
+    r_hoja = emb[torch.arange(emb.size(0)), donde[:, 1]].clone().requires_grad_(True)
+    emb_hoja = emb.clone()
+    emb_hoja[torch.arange(emb.size(0)), donde[:, 1]] = r_hoja
+    perdida_score(emb_hoja, donde, g0["noise"], g0["advantages"], sigma).backward()
+    esperado = -g0["advantages"].float().unsqueeze(1) * g0["noise"].float() / (sigma ** 2 * emb.size(0))
+    assert torch.allclose(r_hoja.grad, esperado, atol=1e-6) and torch.all(r_hoja.grad[0] == 0)
+    entrenador = _trainer_diminuto(trainer_variante(sigma, "grupo_centrada", False, "ppl", "score"), modelo, tok, datos,
+                                   salida_tmp)
+    modelo.zero_grad(set_to_none=True)
+    valor = entrenador.compute_loss(modelo, g0)
+    manual = -(g0["advantages"].float() * (g0["noise"].float() * emb[torch.arange(emb.size(0)), donde[:, 1]].float()
+                                           ).sum(-1)).mean() / sigma ** 2
+    assert torch.allclose(valor.detach(), manual, rtol=1e-4, atol=1e-6), (valor, manual)
+    valor.backward()
+    con_grad = sorted({n.split(".")[0] for n, q in modelo.named_parameters() if q.grad is not None})
+    assert con_grad == ["attention"], con_grad
+    modelo.zero_grad(set_to_none=True)
+    salida["VR9 pérdida score: dif. gradiente / valor; módulos con gradiente"] = [
+        float((r_hoja.grad - esperado).abs().max()), float((valor.detach() - manual).abs()), con_grad]
     return salida
