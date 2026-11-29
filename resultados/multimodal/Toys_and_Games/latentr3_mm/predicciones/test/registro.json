@@ -1,0 +1,8 @@
+{
+ "filas": 6738,
+ "segundos": 2505.017322540283,
+ "batch_size": 12,
+ "length_penalty": 1.0,
+ "modelo": "/run/host/var/home/maurice/Documents/University/2026-2/Sistemas Recomendadores/Proyecto/iic3633-proyecto-latentr3/checkpoints/latentr3_mm/Toys_and_Games/sft/modelo",
+ "memoria_max_gb": 9.636973857879639
+}
