@@ -136,4 +136,13 @@ Son las cifras de la Tabla 3 del paper (App. A), salvo CDs test: el paper report
 
 Se corre desde `notebooks/` como los demás notebooks; también `python notebooks/diversidad.py` desde la raíz (sin output de respaldo). Escribe `resultados/diversidad/llm.json`. Al agregar predicciones nuevas a `resultados/` (p. ej. LatentR3-SFT + SigLIP alineado), volver a correr el notebook, que las incluye solas.
 
-Los baselines tradicionales no guardan su top-10, así que no tienen estas métricas (habría que volver a correr la mejor combinación guardándolo).
+Los notebooks de los baselines tradicionales no guardan su top-10. Para medir su diversidad, `diversidad_tradicionales.ipynb` (código en `diversidad_tradicionales.py`) vuelve a entrenar las 24 configuraciones elegidas (GRU4Rec, SASRec y Caser; BCE y CE sobre el catálogo; 4 datasets) hasta su época elegida y guarda el top-10 por título con el formato de los LLM.
+
+- **Recursos:** GPU, 6 procesos, 12,8 min (2026-11-30). Hay que correrlo con la GPU libre: la celda «Comprobación de la GPU» lo verifica.
+- **Escribe:** `resultados/diversidad/tradicionales/` (top-10 por configuración) y `resultados/diversidad/tradicionales.json` (diversidad, con MostPop y Random por título).
+- **Reproducción:** 13 de las 24 corridas coinciden exacto con la original, 6 quedan dentro de 1 error estándar y 5 difieren (SASRec y Caser BCE no son deterministas en GPU). Por ejemplo, SASRec CE de CDs da HR@10 0.1446 en vez de 0.1493. La diversidad y las pruebas usan la corrida reentrenada; las tablas de cada baseline no cambian.
+- **Última sección:** repite las pruebas de `significancia.ipynb` con los tradicionales.
+
+## Significancia
+
+`significancia.ipynb` (código en `significancia.py`) reúne las pruebas que acompañan a los resultados: corrección de Holm sobre las 55 comparaciones McNemar que se muestran, intervalos bootstrap por filas frente a las cifras del paper y una prueba pareada por aleatorización para la diversidad. Solo CPU y unos minutos. Escribe `resultados/significancia/` y `resultados/diversidad/llm_completo.json`. La versión vigente de los JSON es la que escribe la última sección de `diversidad_tradicionales.ipynb`, que incluye el RL de LatentR3 en CDs y los tradicionales.
