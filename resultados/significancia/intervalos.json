@@ -1,0 +1,2808 @@
+{
+ "bootstrap": {
+  "muestras": 10000,
+  "semilla": 0,
+  "por": "filas de test"
+ },
+ "nota": "Mide solo el muestreo de filas de test; no la variación entre semillas ni entre entornos. El paper evaluó sobre las mismas filas, así que 'fuera del IC' no prueba que la replicación difiera.",
+ "filas": [
+  {
+   "dataset": "CDs_and_Vinyl",
+   "modelo": "Base",
+   "métrica": "HR@5",
+   "filas": 6157,
+   "valor": 0.02582426506415462,
+   "IC95 bootstrap": [
+    0.02192626279031996,
+    0.029884684099399057
+   ],
+   "SE binomial": 0.002021380456636295,
+   "paper": 0.0195,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": 0.006324265064154622
+  },
+  {
+   "dataset": "CDs_and_Vinyl",
+   "modelo": "Base",
+   "métrica": "NDCG@5",
+   "filas": 6157,
+   "valor": 0.017839954673421938,
+   "IC95 bootstrap": [
+    0.015015286145343483,
+    0.020847354665844878
+   ],
+   "paper": 0.0148,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": 0.0030399546734219372
+  },
+  {
+   "dataset": "CDs_and_Vinyl",
+   "modelo": "Base",
+   "métrica": "HR@10",
+   "filas": 6157,
+   "valor": 0.037193438362839046,
+   "IC95 bootstrap": [
+    0.0324833522819555,
+    0.04190352444372259
+   ],
+   "SE binomial": 0.002411671262017628,
+   "paper": 0.0252,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": 0.011993438362839046
+  },
+  {
+   "dataset": "CDs_and_Vinyl",
+   "modelo": "Base",
+   "métrica": "NDCG@10",
+   "filas": 6157,
+   "valor": 0.021555210121779682,
+   "IC95 bootstrap": [
+    0.018571574712846373,
+    0.02469160482505504
+   ],
+   "paper": 0.0167,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": 0.004855210121779682
+  },
+  {
+   "dataset": "CDs_and_Vinyl",
+   "modelo": "COT",
+   "métrica": "HR@5",
+   "filas": 6157,
+   "valor": 0.023712847165827514,
+   "IC95 bootstrap": [
+    0.01997726165340263,
+    0.027610849439662175
+   ],
+   "SE binomial": 0.0019390814934781516,
+   "paper": 0.0302,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": -0.0064871528341724875
+  },
+  {
+   "dataset": "CDs_and_Vinyl",
+   "modelo": "COT",
+   "métrica": "NDCG@5",
+   "filas": 6157,
+   "valor": 0.01657142231448556,
+   "IC95 bootstrap": [
+    0.013825031309260185,
+    0.019525710833744676
+   ],
+   "paper": 0.0213,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": -0.004728577685514438
+  },
+  {
+   "dataset": "CDs_and_Vinyl",
+   "modelo": "COT",
+   "métrica": "HR@10",
+   "filas": 6157,
+   "valor": 0.034594770180282605,
+   "IC95 bootstrap": [
+    0.030047100860808834,
+    0.03930485626116615
+   ],
+   "SE binomial": 0.002329032086310499,
+   "paper": 0.0406,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": -0.006005229819717392
+  },
+  {
+   "dataset": "CDs_and_Vinyl",
+   "modelo": "COT",
+   "métrica": "NDCG@10",
+   "filas": 6157,
+   "valor": 0.02007416942054862,
+   "IC95 bootstrap": [
+    0.017213339159422837,
+    0.023130884040374007
+   ],
+   "paper": 0.0246,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": -0.004525830579451381
+  },
+  {
+   "dataset": "CDs_and_Vinyl",
+   "modelo": "BIGRec",
+   "métrica": "HR@5",
+   "filas": 6157,
+   "valor": 0.08218288127334741,
+   "IC95 bootstrap": [
+    0.07536137729413675,
+    0.08900438525255806
+   ],
+   "SE binomial": 0.003500130053941359,
+   "paper": 0.0757,
+   "paper válido": true,
+   "paper dentro del IC95": true,
+   "propio − paper": 0.00648288127334741
+  },
+  {
+   "dataset": "CDs_and_Vinyl",
+   "modelo": "BIGRec",
+   "métrica": "NDCG@5",
+   "filas": 6157,
+   "valor": 0.06644378964163598,
+   "IC95 bootstrap": [
+    0.06059735030156303,
+    0.07224488900711548
+   ],
+   "paper": 0.0616,
+   "paper válido": true,
+   "paper dentro del IC95": true,
+   "propio − paper": 0.004843789641635982
+  },
+  {
+   "dataset": "CDs_and_Vinyl",
+   "modelo": "BIGRec",
+   "métrica": "HR@10",
+   "filas": 6157,
+   "valor": 0.1024849764495696,
+   "IC95 bootstrap": [
+    0.09500974500568463,
+    0.11011856423582914
+   ],
+   "SE binomial": 0.0038651503266418385,
+   "paper": 0.0929,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": 0.009584976449569599
+  },
+  {
+   "dataset": "CDs_and_Vinyl",
+   "modelo": "BIGRec",
+   "métrica": "NDCG@10",
+   "filas": 6157,
+   "valor": 0.07300278169835321,
+   "IC95 bootstrap": [
+    0.06712537223525122,
+    0.07884800831445796
+   ],
+   "paper": 0.0672,
+   "paper válido": true,
+   "paper dentro del IC95": true,
+   "propio − paper": 0.0058027816983532154
+  },
+  {
+   "dataset": "CDs_and_Vinyl",
+   "modelo": "D3",
+   "métrica": "HR@5",
+   "filas": 6157,
+   "valor": 0.11093064804287803,
+   "IC95 bootstrap": [
+    0.1031346434952087,
+    0.11888906935195712
+   ],
+   "SE binomial": 0.004002294278037034,
+   "paper": 0.1122,
+   "paper válido": true,
+   "paper dentro del IC95": true,
+   "propio − paper": -0.001269351957121967
+  },
+  {
+   "dataset": "CDs_and_Vinyl",
+   "modelo": "D3",
+   "métrica": "NDCG@5",
+   "filas": 6157,
+   "valor": 0.0903885249148049,
+   "IC95 bootstrap": [
+    0.08369725344308947,
+    0.09713360164856148
+   ],
+   "paper": 0.0906,
+   "paper válido": true,
+   "paper dentro del IC95": true,
+   "propio − paper": -0.0002114750851951036
+  },
+  {
+   "dataset": "CDs_and_Vinyl",
+   "modelo": "D3",
+   "métrica": "HR@10",
+   "filas": 6157,
+   "valor": 0.129933409127822,
+   "IC95 bootstrap": [
+    0.12148773753451356,
+    0.13837908072113042
+   ],
+   "SE binomial": 0.004285012432260032,
+   "paper": 0.1272,
+   "paper válido": true,
+   "paper dentro del IC95": true,
+   "propio − paper": 0.002733409127821995
+  },
+  {
+   "dataset": "CDs_and_Vinyl",
+   "modelo": "D3",
+   "métrica": "NDCG@10",
+   "filas": 6157,
+   "valor": 0.09660332763273946,
+   "IC95 bootstrap": [
+    0.0898328309350236,
+    0.10332468776190022
+   ],
+   "paper": 0.0955,
+   "paper válido": true,
+   "paper dentro del IC95": true,
+   "propio − paper": 0.0011033276327394592
+  },
+  {
+   "dataset": "CDs_and_Vinyl",
+   "modelo": "only SFT",
+   "métrica": "HR@5",
+   "filas": 6157,
+   "valor": 0.07909696280656164,
+   "IC95 bootstrap": [
+    0.07227545882735098,
+    0.0859184667857723
+   ],
+   "SE binomial": 0.0034395551684181986,
+   "paper": 0.083,
+   "paper válido": true,
+   "paper dentro del IC95": true,
+   "propio − paper": -0.0039030371934383606
+  },
+  {
+   "dataset": "CDs_and_Vinyl",
+   "modelo": "only SFT",
+   "métrica": "NDCG@5",
+   "filas": 6157,
+   "valor": 0.06416178078945192,
+   "IC95 bootstrap": [
+    0.058467735701563245,
+    0.06989748667940328
+   ],
+   "paper": 0.0662,
+   "paper válido": true,
+   "paper dentro del IC95": true,
+   "propio − paper": -0.002038219210548073
+  },
+  {
+   "dataset": "CDs_and_Vinyl",
+   "modelo": "only SFT",
+   "métrica": "HR@10",
+   "filas": 6157,
+   "valor": 0.0966379730388176,
+   "IC95 bootstrap": [
+    0.08916680201396784,
+    0.10410914406366736
+   ],
+   "SE binomial": 0.003765479128741677,
+   "paper": 0.1005,
+   "paper válido": true,
+   "paper dentro del IC95": true,
+   "propio − paper": -0.003862026961182402
+  },
+  {
+   "dataset": "CDs_and_Vinyl",
+   "modelo": "only SFT",
+   "métrica": "NDCG@10",
+   "filas": 6157,
+   "valor": 0.0698154110323511,
+   "IC95 bootstrap": [
+    0.06404167918200876,
+    0.07561219939744125
+   ],
+   "paper": 0.0719,
+   "paper válido": true,
+   "paper dentro del IC95": true,
+   "propio − paper": -0.0020845889676489038
+  },
+  {
+   "dataset": "CDs_and_Vinyl",
+   "modelo": "BIGRec + LatentR3",
+   "métrica": "HR@5",
+   "filas": 6157,
+   "valor": 0.07909696280656164,
+   "IC95 bootstrap": [
+    0.07260029235017054,
+    0.0859184667857723
+   ],
+   "SE binomial": 0.0034395551684181986,
+   "paper": 0.0934,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": -0.014303037193438353
+  },
+  {
+   "dataset": "CDs_and_Vinyl",
+   "modelo": "BIGRec + LatentR3",
+   "métrica": "NDCG@5",
+   "filas": 6157,
+   "valor": 0.0642880263258668,
+   "IC95 bootstrap": [
+    0.05867043996072161,
+    0.07015919153468893
+   ],
+   "paper": 0.0754,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": -0.011111973674133191
+  },
+  {
+   "dataset": "CDs_and_Vinyl",
+   "modelo": "BIGRec + LatentR3",
+   "métrica": "HR@10",
+   "filas": 6157,
+   "valor": 0.0974500568458665,
+   "IC95 bootstrap": [
+    0.09030371934383628,
+    0.10475881110930647
+   ],
+   "SE binomial": 0.003779567389513851,
+   "paper": 0.116,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": -0.01854994315413351
+  },
+  {
+   "dataset": "CDs_and_Vinyl",
+   "modelo": "BIGRec + LatentR3",
+   "métrica": "NDCG@10",
+   "filas": 6157,
+   "valor": 0.07019976878770497,
+   "IC95 bootstrap": [
+    0.06454937237279863,
+    0.07606019657956568
+   ],
+   "paper": 0.0826,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": -0.01240023121229504
+  },
+  {
+   "dataset": "CDs_and_Vinyl",
+   "modelo": "D3 + LatentR3",
+   "métrica": "HR@5",
+   "filas": 6157,
+   "valor": 0.11629040116940068,
+   "IC95 bootstrap": [
+    0.10849033620269616,
+    0.12441123923988956
+   ],
+   "SE binomial": 0.004085471109472485,
+   "paper": 0.1137,
+   "paper válido": true,
+   "paper dentro del IC95": true,
+   "propio − paper": 0.00259040116940068
+  },
+  {
+   "dataset": "CDs_and_Vinyl",
+   "modelo": "D3 + LatentR3",
+   "métrica": "NDCG@5",
+   "filas": 6157,
+   "valor": 0.09278379694238224,
+   "IC95 bootstrap": [
+    0.08615325749886099,
+    0.09949861519376506
+   ],
+   "paper": 0.0915,
+   "paper válido": true,
+   "paper dentro del IC95": true,
+   "propio − paper": 0.0012837969423822454
+  },
+  {
+   "dataset": "CDs_and_Vinyl",
+   "modelo": "D3 + LatentR3",
+   "métrica": "HR@10",
+   "filas": 6157,
+   "valor": 0.13366899464024687,
+   "IC95 bootstrap": [
+    0.12522332304693845,
+    0.14227708299496508
+   ],
+   "SE binomial": 0.0043368329396860075,
+   "paper": 0.1327,
+   "paper válido": true,
+   "paper dentro del IC95": true,
+   "propio − paper": 0.0009689946402468563
+  },
+  {
+   "dataset": "CDs_and_Vinyl",
+   "modelo": "D3 + LatentR3",
+   "métrica": "NDCG@10",
+   "filas": 6157,
+   "valor": 0.09846601560874306,
+   "IC95 bootstrap": [
+    0.09174338061853844,
+    0.10528568465325115
+   ],
+   "paper": 0.0977,
+   "paper válido": true,
+   "paper dentro del IC95": true,
+   "propio − paper": 0.0007660156087430647
+  },
+  {
+   "dataset": "CDs_and_Vinyl",
+   "modelo": "GRU4Rec (BCE)",
+   "métrica": "HR@5",
+   "filas": 6157,
+   "valor": 0.07974662985220075,
+   "IC95 bootstrap": [
+    0.07308754263439987,
+    0.08673055059282118
+   ],
+   "SE binomial": 0.003452433330819664,
+   "paper": 0.0481,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": 0.03164662985220076
+  },
+  {
+   "dataset": "CDs_and_Vinyl",
+   "modelo": "GRU4Rec (BCE)",
+   "métrica": "NDCG@5",
+   "filas": 6157,
+   "valor": 0.05797673899876229,
+   "IC95 bootstrap": [
+    0.052875502354572335,
+    0.06327019428378815
+   ],
+   "paper": 0.0365,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": 0.02147673899876229
+  },
+  {
+   "dataset": "CDs_and_Vinyl",
+   "modelo": "GRU4Rec (BCE)",
+   "métrica": "HR@10",
+   "filas": 6157,
+   "valor": 0.10946889719019003,
+   "IC95 bootstrap": [
+    0.10183530940393049,
+    0.11742731849926913
+   ],
+   "SE binomial": 0.0039791044633661786,
+   "paper": 0.0669,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": 0.042568897190190025
+  },
+  {
+   "dataset": "CDs_and_Vinyl",
+   "modelo": "GRU4Rec (BCE)",
+   "métrica": "NDCG@10",
+   "filas": 6157,
+   "valor": 0.06760114800319149,
+   "IC95 bootstrap": [
+    0.06240664402405999,
+    0.07297707819573503
+   ],
+   "paper": 0.0425,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": 0.025101148003191485
+  },
+  {
+   "dataset": "CDs_and_Vinyl",
+   "modelo": "SASRec (BCE)",
+   "métrica": "HR@5",
+   "filas": 6157,
+   "valor": 0.07146337502030209,
+   "IC95 bootstrap": [
+    0.06512912132532077,
+    0.07779762871528342
+   ],
+   "SE binomial": 0.0032828928189697123,
+   "paper": 0.0841,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": -0.012636624979697905
+  },
+  {
+   "dataset": "CDs_and_Vinyl",
+   "modelo": "SASRec (BCE)",
+   "métrica": "NDCG@5",
+   "filas": 6157,
+   "valor": 0.04707991407926177,
+   "IC95 bootstrap": [
+    0.042698765625322474,
+    0.05166134365657827
+   ],
+   "paper": 0.0622,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": -0.015120085920738227
+  },
+  {
+   "dataset": "CDs_and_Vinyl",
+   "modelo": "SASRec (BCE)",
+   "métrica": "HR@10",
+   "filas": 6157,
+   "valor": 0.09858697417573493,
+   "IC95 bootstrap": [
+    0.09127821991229496,
+    0.1060581452005847
+   ],
+   "SE binomial": 0.0037991558241566603,
+   "paper": 0.1054,
+   "paper válido": true,
+   "paper dentro del IC95": true,
+   "propio − paper": -0.006813025824265059
+  },
+  {
+   "dataset": "CDs_and_Vinyl",
+   "modelo": "SASRec (BCE)",
+   "métrica": "NDCG@10",
+   "filas": 6157,
+   "valor": 0.055805955740188484,
+   "IC95 bootstrap": [
+    0.051260263277402955,
+    0.06047102953032904
+   ],
+   "paper": 0.0691,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": -0.01329404425981151
+  },
+  {
+   "dataset": "CDs_and_Vinyl",
+   "modelo": "Caser (BCE)",
+   "métrica": "HR@5",
+   "filas": 6157,
+   "valor": 0.02891018353094039,
+   "IC95 bootstrap": [
+    0.02468734773428618,
+    0.033295436089004385
+   ],
+   "SE binomial": 0.0021353572677418166,
+   "paper": 0.0469,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": -0.017989816469059606
+  },
+  {
+   "dataset": "CDs_and_Vinyl",
+   "modelo": "Caser (BCE)",
+   "métrica": "NDCG@5",
+   "filas": 6157,
+   "valor": 0.022568241967560854,
+   "IC95 bootstrap": [
+    0.019200655388290883,
+    0.02616203651791401
+   ],
+   "paper": 0.0312,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": -0.008631758032439145
+  },
+  {
+   "dataset": "CDs_and_Vinyl",
+   "modelo": "Caser (BCE)",
+   "métrica": "HR@10",
+   "filas": 6157,
+   "valor": 0.04076660711385415,
+   "IC95 bootstrap": [
+    0.035894104271560826,
+    0.04580152671755725
+   ],
+   "SE binomial": 0.002520170082580177,
+   "paper": 0.0689,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": -0.02813339288614585
+  },
+  {
+   "dataset": "CDs_and_Vinyl",
+   "modelo": "Caser (BCE)",
+   "métrica": "NDCG@10",
+   "filas": 6157,
+   "valor": 0.02637446095423646,
+   "IC95 bootstrap": [
+    0.022870739144223405,
+    0.03004472630799516
+   ],
+   "paper": 0.0382,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": -0.011825539045763538
+  },
+  {
+   "dataset": "CDs_and_Vinyl",
+   "modelo": "GRU4Rec (CE)",
+   "métrica": "HR@5",
+   "filas": 6157,
+   "valor": 0.09403930485626116,
+   "IC95 bootstrap": [
+    0.08673055059282118,
+    0.10151047588111094
+   ],
+   "SE binomial": 0.0037198446791456307
+  },
+  {
+   "dataset": "CDs_and_Vinyl",
+   "modelo": "GRU4Rec (CE)",
+   "métrica": "NDCG@5",
+   "filas": 6157,
+   "valor": 0.07527316023831633,
+   "IC95 bootstrap": [
+    0.06918501038370767,
+    0.08146410024852875
+   ]
+  },
+  {
+   "dataset": "CDs_and_Vinyl",
+   "modelo": "GRU4Rec (CE)",
+   "métrica": "HR@10",
+   "filas": 6157,
+   "valor": 0.12002598668182557,
+   "IC95 bootstrap": [
+    0.11190514861133669,
+    0.12814682475231443
+   ],
+   "SE binomial": 0.00414178917938186
+  },
+  {
+   "dataset": "CDs_and_Vinyl",
+   "modelo": "GRU4Rec (CE)",
+   "métrica": "NDCG@10",
+   "filas": 6157,
+   "valor": 0.08359914429941169,
+   "IC95 bootstrap": [
+    0.07730800681199827,
+    0.08993830179491408
+   ]
+  },
+  {
+   "dataset": "CDs_and_Vinyl",
+   "modelo": "SASRec (CE)",
+   "métrica": "HR@5",
+   "filas": 6157,
+   "valor": 0.1067078122462238,
+   "IC95 bootstrap": [
+    0.09923664122137404,
+    0.11466623355530291
+   ],
+   "SE binomial": 0.0039346879849661036
+  },
+  {
+   "dataset": "CDs_and_Vinyl",
+   "modelo": "SASRec (CE)",
+   "métrica": "NDCG@5",
+   "filas": 6157,
+   "valor": 0.07819400036969291,
+   "IC95 bootstrap": [
+    0.0722708588898806,
+    0.08420193042431683
+   ]
+  },
+  {
+   "dataset": "CDs_and_Vinyl",
+   "modelo": "SASRec (CE)",
+   "métrica": "HR@10",
+   "filas": 6157,
+   "valor": 0.14455091765470196,
+   "IC95 bootstrap": [
+    0.13594282929998375,
+    0.15332548318986514
+   ],
+   "SE binomial": 0.004481495164037605
+  },
+  {
+   "dataset": "CDs_and_Vinyl",
+   "modelo": "SASRec (CE)",
+   "métrica": "NDCG@10",
+   "filas": 6157,
+   "valor": 0.0905561680517538,
+   "IC95 bootstrap": [
+    0.08450771705734644,
+    0.09665990886600406
+   ]
+  },
+  {
+   "dataset": "CDs_and_Vinyl",
+   "modelo": "Caser (CE)",
+   "métrica": "HR@5",
+   "filas": 6157,
+   "valor": 0.08234529803475718,
+   "IC95 bootstrap": [
+    0.07552379405554653,
+    0.08932921877537763
+   ],
+   "SE binomial": 0.003503276962562483
+  },
+  {
+   "dataset": "CDs_and_Vinyl",
+   "modelo": "Caser (CE)",
+   "métrica": "NDCG@5",
+   "filas": 6157,
+   "valor": 0.06606536772004873,
+   "IC95 bootstrap": [
+    0.06036687460220263,
+    0.07198422687940202
+   ]
+  },
+  {
+   "dataset": "CDs_and_Vinyl",
+   "modelo": "Caser (CE)",
+   "métrica": "HR@10",
+   "filas": 6157,
+   "valor": 0.10134805911970116,
+   "IC95 bootstrap": [
+    0.09387688809485138,
+    0.1089816469059607
+   ],
+   "SE binomial": 0.0038460851901607864
+  },
+  {
+   "dataset": "CDs_and_Vinyl",
+   "modelo": "Caser (CE)",
+   "métrica": "NDCG@10",
+   "filas": 6157,
+   "valor": 0.0721367124738111,
+   "IC95 bootstrap": [
+    0.06638778567432227,
+    0.07810235357521071
+   ]
+  },
+  {
+   "dataset": "Musical_Instruments",
+   "modelo": "Base",
+   "métrica": "HR@5",
+   "filas": 8313,
+   "valor": 0.039576566823048234,
+   "IC95 bootstrap": [
+    0.035486587272945985,
+    0.043786839889329965
+   ],
+   "SE binomial": 0.0021383143100868886,
+   "paper": 0.0154,
+   "paper válido": false,
+   "paper dentro del IC95": false,
+   "propio − paper": 0.024176566823048234
+  },
+  {
+   "dataset": "Musical_Instruments",
+   "modelo": "Base",
+   "métrica": "NDCG@5",
+   "filas": 8313,
+   "valor": 0.020029304311690435,
+   "IC95 bootstrap": [
+    0.017835000287086962,
+    0.022294930227662543
+   ],
+   "paper": 0.0296,
+   "paper válido": false,
+   "paper dentro del IC95": false,
+   "propio − paper": -0.009570695688309566
+  },
+  {
+   "dataset": "Musical_Instruments",
+   "modelo": "Base",
+   "métrica": "HR@10",
+   "filas": 8313,
+   "valor": 0.06351497654276435,
+   "IC95 bootstrap": [
+    0.05833934800914233,
+    0.06880789125466137
+   ],
+   "SE binomial": 0.0026749126153959467,
+   "paper": 0.0192,
+   "paper válido": false,
+   "paper dentro del IC95": false,
+   "propio − paper": 0.04431497654276435
+  },
+  {
+   "dataset": "Musical_Instruments",
+   "modelo": "Base",
+   "métrica": "NDCG@10",
+   "filas": 8313,
+   "valor": 0.027931080898674684,
+   "IC95 bootstrap": [
+    0.025516279246263544,
+    0.030367227651843787
+   ],
+   "paper": 0.0411,
+   "paper válido": false,
+   "paper dentro del IC95": false,
+   "propio − paper": -0.013168919101325314
+  },
+  {
+   "dataset": "Musical_Instruments",
+   "modelo": "COT",
+   "métrica": "HR@5",
+   "filas": 8313,
+   "valor": 0.0338024780464333,
+   "IC95 bootstrap": [
+    0.03007337904486948,
+    0.037772164080356066
+   ],
+   "SE binomial": 0.001982112676752004,
+   "paper": 0.0135,
+   "paper válido": false,
+   "paper dentro del IC95": false,
+   "propio − paper": 0.0203024780464333
+  },
+  {
+   "dataset": "Musical_Instruments",
+   "modelo": "COT",
+   "métrica": "NDCG@5",
+   "filas": 8313,
+   "valor": 0.017442692684745287,
+   "IC95 bootstrap": [
+    0.015445477311265842,
+    0.019611081082047382
+   ],
+   "paper": 0.0261,
+   "paper válido": false,
+   "paper dentro del IC95": false,
+   "propio − paper": -0.008657307315254714
+  },
+  {
+   "dataset": "Musical_Instruments",
+   "modelo": "COT",
+   "métrica": "HR@10",
+   "filas": 8313,
+   "valor": 0.060748225670636355,
+   "IC95 bootstrap": [
+    0.055816191507277756,
+    0.06604114038253338
+   ],
+   "SE binomial": 0.002619865046218998,
+   "paper": 0.0199,
+   "paper válido": false,
+   "paper dentro del IC95": false,
+   "propio − paper": 0.040848225670636354
+  },
+  {
+   "dataset": "Musical_Instruments",
+   "modelo": "COT",
+   "métrica": "NDCG@10",
+   "filas": 8313,
+   "valor": 0.026340153944752538,
+   "IC95 bootstrap": [
+    0.024092001588160817,
+    0.028772714643723454
+   ],
+   "paper": 0.0452,
+   "paper válido": false,
+   "paper dentro del IC95": false,
+   "propio − paper": -0.01885984605524746
+  },
+  {
+   "dataset": "Musical_Instruments",
+   "modelo": "BIGRec",
+   "métrica": "HR@5",
+   "filas": 8313,
+   "valor": 0.1014074341392999,
+   "IC95 bootstrap": [
+    0.09491158426560808,
+    0.10802357752917117
+   ],
+   "SE binomial": 0.003310834083936936,
+   "paper": 0.0938,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": 0.007607434139299901
+  },
+  {
+   "dataset": "Musical_Instruments",
+   "modelo": "BIGRec",
+   "métrica": "NDCG@5",
+   "filas": 8313,
+   "valor": 0.08769833230599837,
+   "IC95 bootstrap": [
+    0.0818461938873506,
+    0.09363204476389665
+   ],
+   "paper": 0.0807,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": 0.006998332305998375
+  },
+  {
+   "dataset": "Musical_Instruments",
+   "modelo": "BIGRec",
+   "métrica": "HR@10",
+   "filas": 8313,
+   "valor": 0.1231805605677854,
+   "IC95 bootstrap": [
+    0.1160832431131962,
+    0.1302778780223746
+   ],
+   "SE binomial": 0.0036045186977212377,
+   "paper": 0.1158,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": 0.007380560567785396
+  },
+  {
+   "dataset": "Musical_Instruments",
+   "modelo": "BIGRec",
+   "métrica": "NDCG@10",
+   "filas": 8313,
+   "valor": 0.09470320344570796,
+   "IC95 bootstrap": [
+    0.08881631401631969,
+    0.10073940729725736
+   ],
+   "paper": 0.0879,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": 0.0068032034457079504
+  },
+  {
+   "dataset": "Musical_Instruments",
+   "modelo": "D3",
+   "métrica": "HR@5",
+   "filas": 8313,
+   "valor": 0.10489594610850475,
+   "IC95 bootstrap": [
+    0.09827980271863347,
+    0.11151208949837604
+   ],
+   "SE binomial": 0.0033607578674792536,
+   "paper": 0.0984,
+   "paper válido": true,
+   "paper dentro del IC95": true,
+   "propio − paper": 0.006495946108504749
+  },
+  {
+   "dataset": "Musical_Instruments",
+   "modelo": "D3",
+   "métrica": "NDCG@5",
+   "filas": 8313,
+   "valor": 0.0908852376313638,
+   "IC95 bootstrap": [
+    0.08486986919916471,
+    0.09685103704903705
+   ],
+   "paper": 0.0848,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": 0.006085237631363802
+  },
+  {
+   "dataset": "Musical_Instruments",
+   "modelo": "D3",
+   "métrica": "HR@10",
+   "filas": 8313,
+   "valor": 0.12354144111632383,
+   "IC95 bootstrap": [
+    0.1165644171779141,
+    0.13075905208709251
+   ],
+   "SE binomial": 0.003609051958329169,
+   "paper": 0.1167,
+   "paper válido": true,
+   "paper dentro del IC95": true,
+   "propio − paper": 0.006841441116323829
+  },
+  {
+   "dataset": "Musical_Instruments",
+   "modelo": "D3",
+   "métrica": "NDCG@10",
+   "filas": 8313,
+   "valor": 0.09691402843431508,
+   "IC95 bootstrap": [
+    0.09088308787840549,
+    0.10292131023256353
+   ],
+   "paper": 0.0907,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": 0.00621402843431508
+  },
+  {
+   "dataset": "Musical_Instruments",
+   "modelo": "GRU4Rec (BCE)",
+   "métrica": "HR@5",
+   "filas": 8313,
+   "valor": 0.0811981234211476,
+   "IC95 bootstrap": [
+    0.07542403464453266,
+    0.08709250571394202
+   ],
+   "SE binomial": 0.0029957463764448814,
+   "paper": 0.0766,
+   "paper válido": true,
+   "paper dentro del IC95": true,
+   "propio − paper": 0.0045981234211475985
+  },
+  {
+   "dataset": "Musical_Instruments",
+   "modelo": "GRU4Rec (BCE)",
+   "métrica": "NDCG@5",
+   "filas": 8313,
+   "valor": 0.06855955823455787,
+   "IC95 bootstrap": [
+    0.0635325287364615,
+    0.07368141999534397
+   ],
+   "paper": 0.063,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": 0.005559558234557865
+  },
+  {
+   "dataset": "Musical_Instruments",
+   "modelo": "GRU4Rec (BCE)",
+   "métrica": "HR@10",
+   "filas": 8313,
+   "valor": 0.10092626007458198,
+   "IC95 bootstrap": [
+    0.09466798989534467,
+    0.10754240346445326
+   ],
+   "SE binomial": 0.0033038540697821316,
+   "paper": 0.096,
+   "paper válido": true,
+   "paper dentro del IC95": true,
+   "propio − paper": 0.004926260074581981
+  },
+  {
+   "dataset": "Musical_Instruments",
+   "modelo": "GRU4Rec (BCE)",
+   "métrica": "NDCG@10",
+   "filas": 8313,
+   "valor": 0.07489557707241587,
+   "IC95 bootstrap": [
+    0.0698772516789625,
+    0.08001857130734848
+   ],
+   "paper": 0.0692,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": 0.005695577072415872
+  },
+  {
+   "dataset": "Musical_Instruments",
+   "modelo": "SASRec (BCE)",
+   "métrica": "HR@5",
+   "filas": 8313,
+   "valor": 0.0779501984843017,
+   "IC95 bootstrap": [
+    0.07229640322386624,
+    0.08384458077709611
+   ],
+   "SE binomial": 0.002940403369690933,
+   "paper": 0.0793,
+   "paper válido": true,
+   "paper dentro del IC95": true,
+   "propio − paper": -0.0013498015156983012
+  },
+  {
+   "dataset": "Musical_Instruments",
+   "modelo": "SASRec (BCE)",
+   "métrica": "NDCG@5",
+   "filas": 8313,
+   "valor": 0.04315799693376334,
+   "IC95 bootstrap": [
+    0.03983826610030302,
+    0.04654561757783654
+   ],
+   "paper": 0.0708,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": -0.02764200306623666
+  },
+  {
+   "dataset": "Musical_Instruments",
+   "modelo": "SASRec (BCE)",
+   "métrica": "HR@10",
+   "filas": 8313,
+   "valor": 0.10405389149524841,
+   "IC95 bootstrap": [
+    0.0975580416215566,
+    0.11067003488511969
+   ],
+   "SE binomial": 0.0033488154678760155,
+   "paper": 0.095,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": 0.009053891495248406
+  },
+  {
+   "dataset": "Musical_Instruments",
+   "modelo": "SASRec (BCE)",
+   "métrica": "NDCG@10",
+   "filas": 8313,
+   "valor": 0.05171418155714563,
+   "IC95 bootstrap": [
+    0.048215273487766025,
+    0.05521401295903809
+   ],
+   "paper": 0.0758,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": -0.024085818442854373
+  },
+  {
+   "dataset": "Musical_Instruments",
+   "modelo": "Caser (BCE)",
+   "métrica": "HR@5",
+   "filas": 8313,
+   "valor": 0.07614579574160953,
+   "IC95 bootstrap": [
+    0.07061229399735354,
+    0.08191988451822446
+   ],
+   "SE binomial": 0.002909013885607602,
+   "paper": 0.0781,
+   "paper válido": true,
+   "paper dentro del IC95": true,
+   "propio − paper": -0.0019542042583904767
+  },
+  {
+   "dataset": "Musical_Instruments",
+   "modelo": "Caser (BCE)",
+   "métrica": "NDCG@5",
+   "filas": 8313,
+   "valor": 0.06286530957874815,
+   "IC95 bootstrap": [
+    0.05809277202158801,
+    0.06776946392121534
+   ],
+   "paper": 0.0564,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": 0.006465309578748156
+  },
+  {
+   "dataset": "Musical_Instruments",
+   "modelo": "Caser (BCE)",
+   "métrica": "HR@10",
+   "filas": 8313,
+   "valor": 0.09984361842896668,
+   "IC95 bootstrap": [
+    0.09346806207145435,
+    0.106219174786479
+   ],
+   "SE binomial": 0.0032880638927969925,
+   "paper": 0.0977,
+   "paper válido": true,
+   "paper dentro del IC95": true,
+   "propio − paper": 0.0021436184289666815
+  },
+  {
+   "dataset": "Musical_Instruments",
+   "modelo": "Caser (BCE)",
+   "métrica": "NDCG@10",
+   "filas": 8313,
+   "valor": 0.07045824147107077,
+   "IC95 bootstrap": [
+    0.06559509846796036,
+    0.07545574583160476
+   ],
+   "paper": 0.0627,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": 0.007758241471070765
+  },
+  {
+   "dataset": "Musical_Instruments",
+   "modelo": "GRU4Rec (CE)",
+   "métrica": "HR@5",
+   "filas": 8313,
+   "valor": 0.09491158426560808,
+   "IC95 bootstrap": [
+    0.0887766149404547,
+    0.10116684710694093
+   ],
+   "SE binomial": 0.00321459469966259
+  },
+  {
+   "dataset": "Musical_Instruments",
+   "modelo": "GRU4Rec (CE)",
+   "métrica": "NDCG@5",
+   "filas": 8313,
+   "valor": 0.08262583972844485,
+   "IC95 bootstrap": [
+    0.07711688883638011,
+    0.08830515838015475
+   ]
+  },
+  {
+   "dataset": "Musical_Instruments",
+   "modelo": "GRU4Rec (CE)",
+   "métrica": "HR@10",
+   "filas": 8313,
+   "valor": 0.11367737278960664,
+   "IC95 bootstrap": [
+    0.10694093588355588,
+    0.1204138096956574
+   ],
+   "SE binomial": 0.0034814009388065515
+  },
+  {
+   "dataset": "Musical_Instruments",
+   "modelo": "GRU4Rec (CE)",
+   "métrica": "NDCG@10",
+   "filas": 8313,
+   "valor": 0.08864220222605892,
+   "IC95 bootstrap": [
+    0.08309020778140082,
+    0.09439292221036183
+   ]
+  },
+  {
+   "dataset": "Musical_Instruments",
+   "modelo": "SASRec (CE)",
+   "métrica": "HR@5",
+   "filas": 8313,
+   "valor": 0.09683628052447973,
+   "IC95 bootstrap": [
+    0.09070131119932635,
+    0.10309154336581258
+   ],
+   "SE binomial": 0.003243570944479409
+  },
+  {
+   "dataset": "Musical_Instruments",
+   "modelo": "SASRec (CE)",
+   "métrica": "NDCG@5",
+   "filas": 8313,
+   "valor": 0.08294986777940141,
+   "IC95 bootstrap": [
+    0.07749267140543437,
+    0.08858453706459003
+   ]
+  },
+  {
+   "dataset": "Musical_Instruments",
+   "modelo": "SASRec (CE)",
+   "métrica": "HR@10",
+   "filas": 8313,
+   "valor": 0.1210152772765548,
+   "IC95 bootstrap": [
+    0.11427884037050404,
+    0.12799230121496452
+   ],
+   "SE binomial": 0.0035771065233371926
+  },
+  {
+   "dataset": "Musical_Instruments",
+   "modelo": "SASRec (CE)",
+   "métrica": "NDCG@10",
+   "filas": 8313,
+   "valor": 0.0907564971983091,
+   "IC95 bootstrap": [
+    0.08525296746759727,
+    0.09634830427815697
+   ]
+  },
+  {
+   "dataset": "Musical_Instruments",
+   "modelo": "Caser (CE)",
+   "métrica": "HR@5",
+   "filas": 8313,
+   "valor": 0.09563334536268495,
+   "IC95 bootstrap": [
+    0.0893780825213521,
+    0.10188860820401781
+   ],
+   "SE binomial": 0.003225507486666979
+  },
+  {
+   "dataset": "Musical_Instruments",
+   "modelo": "Caser (CE)",
+   "métrica": "NDCG@5",
+   "filas": 8313,
+   "valor": 0.08257267540245433,
+   "IC95 bootstrap": [
+    0.07699738881667989,
+    0.08823285549666916
+   ]
+  },
+  {
+   "dataset": "Musical_Instruments",
+   "modelo": "Caser (CE)",
+   "métrica": "HR@10",
+   "filas": 8313,
+   "valor": 0.11752676530734993,
+   "IC95 bootstrap": [
+    0.11067003488511969,
+    0.12450679658366409
+   ],
+   "SE binomial": 0.003532159222381293
+  },
+  {
+   "dataset": "Musical_Instruments",
+   "modelo": "Caser (CE)",
+   "métrica": "NDCG@10",
+   "filas": 8313,
+   "valor": 0.08957578148768647,
+   "IC95 bootstrap": [
+    0.08394072488276733,
+    0.0953893245572992
+   ]
+  },
+  {
+   "dataset": "Toys_and_Games",
+   "modelo": "Base",
+   "métrica": "HR@5",
+   "filas": 6738,
+   "valor": 0.03799346987236569,
+   "IC95 bootstrap": [
+    0.03354111012169783,
+    0.0427426536064114
+   ],
+   "SE binomial": 0.0023290455701738583,
+   "paper": 0.0203,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": 0.01769346987236569
+  },
+  {
+   "dataset": "Toys_and_Games",
+   "modelo": "Base",
+   "métrica": "NDCG@5",
+   "filas": 6738,
+   "valor": 0.02227256477842144,
+   "IC95 bootstrap": [
+    0.01943696443926102,
+    0.025200247053151596
+   ],
+   "paper": 0.0128,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": 0.00947256477842144
+  },
+  {
+   "dataset": "Toys_and_Games",
+   "modelo": "Base",
+   "métrica": "HR@10",
+   "filas": 6738,
+   "valor": 0.06500445235975066,
+   "IC95 bootstrap": [
+    0.05906797269219353,
+    0.07094093202730781
+   ],
+   "SE binomial": 0.003003383704035452,
+   "paper": 0.0359,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": 0.029104452359750663
+  },
+  {
+   "dataset": "Toys_and_Games",
+   "modelo": "Base",
+   "métrica": "NDCG@10",
+   "filas": 6738,
+   "valor": 0.03099633766392136,
+   "IC95 bootstrap": [
+    0.027886657950377952,
+    0.03419408562333341
+   ],
+   "paper": 0.0178,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": 0.013196337663921361
+  },
+  {
+   "dataset": "Toys_and_Games",
+   "modelo": "COT",
+   "métrica": "HR@5",
+   "filas": 6738,
+   "valor": 0.03725140991392104,
+   "IC95 bootstrap": [
+    0.03279905016325319,
+    0.041852181656277826
+   ],
+   "SE binomial": 0.002307078116372939,
+   "paper": 0.0261,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": 0.01115140991392104
+  },
+  {
+   "dataset": "Toys_and_Games",
+   "modelo": "COT",
+   "métrica": "NDCG@5",
+   "filas": 6738,
+   "valor": 0.022076495096238997,
+   "IC95 bootstrap": [
+    0.019207898971903517,
+    0.025044863462752524
+   ],
+   "paper": 0.0153,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": 0.006776495096238998
+  },
+  {
+   "dataset": "Toys_and_Games",
+   "modelo": "COT",
+   "métrica": "HR@10",
+   "filas": 6738,
+   "valor": 0.06441080439299496,
+   "IC95 bootstrap": [
+    0.058474324725437815,
+    0.07034728406055209
+   ],
+   "SE binomial": 0.0029905871095962833,
+   "paper": 0.0496,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": 0.01481080439299496
+  },
+  {
+   "dataset": "Toys_and_Games",
+   "modelo": "COT",
+   "métrica": "NDCG@10",
+   "filas": 6738,
+   "valor": 0.030821273307036514,
+   "IC95 bootstrap": [
+    0.027688168126183566,
+    0.03400414171734716
+   ],
+   "paper": 0.0229,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": 0.007921273307036514
+  },
+  {
+   "dataset": "Toys_and_Games",
+   "modelo": "BIGRec",
+   "métrica": "HR@5",
+   "filas": 6738,
+   "valor": 0.07702582368655388,
+   "IC95 bootstrap": [
+    0.07064410804392995,
+    0.0834075393291778
+   ],
+   "SE binomial": 0.0032482350430988616,
+   "paper": 0.0701,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": 0.006925823686553881
+  },
+  {
+   "dataset": "Toys_and_Games",
+   "modelo": "BIGRec",
+   "métrica": "NDCG@5",
+   "filas": 6738,
+   "valor": 0.056323599371848575,
+   "IC95 bootstrap": [
+    0.051313071156306525,
+    0.06132280875156742
+   ],
+   "paper": 0.0508,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": 0.005523599371848577
+  },
+  {
+   "dataset": "Toys_and_Games",
+   "modelo": "BIGRec",
+   "métrica": "HR@10",
+   "filas": 6738,
+   "valor": 0.10596616206589493,
+   "IC95 bootstrap": [
+    0.09869397447313744,
+    0.11338676165034135
+   ],
+   "SE binomial": 0.0037496875216187324,
+   "paper": 0.0931,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": 0.012866162065894929
+  },
+  {
+   "dataset": "Toys_and_Games",
+   "modelo": "BIGRec",
+   "métrica": "NDCG@10",
+   "filas": 6738,
+   "valor": 0.06566692573224862,
+   "IC95 bootstrap": [
+    0.060656613525321,
+    0.07082312272945403
+   ],
+   "paper": 0.0582,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": 0.007466925732248622
+  },
+  {
+   "dataset": "Toys_and_Games",
+   "modelo": "D3",
+   "métrica": "HR@5",
+   "filas": 6738,
+   "valor": 0.08726625111308994,
+   "IC95 bootstrap": [
+    0.08073612347877708,
+    0.09409320273078065
+   ],
+   "SE binomial": 0.003438188718447894,
+   "paper": 0.083,
+   "paper válido": true,
+   "paper dentro del IC95": true,
+   "propio − paper": 0.004266251113089939
+  },
+  {
+   "dataset": "Toys_and_Games",
+   "modelo": "D3",
+   "métrica": "NDCG@5",
+   "filas": 6738,
+   "valor": 0.0649107691317208,
+   "IC95 bootstrap": [
+    0.059676961583197914,
+    0.07036244798553283
+   ],
+   "paper": 0.061,
+   "paper válido": true,
+   "paper dentro del IC95": true,
+   "propio − paper": 0.003910769131720795
+  },
+  {
+   "dataset": "Toys_and_Games",
+   "modelo": "D3",
+   "métrica": "HR@10",
+   "filas": 6738,
+   "valor": 0.11531611754229741,
+   "IC95 bootstrap": [
+    0.10789551795785099,
+    0.1230335411101217
+   ],
+   "SE binomial": 0.003891110466372304,
+   "paper": 0.1026,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": 0.012716117542297414
+  },
+  {
+   "dataset": "Toys_and_Games",
+   "modelo": "D3",
+   "métrica": "NDCG@10",
+   "filas": 6738,
+   "valor": 0.07400875912418674,
+   "IC95 bootstrap": [
+    0.06871038378847026,
+    0.07956261926808342
+   ],
+   "paper": 0.0674,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": 0.006608759124186736
+  },
+  {
+   "dataset": "Toys_and_Games",
+   "modelo": "only SFT",
+   "métrica": "HR@5",
+   "filas": 6738,
+   "valor": 0.07598693974473138,
+   "IC95 bootstrap": [
+    0.06975363609379638,
+    0.0823686553873553
+   ],
+   "SE binomial": 0.0032280706314954926,
+   "paper": 0.0804,
+   "paper válido": true,
+   "paper dentro del IC95": true,
+   "propio − paper": -0.004413060255268622
+  },
+  {
+   "dataset": "Toys_and_Games",
+   "modelo": "only SFT",
+   "métrica": "NDCG@5",
+   "filas": 6738,
+   "valor": 0.05612155436730089,
+   "IC95 bootstrap": [
+    0.051270714769781976,
+    0.061231092510134796
+   ],
+   "paper": 0.0584,
+   "paper válido": true,
+   "paper dentro del IC95": true,
+   "propio − paper": -0.0022784456326991123
+  },
+  {
+   "dataset": "Toys_and_Games",
+   "modelo": "only SFT",
+   "métrica": "HR@10",
+   "filas": 6738,
+   "valor": 0.10670822202433956,
+   "IC95 bootstrap": [
+    0.09943603443158207,
+    0.11398040961709706
+   ],
+   "SE binomial": 0.0037612318659466944,
+   "paper": 0.1067,
+   "paper válido": true,
+   "paper dentro del IC95": true,
+   "propio − paper": 8.222024339560319e-06
+  },
+  {
+   "dataset": "Toys_and_Games",
+   "modelo": "only SFT",
+   "métrica": "NDCG@10",
+   "filas": 6738,
+   "valor": 0.0660455140878613,
+   "IC95 bootstrap": [
+    0.061096334430048964,
+    0.07119039118530832
+   ],
+   "paper": 0.0669,
+   "paper válido": true,
+   "paper dentro del IC95": true,
+   "propio − paper": -0.0008544859121387
+  },
+  {
+   "dataset": "Toys_and_Games",
+   "modelo": "BIGRec + LatentR3",
+   "métrica": "HR@5",
+   "filas": 6738,
+   "valor": 0.07672899970317602,
+   "IC95 bootstrap": [
+    0.07034728406055209,
+    0.08311071534579995
+   ],
+   "SE binomial": 0.0032424916192366838,
+   "paper": 0.0821,
+   "paper válido": true,
+   "paper dentro del IC95": true,
+   "propio − paper": -0.005371000296823983
+  },
+  {
+   "dataset": "Toys_and_Games",
+   "modelo": "BIGRec + LatentR3",
+   "métrica": "NDCG@5",
+   "filas": 6738,
+   "valor": 0.05653461900755738,
+   "IC95 bootstrap": [
+    0.05167832478472687,
+    0.06163828450631444
+   ],
+   "paper": 0.06,
+   "paper válido": true,
+   "paper dentro del IC95": true,
+   "propio − paper": -0.003465380992442618
+  },
+  {
+   "dataset": "Toys_and_Games",
+   "modelo": "BIGRec + LatentR3",
+   "métrica": "HR@10",
+   "filas": 6738,
+   "valor": 0.10670822202433956,
+   "IC95 bootstrap": [
+    0.09928762243989314,
+    0.11412882160878599
+   ],
+   "SE binomial": 0.0037612318659466944,
+   "paper": 0.1107,
+   "paper válido": true,
+   "paper dentro del IC95": true,
+   "propio − paper": -0.003991777975660443
+  },
+  {
+   "dataset": "Toys_and_Games",
+   "modelo": "BIGRec + LatentR3",
+   "métrica": "NDCG@10",
+   "filas": 6738,
+   "valor": 0.06620391257036932,
+   "IC95 bootstrap": [
+    0.06120604088467142,
+    0.07134842414219067
+   ],
+   "paper": 0.0693,
+   "paper válido": true,
+   "paper dentro del IC95": true,
+   "propio − paper": -0.0030960874296306756
+  },
+  {
+   "dataset": "Toys_and_Games",
+   "modelo": "D3 + LatentR3",
+   "métrica": "HR@5",
+   "filas": 6738,
+   "valor": 0.09008607895517957,
+   "IC95 bootstrap": [
+    0.08325541703769668,
+    0.09691674087266246
+   ],
+   "SE binomial": 0.0034878957326703337,
+   "paper": 0.0898,
+   "paper válido": true,
+   "paper dentro del IC95": true,
+   "propio − paper": 0.0002860789551795695
+  },
+  {
+   "dataset": "Toys_and_Games",
+   "modelo": "D3 + LatentR3",
+   "métrica": "NDCG@5",
+   "filas": 6738,
+   "valor": 0.06620119433810204,
+   "IC95 bootstrap": [
+    0.06083255117617874,
+    0.07159854689466591
+   ],
+   "paper": 0.067,
+   "paper válido": true,
+   "paper dentro del IC95": true,
+   "propio − paper": -0.0007988056618979666
+  },
+  {
+   "dataset": "Toys_and_Games",
+   "modelo": "D3 + LatentR3",
+   "métrica": "HR@10",
+   "filas": 6738,
+   "valor": 0.11412882160878599,
+   "IC95 bootstrap": [
+    0.10641139804096171,
+    0.12184624517661027
+   ],
+   "SE binomial": 0.0038736238795311034,
+   "paper": 0.1152,
+   "paper válido": true,
+   "paper dentro del IC95": true,
+   "propio − paper": -0.0010711783912140116
+  },
+  {
+   "dataset": "Toys_and_Games",
+   "modelo": "D3 + LatentR3",
+   "métrica": "NDCG@10",
+   "filas": 6738,
+   "valor": 0.0740323101630989,
+   "IC95 bootstrap": [
+    0.06853107672541187,
+    0.0795375319903601
+   ],
+   "paper": 0.0752,
+   "paper válido": true,
+   "paper dentro del IC95": true,
+   "propio − paper": -0.0011676898369011035
+  },
+  {
+   "dataset": "Toys_and_Games",
+   "modelo": "SFT + SigLIP",
+   "métrica": "HR@5",
+   "filas": 6738,
+   "valor": 0.07969723953695458,
+   "IC95 bootstrap": [
+    0.0730186999109528,
+    0.0860789551795785
+   ],
+   "SE binomial": 0.003299297656515743
+  },
+  {
+   "dataset": "Toys_and_Games",
+   "modelo": "SFT + SigLIP",
+   "métrica": "NDCG@5",
+   "filas": 6738,
+   "valor": 0.05841181243806752,
+   "IC95 bootstrap": [
+    0.0532908317955236,
+    0.06349637242149281
+   ]
+  },
+  {
+   "dataset": "Toys_and_Games",
+   "modelo": "SFT + SigLIP",
+   "métrica": "HR@10",
+   "filas": 6738,
+   "valor": 0.10745028198278421,
+   "IC95 bootstrap": [
+    0.09988127040664886,
+    0.11487088156723063
+   ],
+   "SE binomial": 0.003772719223853125
+  },
+  {
+   "dataset": "Toys_and_Games",
+   "modelo": "SFT + SigLIP",
+   "métrica": "NDCG@10",
+   "filas": 6738,
+   "valor": 0.06739923028334709,
+   "IC95 bootstrap": [
+    0.06220352512218633,
+    0.07259597935070011
+   ]
+  },
+  {
+   "dataset": "Toys_and_Games",
+   "modelo": "SFT + SigLIP alineado",
+   "métrica": "HR@5",
+   "filas": 6738,
+   "valor": 0.07954882754526565,
+   "IC95 bootstrap": [
+    0.07316711190264173,
+    0.08622736717126744
+   ],
+   "SE binomial": 0.0032964900242350437
+  },
+  {
+   "dataset": "Toys_and_Games",
+   "modelo": "SFT + SigLIP alineado",
+   "métrica": "NDCG@5",
+   "filas": 6738,
+   "valor": 0.05868001252935161,
+   "IC95 bootstrap": [
+    0.05366711667894468,
+    0.0639130196317358
+   ]
+  },
+  {
+   "dataset": "Toys_and_Games",
+   "modelo": "SFT + SigLIP alineado",
+   "métrica": "HR@10",
+   "filas": 6738,
+   "valor": 0.10611457405758386,
+   "IC95 bootstrap": [
+    0.09899079845651529,
+    0.11383199762540813
+   ],
+   "SE binomial": 0.003752000974609426
+  },
+  {
+   "dataset": "Toys_and_Games",
+   "modelo": "SFT + SigLIP alineado",
+   "métrica": "NDCG@10",
+   "filas": 6738,
+   "valor": 0.06727451690521345,
+   "IC95 bootstrap": [
+    0.062187683716005734,
+    0.07258541610417837
+   ]
+  },
+  {
+   "dataset": "Toys_and_Games",
+   "modelo": "D3 + SFT + SigLIP",
+   "métrica": "HR@5",
+   "filas": 6738,
+   "valor": 0.08949243098842387,
+   "IC95 bootstrap": [
+    0.08281389136242208,
+    0.0964677945978035
+   ],
+   "SE binomial": 0.0034775183443930377
+  },
+  {
+   "dataset": "Toys_and_Games",
+   "modelo": "D3 + SFT + SigLIP",
+   "métrica": "NDCG@5",
+   "filas": 6738,
+   "valor": 0.06613487474450191,
+   "IC95 bootstrap": [
+    0.06079433523875968,
+    0.07160926054405542
+   ]
+  },
+  {
+   "dataset": "Toys_and_Games",
+   "modelo": "D3 + SFT + SigLIP",
+   "métrica": "HR@10",
+   "filas": 6738,
+   "valor": 0.11383199762540813,
+   "IC95 bootstrap": [
+    0.10611457405758386,
+    0.12140100920154348
+   ],
+   "SE binomial": 0.0038692314360747864
+  },
+  {
+   "dataset": "Toys_and_Games",
+   "modelo": "D3 + SFT + SigLIP",
+   "métrica": "NDCG@10",
+   "filas": 6738,
+   "valor": 0.07405401456501544,
+   "IC95 bootstrap": [
+    0.06861048786399139,
+    0.07959772208897471
+   ]
+  },
+  {
+   "dataset": "Toys_and_Games",
+   "modelo": "GRU4Rec (BCE)",
+   "métrica": "HR@5",
+   "filas": 6738,
+   "valor": 0.04986642920747997,
+   "IC95 bootstrap": [
+    0.044968833481745324,
+    0.05506084891659246
+   ],
+   "SE binomial": 0.002651740145785044,
+   "paper": 0.0417,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": 0.008166429207479967
+  },
+  {
+   "dataset": "Toys_and_Games",
+   "modelo": "GRU4Rec (BCE)",
+   "métrica": "NDCG@5",
+   "filas": 6738,
+   "valor": 0.033081540443157496,
+   "IC95 bootstrap": [
+    0.02955837202201507,
+    0.036822036241529285
+   ],
+   "paper": 0.0305,
+   "paper válido": true,
+   "paper dentro del IC95": true,
+   "propio − paper": 0.002581540443157497
+  },
+  {
+   "dataset": "Toys_and_Games",
+   "modelo": "GRU4Rec (BCE)",
+   "métrica": "HR@10",
+   "filas": 6738,
+   "valor": 0.07034728406055209,
+   "IC95 bootstrap": [
+    0.06455921638468388,
+    0.07658058771148708
+   ],
+   "SE binomial": 0.0031154338577432995,
+   "paper": 0.0564,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": 0.013947284060552088
+  },
+  {
+   "dataset": "Toys_and_Games",
+   "modelo": "GRU4Rec (BCE)",
+   "métrica": "NDCG@10",
+   "filas": 6738,
+   "valor": 0.039597408306843586,
+   "IC95 bootstrap": [
+    0.03596504134624271,
+    0.043534181090545215
+   ],
+   "paper": 0.0352,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": 0.004397408306843584
+  },
+  {
+   "dataset": "Toys_and_Games",
+   "modelo": "SASRec (BCE)",
+   "métrica": "HR@5",
+   "filas": 6738,
+   "valor": 0.055506084891659244,
+   "IC95 bootstrap": [
+    0.050014841199168894,
+    0.06114574057583853
+   ],
+   "SE binomial": 0.0027893587660718995,
+   "paper": 0.0601,
+   "paper válido": true,
+   "paper dentro del IC95": true,
+   "propio − paper": -0.004593915108340757
+  },
+  {
+   "dataset": "Toys_and_Games",
+   "modelo": "SASRec (BCE)",
+   "métrica": "NDCG@5",
+   "filas": 6738,
+   "valor": 0.03634152946497379,
+   "IC95 bootstrap": [
+    0.032524637835380406,
+    0.040229711076258015
+   ],
+   "paper": 0.0458,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": -0.009458470535026207
+  },
+  {
+   "dataset": "Toys_and_Games",
+   "modelo": "SASRec (BCE)",
+   "métrica": "HR@10",
+   "filas": 6738,
+   "valor": 0.07761947165330958,
+   "IC95 bootstrap": [
+    0.07108934401899673,
+    0.08414959928762245
+   ],
+   "SE binomial": 0.003259679497963041,
+   "paper": 0.076,
+   "paper válido": true,
+   "paper dentro del IC95": true,
+   "propio − paper": 0.0016194716533095843
+  },
+  {
+   "dataset": "Toys_and_Games",
+   "modelo": "SASRec (BCE)",
+   "métrica": "NDCG@10",
+   "filas": 6738,
+   "valor": 0.043464734327874836,
+   "IC95 bootstrap": [
+    0.03947869541573824,
+    0.04748269756471316
+   ],
+   "paper": 0.051,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": -0.00753526567212516
+  },
+  {
+   "dataset": "Toys_and_Games",
+   "modelo": "Caser (BCE)",
+   "métrica": "HR@5",
+   "filas": 6738,
+   "valor": 0.027010982487384982,
+   "IC95 bootstrap": [
+    0.02315227070347284,
+    0.03087340457108929
+   ],
+   "SE binomial": 0.001974961602718644,
+   "paper": 0.0251,
+   "paper válido": true,
+   "paper dentro del IC95": true,
+   "propio − paper": 0.0019109824873849816
+  },
+  {
+   "dataset": "Toys_and_Games",
+   "modelo": "Caser (BCE)",
+   "métrica": "NDCG@5",
+   "filas": 6738,
+   "valor": 0.01814786477279538,
+   "IC95 bootstrap": [
+    0.0154428316118747,
+    0.0209567999676945
+   ],
+   "paper": 0.017,
+   "paper válido": true,
+   "paper dentro del IC95": true,
+   "propio − paper": 0.0011478647727953782
+  },
+  {
+   "dataset": "Toys_and_Games",
+   "modelo": "Caser (BCE)",
+   "métrica": "HR@10",
+   "filas": 6738,
+   "valor": 0.038438705847432475,
+   "IC95 bootstrap": [
+    0.03383793410507569,
+    0.04303947758978925
+   ],
+   "SE binomial": 0.002342110397295709,
+   "paper": 0.0384,
+   "paper válido": true,
+   "paper dentro del IC95": true,
+   "propio − paper": 3.8705847432478346e-05
+  },
+  {
+   "dataset": "Toys_and_Games",
+   "modelo": "Caser (BCE)",
+   "métrica": "NDCG@10",
+   "filas": 6738,
+   "valor": 0.021816972709743164,
+   "IC95 bootstrap": [
+    0.018980120994744474,
+    0.024742585615824108
+   ],
+   "paper": 0.0214,
+   "paper válido": true,
+   "paper dentro del IC95": true,
+   "propio − paper": 0.0004169727097431651
+  },
+  {
+   "dataset": "Toys_and_Games",
+   "modelo": "GRU4Rec (CE)",
+   "métrica": "HR@5",
+   "filas": 6738,
+   "valor": 0.06990204808548531,
+   "IC95 bootstrap": [
+    0.06396556841792816,
+    0.07598693974473138
+   ],
+   "SE binomial": 0.003106302820025313
+  },
+  {
+   "dataset": "Toys_and_Games",
+   "modelo": "GRU4Rec (CE)",
+   "métrica": "NDCG@5",
+   "filas": 6738,
+   "valor": 0.05405743467061588,
+   "IC95 bootstrap": [
+    0.049168548499037165,
+    0.0590848958002832
+   ]
+  },
+  {
+   "dataset": "Toys_and_Games",
+   "modelo": "GRU4Rec (CE)",
+   "métrica": "HR@10",
+   "filas": 6738,
+   "valor": 0.08533689522113387,
+   "IC95 bootstrap": [
+    0.07865835559513208,
+    0.09201914514692781
+   ],
+   "SE binomial": 0.0034035606679497037
+  },
+  {
+   "dataset": "Toys_and_Games",
+   "modelo": "GRU4Rec (CE)",
+   "métrica": "NDCG@10",
+   "filas": 6738,
+   "valor": 0.059010839399493566,
+   "IC95 bootstrap": [
+    0.054062989860040225,
+    0.06406061521562996
+   ]
+  },
+  {
+   "dataset": "Toys_and_Games",
+   "modelo": "SASRec (CE)",
+   "métrica": "HR@5",
+   "filas": 6738,
+   "valor": 0.07628376372810923,
+   "IC95 bootstrap": [
+    0.07005046007717423,
+    0.082962303354111
+   ],
+   "SE binomial": 0.003233849776214669
+  },
+  {
+   "dataset": "Toys_and_Games",
+   "modelo": "SASRec (CE)",
+   "métrica": "NDCG@5",
+   "filas": 6738,
+   "valor": 0.052668537821567656,
+   "IC95 bootstrap": [
+    0.04813317621954591,
+    0.05747358011100472
+   ]
+  },
+  {
+   "dataset": "Toys_and_Games",
+   "modelo": "SASRec (CE)",
+   "métrica": "HR@10",
+   "filas": 6738,
+   "valor": 0.10463045414069456,
+   "IC95 bootstrap": [
+    0.09735826654793707,
+    0.11219946571682991
+   ],
+   "SE binomial": 0.0037287624048711913
+  },
+  {
+   "dataset": "Toys_and_Games",
+   "modelo": "SASRec (CE)",
+   "métrica": "NDCG@10",
+   "filas": 6738,
+   "valor": 0.061870639670636066,
+   "IC95 bootstrap": [
+    0.05719117990670795,
+    0.06687658119649063
+   ]
+  },
+  {
+   "dataset": "Toys_and_Games",
+   "modelo": "Caser (CE)",
+   "métrica": "HR@5",
+   "filas": 6738,
+   "valor": 0.060255268625704954,
+   "IC95 bootstrap": [
+    0.054467200949836744,
+    0.06589492430988424
+   ],
+   "SE binomial": 0.002898924868733332
+  },
+  {
+   "dataset": "Toys_and_Games",
+   "modelo": "Caser (CE)",
+   "métrica": "NDCG@5",
+   "filas": 6738,
+   "valor": 0.04664780901672201,
+   "IC95 bootstrap": [
+    0.04201968329028536,
+    0.051333508565891146
+   ]
+  },
+  {
+   "dataset": "Toys_and_Games",
+   "modelo": "Caser (CE)",
+   "métrica": "HR@10",
+   "filas": 6738,
+   "valor": 0.0761353517364203,
+   "IC95 bootstrap": [
+    0.06990204808548531,
+    0.08266547937073315
+   ],
+   "SE binomial": 0.003230962001860114
+  },
+  {
+   "dataset": "Toys_and_Games",
+   "modelo": "Caser (CE)",
+   "métrica": "NDCG@10",
+   "filas": 6738,
+   "valor": 0.05174734621537001,
+   "IC95 bootstrap": [
+    0.04708525294581703,
+    0.05653863867435441
+   ]
+  },
+  {
+   "dataset": "Video_Games",
+   "modelo": "Base",
+   "métrica": "HR@5",
+   "filas": 9397,
+   "valor": 0.02777482175162286,
+   "IC95 bootstrap": [
+    0.024475896562732788,
+    0.03118016388209003
+   ],
+   "SE binomial": 0.0016951746875385782,
+   "paper": 0.0236,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": 0.00417482175162286
+  },
+  {
+   "dataset": "Video_Games",
+   "modelo": "Base",
+   "métrica": "NDCG@5",
+   "filas": 9397,
+   "valor": 0.02179700244397655,
+   "IC95 bootstrap": [
+    0.01909062714949676,
+    0.024611382403409557
+   ],
+   "paper": 0.019,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": 0.00279700244397655
+  },
+  {
+   "dataset": "Video_Games",
+   "modelo": "Base",
+   "métrica": "HR@10",
+   "filas": 9397,
+   "valor": 0.039906353091412154,
+   "IC95 bootstrap": [
+    0.03607534319463659,
+    0.04395019687134192
+   ],
+   "SE binomial": 0.0020192179810806115,
+   "paper": 0.0311,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": 0.008806353091412155
+  },
+  {
+   "dataset": "Video_Games",
+   "modelo": "Base",
+   "métrica": "NDCG@10",
+   "filas": 9397,
+   "valor": 0.025740227838971237,
+   "IC95 bootstrap": [
+    0.022980041870188223,
+    0.028613371234468922
+   ],
+   "paper": 0.0214,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": 0.004340227838971238
+  },
+  {
+   "dataset": "Video_Games",
+   "modelo": "COT",
+   "métrica": "HR@5",
+   "filas": 9397,
+   "valor": 0.027136320102160265,
+   "IC95 bootstrap": [
+    0.023943811854847293,
+    0.030435245291050336
+   ],
+   "SE binomial": 0.0016761267545935903,
+   "paper": 0.012,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": 0.015136320102160265
+  },
+  {
+   "dataset": "Video_Games",
+   "modelo": "COT",
+   "métrica": "NDCG@5",
+   "filas": 9397,
+   "valor": 0.021915290213552124,
+   "IC95 bootstrap": [
+    0.01924166007580151,
+    0.024732008275020225
+   ],
+   "paper": 0.0082,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": 0.013715290213552124
+  },
+  {
+   "dataset": "Video_Games",
+   "modelo": "COT",
+   "métrica": "HR@10",
+   "filas": 9397,
+   "valor": 0.03543684154517399,
+   "IC95 bootstrap": [
+    0.031712248589975525,
+    0.03926785144194956
+   ],
+   "SE binomial": 0.0019072087251982696,
+   "paper": 0.0194,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": 0.016036841545173992
+  },
+  {
+   "dataset": "Video_Games",
+   "modelo": "COT",
+   "métrica": "NDCG@10",
+   "filas": 9397,
+   "valor": 0.024618683815779793,
+   "IC95 bootstrap": [
+    0.021822719775305803,
+    0.02746123369010987
+   ],
+   "paper": 0.0105,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": 0.014118683815779793
+  },
+  {
+   "dataset": "Video_Games",
+   "modelo": "BIGRec",
+   "métrica": "HR@5",
+   "filas": 9397,
+   "valor": 0.0577843992763648,
+   "IC95 bootstrap": [
+    0.05320847078854954,
+    0.06257316164733426
+   ],
+   "SE binomial": 0.0024070539997723336,
+   "paper": 0.0461,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": 0.011684399276364797
+  },
+  {
+   "dataset": "Video_Games",
+   "modelo": "BIGRec",
+   "métrica": "NDCG@5",
+   "filas": 9397,
+   "valor": 0.04134451448550202,
+   "IC95 bootstrap": [
+    0.03782965478335317,
+    0.04494995738521472
+   ],
+   "paper": 0.0334,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": 0.00794451448550202
+  },
+  {
+   "dataset": "Video_Games",
+   "modelo": "BIGRec",
+   "métrica": "HR@10",
+   "filas": 9397,
+   "valor": 0.08885814621687772,
+   "IC95 bootstrap": [
+    0.08311163137171437,
+    0.09471107800361818
+   ],
+   "SE binomial": 0.0029352629258633414,
+   "paper": 0.0709,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": 0.01795814621687772
+  },
+  {
+   "dataset": "Video_Games",
+   "modelo": "BIGRec",
+   "métrica": "NDCG@10",
+   "filas": 9397,
+   "valor": 0.051302089723628944,
+   "IC95 bootstrap": [
+    0.04760469755088913,
+    0.0550167137992197
+   ],
+   "paper": 0.0414,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": 0.009902089723628944
+  },
+  {
+   "dataset": "Video_Games",
+   "modelo": "D3",
+   "métrica": "HR@5",
+   "filas": 9397,
+   "valor": 0.07172501862296478,
+   "IC95 bootstrap": [
+    0.06651058848568692,
+    0.07683303181866553
+   ],
+   "SE binomial": 0.002661822208581342,
+   "paper": 0.0608,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": 0.010925018622964779
+  },
+  {
+   "dataset": "Video_Games",
+   "modelo": "D3",
+   "métrica": "NDCG@5",
+   "filas": 9397,
+   "valor": 0.04986365081079523,
+   "IC95 bootstrap": [
+    0.0459321303383297,
+    0.05368157518635444
+   ],
+   "paper": 0.0423,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": 0.007563650810795235
+  },
+  {
+   "dataset": "Video_Games",
+   "modelo": "D3",
+   "métrica": "HR@10",
+   "filas": 9397,
+   "valor": 0.09864850484197084,
+   "IC95 bootstrap": [
+    0.09268915611365329,
+    0.10460785357028839
+   ],
+   "SE binomial": 0.0030760807502743857,
+   "paper": 0.086,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": 0.012648504841970845
+  },
+  {
+   "dataset": "Video_Games",
+   "modelo": "D3",
+   "métrica": "NDCG@10",
+   "filas": 9397,
+   "valor": 0.05855063025443516,
+   "IC95 bootstrap": [
+    0.05455067055565656,
+    0.06245233021561018
+   ],
+   "paper": 0.0505,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": 0.008050630254435157
+  },
+  {
+   "dataset": "Video_Games",
+   "modelo": "GRU4Rec (BCE)",
+   "métrica": "HR@5",
+   "filas": 9397,
+   "valor": 0.03841651590933277,
+   "IC95 bootstrap": [
+    0.0345855060125572,
+    0.04235394274768543
+   ],
+   "SE binomial": 0.0019827039499498733,
+   "paper": 0.0322,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": 0.006216515909332768
+  },
+  {
+   "dataset": "Video_Games",
+   "modelo": "GRU4Rec (BCE)",
+   "métrica": "NDCG@5",
+   "filas": 9397,
+   "valor": 0.02573695059569077,
+   "IC95 bootstrap": [
+    0.022997894145758833,
+    0.028606069021630463
+   ],
+   "paper": 0.0207,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": 0.005036950595690769
+  },
+  {
+   "dataset": "Video_Games",
+   "modelo": "GRU4Rec (BCE)",
+   "métrica": "HR@10",
+   "filas": 9397,
+   "valor": 0.06299882941364265,
+   "IC95 bootstrap": [
+    0.058103650101096097,
+    0.0680004256677663
+   ],
+   "SE binomial": 0.002506349856608138,
+   "paper": 0.0517,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": 0.011298829413642651
+  },
+  {
+   "dataset": "Video_Games",
+   "modelo": "GRU4Rec (BCE)",
+   "métrica": "NDCG@10",
+   "filas": 9397,
+   "valor": 0.03362736289753519,
+   "IC95 bootstrap": [
+    0.030717857488656432,
+    0.03665092905672921
+   ],
+   "paper": 0.027,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": 0.006627362897535193
+  },
+  {
+   "dataset": "Video_Games",
+   "modelo": "SASRec (BCE)",
+   "métrica": "HR@5",
+   "filas": 9397,
+   "valor": 0.03926785144194956,
+   "IC95 bootstrap": [
+    0.035434181121634586,
+    0.043205278280302226
+   ],
+   "SE binomial": 0.0020036650276832337,
+   "paper": 0.0416,
+   "paper válido": true,
+   "paper dentro del IC95": true,
+   "propio − paper": -0.0023321485580504384
+  },
+  {
+   "dataset": "Video_Games",
+   "modelo": "SASRec (BCE)",
+   "métrica": "NDCG@5",
+   "filas": 9397,
+   "valor": 0.025307561210906902,
+   "IC95 bootstrap": [
+    0.022677707944775728,
+    0.028069723207554905
+   ],
+   "paper": 0.028,
+   "paper válido": true,
+   "paper dentro del IC95": true,
+   "propio − paper": -0.0026924387890930983
+  },
+  {
+   "dataset": "Video_Games",
+   "modelo": "SASRec (BCE)",
+   "métrica": "HR@10",
+   "filas": 9397,
+   "valor": 0.06310524635521975,
+   "IC95 bootstrap": [
+    0.058316483984250295,
+    0.0680004256677663
+   ],
+   "SE binomial": 0.0025083233633872086,
+   "paper": 0.0633,
+   "paper válido": true,
+   "paper dentro del IC95": true,
+   "propio − paper": -0.00019475364478024892
+  },
+  {
+   "dataset": "Video_Games",
+   "modelo": "SASRec (BCE)",
+   "métrica": "NDCG@10",
+   "filas": 9397,
+   "valor": 0.032908012517033354,
+   "IC95 bootstrap": [
+    0.03013208508604475,
+    0.03580642404866805
+   ],
+   "paper": 0.035,
+   "paper válido": true,
+   "paper dentro del IC95": true,
+   "propio − paper": -0.0020919874829666493
+  },
+  {
+   "dataset": "Video_Games",
+   "modelo": "Caser (BCE)",
+   "métrica": "HR@5",
+   "filas": 9397,
+   "valor": 0.02756198786846866,
+   "IC95 bootstrap": [
+    0.02426306267957859,
+    0.03096732999893583
+   ],
+   "SE binomial": 0.0016888521015788961,
+   "paper": 0.0324,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": -0.004838012131531337
+  },
+  {
+   "dataset": "Video_Games",
+   "modelo": "Caser (BCE)",
+   "métrica": "NDCG@5",
+   "filas": 9397,
+   "valor": 0.017748047329631384,
+   "IC95 bootstrap": [
+    0.015520826823046147,
+    0.020055562778698553
+   ],
+   "paper": 0.0211,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": -0.0033519526703686166
+  },
+  {
+   "dataset": "Video_Games",
+   "modelo": "Caser (BCE)",
+   "métrica": "HR@10",
+   "filas": 9397,
+   "valor": 0.04405661381291902,
+   "IC95 bootstrap": [
+    0.039906353091412154,
+    0.04831329147600298
+   ],
+   "SE binomial": 0.0021170300865564376,
+   "paper": 0.0538,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": -0.009743386187080982
+  },
+  {
+   "dataset": "Video_Games",
+   "modelo": "Caser (BCE)",
+   "métrica": "NDCG@10",
+   "filas": 9397,
+   "valor": 0.023048659145047227,
+   "IC95 bootstrap": [
+    0.02067002447589903,
+    0.025504769348779713
+   ],
+   "paper": 0.028,
+   "paper válido": true,
+   "paper dentro del IC95": false,
+   "propio − paper": -0.004951340854952774
+  },
+  {
+   "dataset": "Video_Games",
+   "modelo": "GRU4Rec (CE)",
+   "métrica": "HR@5",
+   "filas": 9397,
+   "valor": 0.05969990422475258,
+   "IC95 bootstrap": [
+    0.05501755879536022,
+    0.06459508353729913
+   ],
+   "SE binomial": 0.002444136428204287
+  },
+  {
+   "dataset": "Video_Games",
+   "modelo": "GRU4Rec (CE)",
+   "métrica": "NDCG@5",
+   "filas": 9397,
+   "valor": 0.041312654212467104,
+   "IC95 bootstrap": [
+    0.03788996701518596,
+    0.04489306046802555
+   ]
+  },
+  {
+   "dataset": "Video_Games",
+   "modelo": "GRU4Rec (CE)",
+   "métrica": "HR@10",
+   "filas": 9397,
+   "valor": 0.08970948174949452,
+   "IC95 bootstrap": [
+    0.08396296690433117,
+    0.09556241353623497
+   ],
+   "SE binomial": 0.0029479123734020584
+  },
+  {
+   "dataset": "Video_Games",
+   "modelo": "GRU4Rec (CE)",
+   "métrica": "NDCG@10",
+   "filas": 9397,
+   "valor": 0.050983343849738905,
+   "IC95 bootstrap": [
+    0.047392176272300496,
+    0.05468202407959094
+   ]
+  },
+  {
+   "dataset": "Video_Games",
+   "modelo": "SASRec (CE)",
+   "métrica": "HR@5",
+   "filas": 9397,
+   "valor": 0.06331808023837394,
+   "IC95 bootstrap": [
+    0.058422900925827394,
+    0.06810684260934341
+   ],
+   "SE binomial": 0.002512264287002736
+  },
+  {
+   "dataset": "Video_Games",
+   "modelo": "SASRec (CE)",
+   "métrica": "NDCG@5",
+   "filas": 9397,
+   "valor": 0.04089422334169063,
+   "IC95 bootstrap": [
+    0.037494268306897775,
+    0.04420931919278872
+   ]
+  },
+  {
+   "dataset": "Video_Games",
+   "modelo": "SASRec (CE)",
+   "métrica": "HR@10",
+   "filas": 9397,
+   "valor": 0.09779716930935405,
+   "IC95 bootstrap": [
+    0.0918378205810365,
+    0.1038629349792487
+   ],
+   "SE binomial": 0.0030642247883817656
+  },
+  {
+   "dataset": "Video_Games",
+   "modelo": "SASRec (CE)",
+   "métrica": "NDCG@10",
+   "filas": 9397,
+   "valor": 0.05199655661128073,
+   "IC95 bootstrap": [
+    0.04844464839225058,
+    0.05547353816111104
+   ]
+  },
+  {
+   "dataset": "Video_Games",
+   "modelo": "Caser (CE)",
+   "métrica": "HR@5",
+   "filas": 9397,
+   "valor": 0.05661381291901671,
+   "IC95 bootstrap": [
+    0.05193146748962435,
+    0.06129615834840907
+   ],
+   "SE binomial": 0.0023840279671765627
+  },
+  {
+   "dataset": "Video_Games",
+   "modelo": "Caser (CE)",
+   "métrica": "NDCG@5",
+   "filas": 9397,
+   "valor": 0.0393065688921897,
+   "IC95 bootstrap": [
+    0.03588698813427961,
+    0.04268530441279859
+   ]
+  },
+  {
+   "dataset": "Video_Games",
+   "modelo": "Caser (CE)",
+   "métrica": "HR@10",
+   "filas": 9397,
+   "valor": 0.08268596360540598,
+   "IC95 bootstrap": [
+    0.07715228264339682,
+    0.08832606150899223
+   ],
+   "SE binomial": 0.002841059322256723
+  },
+  {
+   "dataset": "Video_Games",
+   "modelo": "Caser (CE)",
+   "métrica": "NDCG@10",
+   "filas": 9397,
+   "valor": 0.047660277034750786,
+   "IC95 bootstrap": [
+    0.044177361971271964,
+    0.05123959515516439
+   ]
+  }
+ ]
+}

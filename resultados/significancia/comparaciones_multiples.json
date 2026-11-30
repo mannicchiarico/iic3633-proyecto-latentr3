@@ -1,0 +1,1925 @@
+{
+ "alfa": 0.05,
+ "pruebas en la familia": 55,
+ "nivel de Bonferroni de los IC": 0.9990909090909091,
+ "bootstrap": {
+  "muestras": 20000,
+  "semilla": 0
+ },
+ "métodos": {
+  "Holm (póster)": "Holm (1979), error de familia, cualquier dependencia",
+  "Holm (por tabla)": "Holm dentro de cada tabla del póster (sensibilidad)",
+  "BH": "Benjamini y Hochberg (1995), FDR, dependencia positiva (PRDS)",
+  "BY": "Benjamini y Yekutieli (2001), FDR, cualquier dependencia"
+ },
+ "pruebas": [
+  {
+   "tabla": "T1",
+   "dataset": "CDs_and_Vinyl",
+   "A": "BIGRec",
+   "B": "D3",
+   "K": 5,
+   "filas": 6157,
+   "HR A": 0.08218288127334741,
+   "HR B": 0.11093064804287803,
+   "B gana": 227,
+   "B pierde": 50,
+   "p": 4.138532954434271e-28,
+   "dif. NDCG": 0.023944735273168923,
+   "IC95 dif. NDCG": [
+    0.02010435248505954,
+    0.027901470478519028
+   ],
+   "IC dif. NDCG al nivel de Bonferroni": [
+    0.017583742100895815,
+    0.030474161648428345
+   ],
+   "p Holm (póster)": 2.0692664772171354e-26,
+   "p Holm (por tabla)": 2.8969730681039897e-27,
+   "p BH": 3.7936552082314145e-27,
+   "p BY": 1.7426580892368828e-26,
+   "significativa sin corregir": true,
+   "significativa con Holm": true,
+   "significativa con BH": true,
+   "deja de serlo con Holm": false,
+   "deja de serlo con BH": false,
+   "coincide con un JSON guardado": true,
+   "JSON": [
+    "resultados/latentr3/CDs_and_Vinyl/analisis_pareado.json"
+   ]
+  },
+  {
+   "tabla": "T1",
+   "dataset": "CDs_and_Vinyl",
+   "A": "BIGRec",
+   "B": "D3",
+   "K": 10,
+   "filas": 6157,
+   "HR A": 0.1024849764495696,
+   "HR B": 0.129933409127822,
+   "B gana": 201,
+   "B pierde": 32,
+   "p": 3.993752927926257e-31,
+   "dif. NDCG": 0.023600545934386236,
+   "IC95 dif. NDCG": [
+    0.0201963473093849,
+    0.02711141308887769
+   ],
+   "IC dif. NDCG al nivel de Bonferroni": [
+    0.017878444802807862,
+    0.029505853022738084
+   ],
+   "p Holm (póster)": 2.0368139932423913e-29,
+   "p Holm (por tabla)": 3.195002342341006e-30,
+   "p BH": 4.393128220718883e-30,
+   "p BY": 2.0180327443251384e-29,
+   "significativa sin corregir": true,
+   "significativa con Holm": true,
+   "significativa con BH": true,
+   "deja de serlo con Holm": false,
+   "deja de serlo con BH": false,
+   "coincide con un JSON guardado": true,
+   "JSON": [
+    "resultados/latentr3/CDs_and_Vinyl/analisis_pareado.json"
+   ]
+  },
+  {
+   "tabla": "T1",
+   "dataset": "Musical_Instruments",
+   "A": "BIGRec",
+   "B": "D3",
+   "K": 5,
+   "filas": 8313,
+   "HR A": 0.1014074341392999,
+   "HR B": 0.10489594610850475,
+   "B gana": 101,
+   "B pierde": 72,
+   "p": 0.032969756410882636,
+   "dif. NDCG": 0.003186905325365435,
+   "IC95 dif. NDCG": [
+    0.001101362194063312,
+    0.0052814445419319365
+   ],
+   "IC dif. NDCG al nivel de Bonferroni": [
+    -0.0004112484883801074,
+    0.006808002513091046
+   ],
+   "p Holm (póster)": 1.0,
+   "p Holm (por tabla)": 0.06593951282176527,
+   "p BH": 0.08242439102720658,
+   "p BY": 0.3786256891831471,
+   "significativa sin corregir": true,
+   "significativa con Holm": false,
+   "significativa con BH": false,
+   "deja de serlo con Holm": true,
+   "deja de serlo con BH": true,
+   "coincide con un JSON guardado": true,
+   "JSON": [
+    "resultados/latentr3/Musical_Instruments/analisis_pareado.json"
+   ]
+  },
+  {
+   "tabla": "T1",
+   "dataset": "Musical_Instruments",
+   "A": "BIGRec",
+   "B": "D3",
+   "K": 10,
+   "filas": 8313,
+   "HR A": 0.1231805605677854,
+   "HR B": 0.12354144111632383,
+   "B gana": 10,
+   "B pierde": 7,
+   "p": 0.629058837890625,
+   "dif. NDCG": 0.002210824988607126,
+   "IC95 dif. NDCG": [
+    0.000785167260717587,
+    0.003636189438581124
+   ],
+   "IC dif. NDCG al nivel de Bonferroni": [
+    -0.00019166385882749194,
+    0.00464999390183443
+   ],
+   "p Holm (póster)": 1.0,
+   "p Holm (por tabla)": 0.629058837890625,
+   "p BH": 0.8332408405666711,
+   "p BY": 1.0,
+   "significativa sin corregir": false,
+   "significativa con Holm": false,
+   "significativa con BH": false,
+   "deja de serlo con Holm": false,
+   "deja de serlo con BH": false,
+   "coincide con un JSON guardado": true,
+   "JSON": [
+    "resultados/latentr3/Musical_Instruments/analisis_pareado.json",
+    "resultados/latentr3/Toys_and_Games/rl_variantes/F_score/comparacion_test.json"
+   ]
+  },
+  {
+   "tabla": "T1",
+   "dataset": "Toys_and_Games",
+   "A": "BIGRec",
+   "B": "D3",
+   "K": 5,
+   "filas": 6738,
+   "HR A": 0.07702582368655388,
+   "HR B": 0.08726625111308994,
+   "B gana": 134,
+   "B pierde": 65,
+   "p": 1.1313738604612072e-06,
+   "dif. NDCG": 0.008587169759872225,
+   "IC95 dif. NDCG": [
+    0.006022469856493597,
+    0.011137035855275298
+   ],
+   "IC dif. NDCG al nivel de Bonferroni": [
+    0.004296459589714006,
+    0.012929838337770519
+   ],
+   "p Holm (póster)": 4.9780449860293115e-05,
+   "p Holm (por tabla)": 3.3941215813836217e-06,
+   "p BH": 5.185463527113867e-06,
+   "p BY": 2.3820008582647575e-05,
+   "significativa sin corregir": true,
+   "significativa con Holm": true,
+   "significativa con BH": true,
+   "deja de serlo con Holm": false,
+   "deja de serlo con BH": false,
+   "coincide con un JSON guardado": false,
+   "JSON": []
+  },
+  {
+   "tabla": "T1",
+   "dataset": "Toys_and_Games",
+   "A": "BIGRec",
+   "B": "D3",
+   "K": 10,
+   "filas": 6738,
+   "HR A": 0.10596616206589493,
+   "HR B": 0.11531611754229741,
+   "B gana": 94,
+   "B pierde": 31,
+   "p": 1.4560516882128628e-08,
+   "dif. NDCG": 0.008341833391938116,
+   "IC95 dif. NDCG": [
+    0.006241520537588525,
+    0.010476720304463906
+   ],
+   "IC dif. NDCG al nivel de Bonferroni": [
+    0.004888766766316196,
+    0.012058792249912548
+   ],
+   "p Holm (póster)": 6.697837765779169e-07,
+   "p Holm (por tabla)": 5.824206752851451e-08,
+   "p BH": 8.008284285170746e-08,
+   "p BY": 3.678695248893611e-07,
+   "significativa sin corregir": true,
+   "significativa con Holm": true,
+   "significativa con BH": true,
+   "deja de serlo con Holm": false,
+   "deja de serlo con BH": false,
+   "coincide con un JSON guardado": false,
+   "JSON": []
+  },
+  {
+   "tabla": "T1",
+   "dataset": "Video_Games",
+   "A": "BIGRec",
+   "B": "D3",
+   "K": 5,
+   "filas": 9397,
+   "HR A": 0.0577843992763648,
+   "HR B": 0.07172501862296478,
+   "B gana": 226,
+   "B pierde": 95,
+   "p": 1.8464510540248884e-13,
+   "dif. NDCG": 0.008519136325293216,
+   "IC95 dif. NDCG": [
+    0.006162256635425605,
+    0.010889336080682285
+   ],
+   "IC dif. NDCG al nivel de Bonferroni": [
+    0.004624614114894055,
+    0.012665837667698637
+   ],
+   "p Holm (póster)": 9.047610164721953e-12,
+   "p Holm (por tabla)": 1.107870632414933e-12,
+   "p BH": 1.450782971019555e-12,
+   "p BY": 6.664334372529838e-12,
+   "significativa sin corregir": true,
+   "significativa con Holm": true,
+   "significativa con BH": true,
+   "deja de serlo con Holm": false,
+   "deja de serlo con BH": false,
+   "coincide con un JSON guardado": true,
+   "JSON": [
+    "resultados/latentr3/Video_Games/analisis_pareado.json"
+   ]
+  },
+  {
+   "tabla": "T1",
+   "dataset": "Video_Games",
+   "A": "BIGRec",
+   "B": "D3",
+   "K": 10,
+   "filas": 9397,
+   "HR A": 0.08885814621687772,
+   "HR B": 0.09864850484197084,
+   "B gana": 135,
+   "B pierde": 43,
+   "p": 2.910235422099416e-12,
+   "dif. NDCG": 0.007248540530806217,
+   "IC95 dif. NDCG": [
+    0.005373345348583193,
+    0.009161252122306743
+   ],
+   "IC dif. NDCG al nivel de Bonferroni": [
+    0.0040734111949724,
+    0.010346866860345989
+   ],
+   "p Holm (póster)": 1.3969130026077198e-10,
+   "p Holm (por tabla)": 1.455117711049708e-11,
+   "p BH": 2.0007868526933487e-11,
+   "p BY": 9.190838919993327e-11,
+   "significativa sin corregir": true,
+   "significativa con Holm": true,
+   "significativa con BH": true,
+   "deja de serlo con Holm": false,
+   "deja de serlo con BH": false,
+   "coincide con un JSON guardado": true,
+   "JSON": [
+    "resultados/latentr3/Video_Games/analisis_pareado.json"
+   ]
+  },
+  {
+   "tabla": "T2",
+   "dataset": "Toys_and_Games",
+   "A": "BIGRec",
+   "B": "only SFT",
+   "K": 5,
+   "filas": 6738,
+   "HR A": 0.07702582368655388,
+   "HR B": 0.07598693974473138,
+   "B gana": 75,
+   "B pierde": 82,
+   "p": 0.6321848782933385,
+   "dif. NDCG": -0.00020204500454767748,
+   "IC95 dif. NDCG": [
+    -0.0025086013566170953,
+    0.0021313868769551364
+   ],
+   "IC dif. NDCG al nivel de Bonferroni": [
+    -0.00396484584233907,
+    0.0036765786517924948
+   ],
+   "p Holm (póster)": 1.0,
+   "p Holm (por tabla)": 1.0,
+   "p BH": 0.8332408405666711,
+   "p BY": 1.0,
+   "significativa sin corregir": false,
+   "significativa con Holm": false,
+   "significativa con BH": false,
+   "deja de serlo con Holm": false,
+   "deja de serlo con BH": false,
+   "coincide con un JSON guardado": true,
+   "JSON": [
+    "resultados/latentr3/Toys_and_Games/analisis_pareado.json"
+   ]
+  },
+  {
+   "tabla": "T2",
+   "dataset": "Toys_and_Games",
+   "A": "BIGRec",
+   "B": "only SFT",
+   "K": 10,
+   "filas": 6738,
+   "HR A": 0.10596616206589493,
+   "HR B": 0.10670822202433956,
+   "B gana": 111,
+   "B pierde": 106,
+   "p": 0.7860523224857786,
+   "dif. NDCG": 0.00037858835561268124,
+   "IC95 dif. NDCG": [
+    -0.0018312736822865678,
+    0.002664060976240604
+   ],
+   "IC dif. NDCG al nivel de Bonferroni": [
+    -0.0033052335561884524,
+    0.004308170195763792
+   ],
+   "p Holm (póster)": 1.0,
+   "p Holm (por tabla)": 1.0,
+   "p BH": 0.8784140792547488,
+   "p BY": 1.0,
+   "significativa sin corregir": false,
+   "significativa con Holm": false,
+   "significativa con BH": false,
+   "deja de serlo con Holm": false,
+   "deja de serlo con BH": false,
+   "coincide con un JSON guardado": true,
+   "JSON": [
+    "resultados/latentr3/Toys_and_Games/analisis_pareado.json"
+   ]
+  },
+  {
+   "tabla": "T2",
+   "dataset": "Toys_and_Games",
+   "A": "only SFT",
+   "B": "BIGRec + LatentR3",
+   "K": 5,
+   "filas": 6738,
+   "HR A": 0.07598693974473138,
+   "HR B": 0.07672899970317602,
+   "B gana": 9,
+   "B pierde": 4,
+   "p": 0.266845703125,
+   "dif. NDCG": 0.00041306464025648996,
+   "IC95 dif. NDCG": [
+    -9.751959815845338e-05,
+    0.0009468437717184438
+   ],
+   "IC dif. NDCG al nivel de Bonferroni": [
+    -0.00041428589989129535,
+    0.0013109210955104488
+   ],
+   "p Holm (póster)": 1.0,
+   "p Holm (por tabla)": 1.0,
+   "p BH": 0.4447428385416667,
+   "p BY": 1.0,
+   "significativa sin corregir": false,
+   "significativa con Holm": false,
+   "significativa con BH": false,
+   "deja de serlo con Holm": false,
+   "deja de serlo con BH": false,
+   "coincide con un JSON guardado": true,
+   "JSON": [
+    "resultados/latentr3/Toys_and_Games/analisis_pareado.json"
+   ]
+  },
+  {
+   "tabla": "T2",
+   "dataset": "Toys_and_Games",
+   "A": "only SFT",
+   "B": "BIGRec + LatentR3",
+   "K": 10,
+   "filas": 6738,
+   "HR A": 0.10670822202433956,
+   "HR B": 0.10670822202433956,
+   "B gana": 7,
+   "B pierde": 7,
+   "p": 1.0,
+   "dif. NDCG": 0.00015839848250801916,
+   "IC95 dif. NDCG": [
+    -0.000307035348455876,
+    0.0006328783054541618
+   ],
+   "IC dif. NDCG al nivel de Bonferroni": [
+    -0.0006223526125239102,
+    0.0009504668027658739
+   ],
+   "p Holm (póster)": 1.0,
+   "p Holm (por tabla)": 1.0,
+   "p BH": 1.0,
+   "p BY": 1.0,
+   "significativa sin corregir": false,
+   "significativa con Holm": false,
+   "significativa con BH": false,
+   "deja de serlo con Holm": false,
+   "deja de serlo con BH": false,
+   "coincide con un JSON guardado": true,
+   "JSON": [
+    "resultados/latentr3/Toys_and_Games/analisis_pareado.json"
+   ]
+  },
+  {
+   "tabla": "T2",
+   "dataset": "Toys_and_Games",
+   "A": "D3",
+   "B": "D3 + LatentR3",
+   "K": 5,
+   "filas": 6738,
+   "HR A": 0.08726625111308994,
+   "HR B": 0.09008607895517957,
+   "B gana": 98,
+   "B pierde": 79,
+   "p": 0.17589930239341015,
+   "dif. NDCG": 0.0012904252063812443,
+   "IC95 dif. NDCG": [
+    -0.0010993337090654354,
+    0.003683219446953571
+   ],
+   "IC dif. NDCG al nivel de Bonferroni": [
+    -0.0026480351562948594,
+    0.005317759029140426
+   ],
+   "p Holm (póster)": 1.0,
+   "p Holm (por tabla)": 1.0,
+   "p BH": 0.3224820543879186,
+   "p BY": 1.0,
+   "significativa sin corregir": false,
+   "significativa con Holm": false,
+   "significativa con BH": false,
+   "deja de serlo con Holm": false,
+   "deja de serlo con BH": false,
+   "coincide con un JSON guardado": true,
+   "JSON": [
+    "resultados/latentr3/Toys_and_Games/analisis_pareado.json"
+   ]
+  },
+  {
+   "tabla": "T2",
+   "dataset": "Toys_and_Games",
+   "A": "D3",
+   "B": "D3 + LatentR3",
+   "K": 10,
+   "filas": 6738,
+   "HR A": 0.11531611754229741,
+   "HR B": 0.11412882160878599,
+   "B gana": 104,
+   "B pierde": 112,
+   "p": 0.6339701087145501,
+   "dif. NDCG": 2.3551038912162113e-05,
+   "IC95 dif. NDCG": [
+    -0.002221600113982568,
+    0.002334104676130108
+   ],
+   "IC dif. NDCG al nivel de Bonferroni": [
+    -0.0038150634672522404,
+    0.0039756905856379934
+   ],
+   "p Holm (póster)": 1.0,
+   "p Holm (por tabla)": 1.0,
+   "p BH": 0.8332408405666711,
+   "p BY": 1.0,
+   "significativa sin corregir": false,
+   "significativa con Holm": false,
+   "significativa con BH": false,
+   "deja de serlo con Holm": false,
+   "deja de serlo con BH": false,
+   "coincide con un JSON guardado": true,
+   "JSON": [
+    "resultados/latentr3/Toys_and_Games/analisis_pareado.json"
+   ]
+  },
+  {
+   "tabla": "T2",
+   "dataset": "Toys_and_Games",
+   "A": "BIGRec + LatentR3",
+   "B": "D3 + LatentR3",
+   "K": 5,
+   "filas": 6738,
+   "HR A": 0.07672899970317602,
+   "HR B": 0.09008607895517957,
+   "B gana": 141,
+   "B pierde": 51,
+   "p": 5.947693119558102e-11,
+   "dif. NDCG": 0.009666575330544656,
+   "IC95 dif. NDCG": [
+    0.007091519485013502,
+    0.012243748281170993
+   ],
+   "IC dif. NDCG al nivel de Bonferroni": [
+    0.005273912913879636,
+    0.013900936008983983
+   ],
+   "p Holm (póster)": 2.795415766192308e-09,
+   "p Holm (por tabla)": 8.326770367381342e-10,
+   "p BH": 3.6347013508410624e-10,
+   "p BY": 1.669640851192775e-09,
+   "significativa sin corregir": true,
+   "significativa con Holm": true,
+   "significativa con BH": true,
+   "deja de serlo con Holm": false,
+   "deja de serlo con BH": false,
+   "coincide con un JSON guardado": true,
+   "JSON": [
+    "resultados/latentr3/Toys_and_Games/analisis_pareado.json"
+   ]
+  },
+  {
+   "tabla": "T2",
+   "dataset": "Toys_and_Games",
+   "A": "BIGRec + LatentR3",
+   "B": "D3 + LatentR3",
+   "K": 10,
+   "filas": 6738,
+   "HR A": 0.10670822202433956,
+   "HR B": 0.11412882160878599,
+   "B gana": 77,
+   "B pierde": 27,
+   "p": 9.701730804528467e-07,
+   "dif. NDCG": 0.007828397592729576,
+   "IC95 dif. NDCG": [
+    0.005759848937928828,
+    0.009934046820872894
+   ],
+   "IC dif. NDCG al nivel de Bonferroni": [
+    0.004344217118562481,
+    0.011320315756919556
+   ],
+   "p Holm (póster)": 4.36577886203781e-05,
+   "p Holm (por tabla)": 1.2612250045887006e-05,
+   "p BH": 4.850865402264234e-06,
+   "p BY": 2.2282994550250733e-05,
+   "significativa sin corregir": true,
+   "significativa con Holm": true,
+   "significativa con BH": true,
+   "deja de serlo con Holm": false,
+   "deja de serlo con BH": false,
+   "coincide con un JSON guardado": true,
+   "JSON": [
+    "resultados/latentr3/Toys_and_Games/analisis_pareado.json"
+   ]
+  },
+  {
+   "tabla": "T2",
+   "dataset": "CDs_and_Vinyl",
+   "A": "BIGRec",
+   "B": "only SFT",
+   "K": 5,
+   "filas": 6157,
+   "HR A": 0.08218288127334741,
+   "HR B": 0.07909696280656164,
+   "B gana": 70,
+   "B pierde": 89,
+   "p": 0.15321494676013267,
+   "dif. NDCG": -0.0022820088521840623,
+   "IC95 dif. NDCG": [
+    -0.005027807817747126,
+    0.0003909840550743241
+   ],
+   "IC dif. NDCG al nivel de Bonferroni": [
+    -0.006898346983451071,
+    0.002130550633255688
+   ],
+   "p Holm (póster)": 1.0,
+   "p Holm (por tabla)": 1.0,
+   "p BH": 0.3009579311359749,
+   "p BY": 1.0,
+   "significativa sin corregir": false,
+   "significativa con Holm": false,
+   "significativa con BH": false,
+   "deja de serlo con Holm": false,
+   "deja de serlo con BH": false,
+   "coincide con un JSON guardado": true,
+   "JSON": [
+    "resultados/latentr3/CDs_and_Vinyl/analisis_pareado.json"
+   ]
+  },
+  {
+   "tabla": "T2",
+   "dataset": "CDs_and_Vinyl",
+   "A": "BIGRec",
+   "B": "only SFT",
+   "K": 10,
+   "filas": 6157,
+   "HR A": 0.1024849764495696,
+   "HR B": 0.0966379730388176,
+   "B gana": 86,
+   "B pierde": 122,
+   "p": 0.015031765413701772,
+   "dif. NDCG": -0.003187370666002114,
+   "IC95 dif. NDCG": [
+    -0.005859280732120969,
+    -0.0005664285819239425
+   ],
+   "IC dif. NDCG al nivel de Bonferroni": [
+    -0.007576918906166357,
+    0.0014632479650793608
+   ],
+   "p Holm (póster)": 0.5411435548932638,
+   "p Holm (por tabla)": 0.18038118496442127,
+   "p BH": 0.041337354887679874,
+   "p BY": 0.18988777822076877,
+   "significativa sin corregir": true,
+   "significativa con Holm": false,
+   "significativa con BH": true,
+   "deja de serlo con Holm": true,
+   "deja de serlo con BH": false,
+   "coincide con un JSON guardado": true,
+   "JSON": [
+    "resultados/latentr3/CDs_and_Vinyl/analisis_pareado.json"
+   ]
+  },
+  {
+   "tabla": "T2",
+   "dataset": "CDs_and_Vinyl",
+   "A": "only SFT",
+   "B": "BIGRec + LatentR3",
+   "K": 5,
+   "filas": 6157,
+   "HR A": 0.07909696280656164,
+   "HR B": 0.07909696280656164,
+   "B gana": 3,
+   "B pierde": 3,
+   "p": 1.0,
+   "dif. NDCG": 0.00012624553641488184,
+   "IC95 dif. NDCG": [
+    -0.00031107468157055834,
+    0.0005763668578694356
+   ],
+   "IC dif. NDCG al nivel de Bonferroni": [
+    -0.0006424830073544488,
+    0.0009514360192079243
+   ],
+   "p Holm (póster)": 1.0,
+   "p Holm (por tabla)": 1.0,
+   "p BH": 1.0,
+   "p BY": 1.0,
+   "significativa sin corregir": false,
+   "significativa con Holm": false,
+   "significativa con BH": false,
+   "deja de serlo con Holm": false,
+   "deja de serlo con BH": false,
+   "coincide con un JSON guardado": true,
+   "JSON": [
+    "resultados/latentr3/CDs_and_Vinyl/analisis_pareado.json"
+   ]
+  },
+  {
+   "tabla": "T2",
+   "dataset": "CDs_and_Vinyl",
+   "A": "only SFT",
+   "B": "BIGRec + LatentR3",
+   "K": 10,
+   "filas": 6157,
+   "HR A": 0.0966379730388176,
+   "HR B": 0.0974500568458665,
+   "B gana": 8,
+   "B pierde": 3,
+   "p": 0.2265625,
+   "dif. NDCG": 0.00038435775535388496,
+   "IC95 dif. NDCG": [
+    -6.307615821928738e-05,
+    0.0008553070767768857
+   ],
+   "IC dif. NDCG al nivel de Bonferroni": [
+    -0.00031879638838115047,
+    0.0011903676667922513
+   ],
+   "p Holm (póster)": 1.0,
+   "p Holm (por tabla)": 1.0,
+   "p BH": 0.3954590365471267,
+   "p BY": 1.0,
+   "significativa sin corregir": false,
+   "significativa con Holm": false,
+   "significativa con BH": false,
+   "deja de serlo con Holm": false,
+   "deja de serlo con BH": false,
+   "coincide con un JSON guardado": true,
+   "JSON": [
+    "resultados/latentr3/CDs_and_Vinyl/analisis_pareado.json"
+   ]
+  },
+  {
+   "tabla": "T2",
+   "dataset": "CDs_and_Vinyl",
+   "A": "D3",
+   "B": "D3 + LatentR3",
+   "K": 5,
+   "filas": 6157,
+   "HR A": 0.11093064804287803,
+   "HR B": 0.11629040116940068,
+   "B gana": 120,
+   "B pierde": 87,
+   "p": 0.025899541336068848,
+   "dif. NDCG": 0.002395272027577337,
+   "IC95 dif. NDCG": [
+    -0.000590639680267735,
+    0.005453030277328032
+   ],
+   "IC dif. NDCG al nivel de Bonferroni": [
+    -0.0025715031404858948,
+    0.007537479133798055
+   ],
+   "p Holm (póster)": 0.9064839467624097,
+   "p Holm (por tabla)": 0.28489495469675735,
+   "p BH": 0.0678321320706565,
+   "p BY": 0.3115945102407509,
+   "significativa sin corregir": true,
+   "significativa con Holm": false,
+   "significativa con BH": false,
+   "deja de serlo con Holm": true,
+   "deja de serlo con BH": true,
+   "coincide con un JSON guardado": true,
+   "JSON": [
+    "resultados/latentr3/CDs_and_Vinyl/analisis_pareado.json"
+   ]
+  },
+  {
+   "tabla": "T2",
+   "dataset": "CDs_and_Vinyl",
+   "A": "D3",
+   "B": "D3 + LatentR3",
+   "K": 10,
+   "filas": 6157,
+   "HR A": 0.129933409127822,
+   "HR B": 0.13366899464024687,
+   "B gana": 134,
+   "B pierde": 111,
+   "p": 0.15972595314862992,
+   "dif. NDCG": 0.0018626879760036009,
+   "IC95 dif. NDCG": [
+    -0.0011164542467257802,
+    0.004891425932160234
+   ],
+   "IC dif. NDCG al nivel de Bonferroni": [
+    -0.0032381802863191648,
+    0.007088329990394889
+   ],
+   "p Holm (póster)": 1.0,
+   "p Holm (por tabla)": 1.0,
+   "p BH": 0.30292853183360846,
+   "p BY": 1.0,
+   "significativa sin corregir": false,
+   "significativa con Holm": false,
+   "significativa con BH": false,
+   "deja de serlo con Holm": false,
+   "deja de serlo con BH": false,
+   "coincide con un JSON guardado": true,
+   "JSON": [
+    "resultados/latentr3/CDs_and_Vinyl/analisis_pareado.json"
+   ]
+  },
+  {
+   "tabla": "T2",
+   "dataset": "CDs_and_Vinyl",
+   "A": "BIGRec + LatentR3",
+   "B": "D3 + LatentR3",
+   "K": 5,
+   "filas": 6157,
+   "HR A": 0.07909696280656164,
+   "HR B": 0.11629040116940068,
+   "B gana": 259,
+   "B pierde": 30,
+   "p": 1.2091050536048127e-46,
+   "dif. NDCG": 0.02849577061651544,
+   "IC95 dif. NDCG": [
+    0.024476427958668924,
+    0.03254748906622257
+   ],
+   "IC dif. NDCG al nivel de Bonferroni": [
+    0.02185697559369842,
+    0.03545793545554475
+   ],
+   "p Holm (póster)": 6.65007779482647e-45,
+   "p Holm (por tabla)": 1.9345680857677004e-45,
+   "p BH": 6.65007779482647e-45,
+   "p BY": 3.054787856857337e-44,
+   "significativa sin corregir": true,
+   "significativa con Holm": true,
+   "significativa con BH": true,
+   "deja de serlo con Holm": false,
+   "deja de serlo con BH": false,
+   "coincide con un JSON guardado": true,
+   "JSON": [
+    "resultados/latentr3/CDs_and_Vinyl/analisis_pareado.json"
+   ]
+  },
+  {
+   "tabla": "T2",
+   "dataset": "CDs_and_Vinyl",
+   "A": "BIGRec + LatentR3",
+   "B": "D3 + LatentR3",
+   "K": 10,
+   "filas": 6157,
+   "HR A": 0.0974500568458665,
+   "HR B": 0.13366899464024687,
+   "B gana": 253,
+   "B pierde": 30,
+   "p": 3.9969982571100864e-45,
+   "dif. NDCG": 0.028266246821038066,
+   "IC95 dif. NDCG": [
+    0.024572362513557808,
+    0.032176261215838386
+   ],
+   "IC dif. NDCG al nivel de Bonferroni": [
+    0.02215550487457535,
+    0.0347905498679361
+   ],
+   "p Holm (póster)": 2.158379058839447e-43,
+   "p Holm (por tabla)": 5.99549738566513e-44,
+   "p BH": 1.0991745207052738e-43,
+   "p BY": 5.049181501349749e-43,
+   "significativa sin corregir": true,
+   "significativa con Holm": true,
+   "significativa con BH": true,
+   "deja de serlo con Holm": false,
+   "deja de serlo con BH": false,
+   "coincide con un JSON guardado": true,
+   "JSON": [
+    "resultados/latentr3/CDs_and_Vinyl/analisis_pareado.json"
+   ]
+  },
+  {
+   "tabla": "T3",
+   "dataset": "Toys_and_Games",
+   "A": "only SFT",
+   "B": "F_score",
+   "K": 10,
+   "filas": 6738,
+   "HR A": 0.10670822202433956,
+   "HR B": 0.10715345799940636,
+   "B gana": 10,
+   "B pierde": 7,
+   "p": 0.629058837890625,
+   "dif. NDCG": 0.00032633953742850104,
+   "IC95 dif. NDCG": [
+    -0.00015667663322256118,
+    0.0008118548886174001
+   ],
+   "IC dif. NDCG al nivel de Bonferroni": [
+    -0.00044653184458245645,
+    0.0011503122863461362
+   ],
+   "p Holm (póster)": 1.0,
+   "p Holm (por tabla)": 0.629058837890625,
+   "p BH": 0.8332408405666711,
+   "p BY": 1.0,
+   "significativa sin corregir": false,
+   "significativa con Holm": false,
+   "significativa con BH": false,
+   "deja de serlo con Holm": false,
+   "deja de serlo con BH": false,
+   "coincide con un JSON guardado": true,
+   "JSON": [
+    "resultados/latentr3/Musical_Instruments/analisis_pareado.json",
+    "resultados/latentr3/Toys_and_Games/rl_variantes/F_score/comparacion_test.json"
+   ]
+  },
+  {
+   "tabla": "T3",
+   "dataset": "Toys_and_Games",
+   "A": "only SFT",
+   "B": "E_grupo_centrada",
+   "K": 10,
+   "filas": 6738,
+   "HR A": 0.10670822202433956,
+   "HR B": 0.06693380825170674,
+   "B gana": 71,
+   "B pierde": 339,
+   "p": 5.7588678216055704e-43,
+   "dif. NDCG": -0.03362392604688456,
+   "IC95 dif. NDCG": [
+    -0.0378088086263575,
+    -0.029636516728934116
+   ],
+   "IC dif. NDCG al nivel de Bonferroni": [
+    -0.04066014498583286,
+    -0.02677769654309693
+   ],
+   "p Holm (póster)": 3.0521999454509524e-41,
+   "p Holm (por tabla)": 1.727660346481671e-42,
+   "p BH": 1.0557924339610213e-41,
+   "p BY": 4.849901017902514e-41,
+   "significativa sin corregir": true,
+   "significativa con Holm": true,
+   "significativa con BH": true,
+   "deja de serlo con Holm": false,
+   "deja de serlo con BH": false,
+   "coincide con un JSON guardado": true,
+   "JSON": [
+    "resultados/latentr3/Toys_and_Games/rl_variantes/E_grupo_centrada/comparacion_test.json"
+   ]
+  },
+  {
+   "tabla": "T3",
+   "dataset": "Toys_and_Games",
+   "A": "only SFT",
+   "B": "A_sigma",
+   "K": 10,
+   "filas": 6738,
+   "HR A": 0.10670822202433956,
+   "HR B": 0.07539329177797566,
+   "B gana": 58,
+   "B pierde": 269,
+   "p": 1.2719103652944563e-33,
+   "dif. NDCG": -0.024234595867413326,
+   "IC95 dif. NDCG": [
+    -0.02779425414494032,
+    -0.02077948583888938
+   ],
+   "IC dif. NDCG al nivel de Bonferroni": [
+    -0.030447832934623147,
+    -0.018275991841875325
+   ],
+   "p Holm (póster)": 6.613933899531173e-32,
+   "p Holm (por tabla)": 2.5438207305889126e-33,
+   "p BH": 1.7488767522798775e-32,
+   "p BY": 8.033661606426479e-32,
+   "significativa sin corregir": true,
+   "significativa con Holm": true,
+   "significativa con BH": true,
+   "deja de serlo con Holm": false,
+   "deja de serlo con BH": false,
+   "coincide con un JSON guardado": true,
+   "JSON": [
+    "resultados/latentr3/Toys_and_Games/rl_variantes/A_sigma/comparacion_test.json"
+   ]
+  },
+  {
+   "tabla": "T4c",
+   "dataset": "Toys_and_Games",
+   "A": "SFT + SigLIP, sin imágenes",
+   "B": "SFT + SigLIP",
+   "K": 5,
+   "filas": 6738,
+   "HR A": 0.07999406352033245,
+   "HR B": 0.07969723953695458,
+   "B gana": 5,
+   "B pierde": 7,
+   "p": 0.7744140625,
+   "dif. NDCG": -0.00031889467414328526,
+   "IC95 dif. NDCG": [
+    -0.0008441473628624549,
+    0.00017848589837493462
+   ],
+   "IC dif. NDCG al nivel de Bonferroni": [
+    -0.001269867902573456,
+    0.000522981010071767
+   ],
+   "p Holm (póster)": 1.0,
+   "p Holm (por tabla)": 1.0,
+   "p BH": 0.8784140792547488,
+   "p BY": 1.0,
+   "significativa sin corregir": false,
+   "significativa con Holm": false,
+   "significativa con BH": false,
+   "deja de serlo con Holm": false,
+   "deja de serlo con BH": false,
+   "coincide con un JSON guardado": true,
+   "JSON": [
+    "resultados/multimodal/Toys_and_Games/latentr3_mm/analisis.json"
+   ]
+  },
+  {
+   "tabla": "T4c",
+   "dataset": "Toys_and_Games",
+   "A": "SFT + SigLIP, sin imágenes",
+   "B": "SFT + SigLIP",
+   "K": 10,
+   "filas": 6738,
+   "HR A": 0.10774710596616206,
+   "HR B": 0.10745028198278421,
+   "B gana": 8,
+   "B pierde": 10,
+   "p": 0.8145294189453125,
+   "dif. NDCG": -0.00025889271469701033,
+   "IC95 dif. NDCG": [
+    -0.0008151975333473005,
+    0.00026410928586179376
+   ],
+   "IC dif. NDCG al nivel de Bonferroni": [
+    -0.001210842279361632,
+    0.0006206154619355984
+   ],
+   "p Holm (póster)": 1.0,
+   "p Holm (por tabla)": 1.0,
+   "p BH": 0.8784140792547488,
+   "p BY": 1.0,
+   "significativa sin corregir": false,
+   "significativa con Holm": false,
+   "significativa con BH": false,
+   "deja de serlo con Holm": false,
+   "deja de serlo con BH": false,
+   "coincide con un JSON guardado": true,
+   "JSON": [
+    "resultados/multimodal/Toys_and_Games/latentr3_mm/analisis.json"
+   ]
+  },
+  {
+   "tabla": "T4c",
+   "dataset": "Toys_and_Games",
+   "A": "SFT + SigLIP alineado, sin imágenes",
+   "B": "SFT + SigLIP alineado",
+   "K": 5,
+   "filas": 6738,
+   "HR A": 0.07999406352033245,
+   "HR B": 0.07954882754526565,
+   "B gana": 9,
+   "B pierde": 12,
+   "p": 0.6636238098144531,
+   "dif. NDCG": -0.00022349505103091974,
+   "IC95 dif. NDCG": [
+    -0.0008917067242259531,
+    0.00046184988086541936
+   ],
+   "IC dif. NDCG al nivel de Bonferroni": [
+    -0.0013736986174335093,
+    0.000941060382270508
+   ],
+   "p Holm (póster)": 1.0,
+   "p Holm (por tabla)": 1.0,
+   "p BH": 0.8332408405666711,
+   "p BY": 1.0,
+   "significativa sin corregir": false,
+   "significativa con Holm": false,
+   "significativa con BH": false,
+   "deja de serlo con Holm": false,
+   "deja de serlo con BH": false,
+   "coincide con un JSON guardado": true,
+   "JSON": [
+    "resultados/multimodal/Toys_and_Games/latentr3_mm_alineado/analisis.json"
+   ]
+  },
+  {
+   "tabla": "T4c",
+   "dataset": "Toys_and_Games",
+   "A": "SFT + SigLIP alineado, sin imágenes",
+   "B": "SFT + SigLIP alineado",
+   "K": 10,
+   "filas": 6738,
+   "HR A": 0.10655981003265064,
+   "HR B": 0.10611457405758386,
+   "B gana": 10,
+   "B pierde": 13,
+   "p": 0.6776394844055176,
+   "dif. NDCG": -0.00017817554358460862,
+   "IC95 dif. NDCG": [
+    -0.0007805463854665605,
+    0.0004419128326040742
+   ],
+   "IC dif. NDCG al nivel de Bonferroni": [
+    -0.0012282005861257168,
+    0.0009393611356720103
+   ],
+   "p Holm (póster)": 1.0,
+   "p Holm (por tabla)": 1.0,
+   "p BH": 0.8332408405666711,
+   "p BY": 1.0,
+   "significativa sin corregir": false,
+   "significativa con Holm": false,
+   "significativa con BH": false,
+   "deja de serlo con Holm": false,
+   "deja de serlo con BH": false,
+   "coincide con un JSON guardado": true,
+   "JSON": [
+    "resultados/multimodal/Toys_and_Games/latentr3_mm_alineado/analisis.json"
+   ]
+  },
+  {
+   "tabla": "T4c",
+   "dataset": "Toys_and_Games",
+   "A": "only SFT",
+   "B": "SFT + SigLIP",
+   "K": 5,
+   "filas": 6738,
+   "HR A": 0.07598693974473138,
+   "HR B": 0.07969723953695458,
+   "B gana": 92,
+   "B pierde": 67,
+   "p": 0.056655996833771434,
+   "dif. NDCG": 0.0022902580707666307,
+   "IC95 dif. NDCG": [
+    6.725280981921685e-05,
+    0.004540209791122258
+   ],
+   "IC dif. NDCG al nivel de Bonferroni": [
+    -0.0013911821085475283,
+    0.006094590699915975
+   ],
+   "p Holm (póster)": 1.0,
+   "p Holm (por tabla)": 0.6798719620052572,
+   "p BH": 0.1298366594107262,
+   "p BY": 0.5964192642248,
+   "significativa sin corregir": false,
+   "significativa con Holm": false,
+   "significativa con BH": false,
+   "deja de serlo con Holm": false,
+   "deja de serlo con BH": false,
+   "coincide con un JSON guardado": true,
+   "JSON": [
+    "resultados/multimodal/Toys_and_Games/latentr3_mm/analisis.json"
+   ]
+  },
+  {
+   "tabla": "T4c",
+   "dataset": "Toys_and_Games",
+   "A": "only SFT",
+   "B": "SFT + SigLIP",
+   "K": 10,
+   "filas": 6738,
+   "HR A": 0.10670822202433956,
+   "HR B": 0.10745028198278421,
+   "B gana": 107,
+   "B pierde": 102,
+   "p": 0.7821002038449181,
+   "dif. NDCG": 0.0013537161954857864,
+   "IC95 dif. NDCG": [
+    -0.0008346705981464366,
+    0.0035548133863108657
+   ],
+   "IC dif. NDCG al nivel de Bonferroni": [
+    -0.0022174896793018106,
+    0.004946782210245669
+   ],
+   "p Holm (póster)": 1.0,
+   "p Holm (por tabla)": 1.0,
+   "p BH": 0.8784140792547488,
+   "p BY": 1.0,
+   "significativa sin corregir": false,
+   "significativa con Holm": false,
+   "significativa con BH": false,
+   "deja de serlo con Holm": false,
+   "deja de serlo con BH": false,
+   "coincide con un JSON guardado": true,
+   "JSON": [
+    "resultados/multimodal/Toys_and_Games/latentr3_mm/analisis.json"
+   ]
+  },
+  {
+   "tabla": "T4c",
+   "dataset": "Toys_and_Games",
+   "A": "only SFT",
+   "B": "SFT + SigLIP alineado",
+   "K": 5,
+   "filas": 6738,
+   "HR A": 0.07598693974473138,
+   "HR B": 0.07954882754526565,
+   "B gana": 89,
+   "B pierde": 65,
+   "p": 0.06347521517753665,
+   "dif. NDCG": 0.0025584581620507235,
+   "IC95 dif. NDCG": [
+    0.0001337333146131833,
+    0.0050458166994333175
+   ],
+   "IC dif. NDCG al nivel de Bonferroni": [
+    -0.0013806117127687296,
+    0.00658032505652135
+   ],
+   "p Holm (póster)": 1.0,
+   "p Holm (por tabla)": 0.6982273669529032,
+   "p BH": 0.13964547339058064,
+   "p BY": 0.6414771519071705,
+   "significativa sin corregir": false,
+   "significativa con Holm": false,
+   "significativa con BH": false,
+   "deja de serlo con Holm": false,
+   "deja de serlo con BH": false,
+   "coincide con un JSON guardado": true,
+   "JSON": [
+    "resultados/multimodal/Toys_and_Games/latentr3_mm_alineado/analisis.json"
+   ]
+  },
+  {
+   "tabla": "T4c",
+   "dataset": "Toys_and_Games",
+   "A": "only SFT",
+   "B": "SFT + SigLIP alineado",
+   "K": 10,
+   "filas": 6738,
+   "HR A": 0.10670822202433956,
+   "HR B": 0.10611457405758386,
+   "B gana": 99,
+   "B pierde": 103,
+   "p": 0.8328908240447678,
+   "dif. NDCG": 0.001229002817352147,
+   "IC95 dif. NDCG": [
+    -0.0011666350266530032,
+    0.003659683043542266
+   ],
+   "IC dif. NDCG al nivel de Bonferroni": [
+    -0.00288418832006502,
+    0.005413385595629482
+   ],
+   "p Holm (póster)": 1.0,
+   "p Holm (por tabla)": 1.0,
+   "p BH": 0.8809422177396583,
+   "p BY": 1.0,
+   "significativa sin corregir": false,
+   "significativa con Holm": false,
+   "significativa con BH": false,
+   "deja de serlo con Holm": false,
+   "deja de serlo con BH": false,
+   "coincide con un JSON guardado": true,
+   "JSON": [
+    "resultados/multimodal/Toys_and_Games/latentr3_mm_alineado/analisis.json"
+   ]
+  },
+  {
+   "tabla": "T4c",
+   "dataset": "Toys_and_Games",
+   "A": "SFT + SigLIP",
+   "B": "SFT + SigLIP alineado",
+   "K": 5,
+   "filas": 6738,
+   "HR A": 0.07969723953695458,
+   "HR B": 0.07954882754526565,
+   "B gana": 74,
+   "B pierde": 75,
+   "p": 1.0,
+   "dif. NDCG": 0.000268200091284093,
+   "IC95 dif. NDCG": [
+    -0.00200169314228629,
+    0.002547476821295162
+   ],
+   "IC dif. NDCG al nivel de Bonferroni": [
+    -0.0034788611702162415,
+    0.0040462294401352765
+   ],
+   "p Holm (póster)": 1.0,
+   "p Holm (por tabla)": 1.0,
+   "p BH": 1.0,
+   "p BY": 1.0,
+   "significativa sin corregir": false,
+   "significativa con Holm": false,
+   "significativa con BH": false,
+   "deja de serlo con Holm": false,
+   "deja de serlo con BH": false,
+   "coincide con un JSON guardado": true,
+   "JSON": [
+    "resultados/multimodal/Toys_and_Games/latentr3_mm_alineado/analisis.json"
+   ]
+  },
+  {
+   "tabla": "T4c",
+   "dataset": "Toys_and_Games",
+   "A": "SFT + SigLIP",
+   "B": "SFT + SigLIP alineado",
+   "K": 10,
+   "filas": 6738,
+   "HR A": 0.10745028198278421,
+   "HR B": 0.10611457405758386,
+   "B gana": 91,
+   "B pierde": 100,
+   "p": 0.5627984857910947,
+   "dif. NDCG": -0.00012471337813363946,
+   "IC95 dif. NDCG": [
+    -0.002339191937259849,
+    0.0020542230546625076
+   ],
+   "IC dif. NDCG al nivel de Bonferroni": [
+    -0.004291783822922236,
+    0.0034396099932660082
+   ],
+   "p Holm (póster)": 1.0,
+   "p Holm (por tabla)": 1.0,
+   "p BH": 0.8332408405666711,
+   "p BY": 1.0,
+   "significativa sin corregir": false,
+   "significativa con Holm": false,
+   "significativa con BH": false,
+   "deja de serlo con Holm": false,
+   "deja de serlo con BH": false,
+   "coincide con un JSON guardado": true,
+   "JSON": [
+    "resultados/multimodal/Toys_and_Games/latentr3_mm_alineado/analisis.json"
+   ]
+  },
+  {
+   "tabla": "T4c",
+   "dataset": "Toys_and_Games",
+   "A": "D3",
+   "B": "D3 + SFT + SigLIP",
+   "K": 5,
+   "filas": 6738,
+   "HR A": 0.08726625111308994,
+   "HR B": 0.08949243098842387,
+   "B gana": 95,
+   "B pierde": 80,
+   "p": 0.2898925237752064,
+   "dif. NDCG": 0.0012241056127811263,
+   "IC95 dif. NDCG": [
+    -0.0012056062193524422,
+    0.0036473280171453967
+   ],
+   "IC dif. NDCG al nivel de Bonferroni": [
+    -0.002779549663424008,
+    0.005465116903622916
+   ],
+   "p Holm (póster)": 1.0,
+   "p Holm (por tabla)": 1.0,
+   "p BH": 0.46894378845989276,
+   "p BY": 1.0,
+   "significativa sin corregir": false,
+   "significativa con Holm": false,
+   "significativa con BH": false,
+   "deja de serlo con Holm": false,
+   "deja de serlo con BH": false,
+   "coincide con un JSON guardado": true,
+   "JSON": [
+    "resultados/multimodal/Toys_and_Games/latentr3_mm/analisis_d3.json"
+   ]
+  },
+  {
+   "tabla": "T4c",
+   "dataset": "Toys_and_Games",
+   "A": "D3",
+   "B": "D3 + SFT + SigLIP",
+   "K": 10,
+   "filas": 6738,
+   "HR A": 0.11531611754229741,
+   "HR B": 0.11383199762540813,
+   "B gana": 109,
+   "B pierde": 119,
+   "p": 0.5512435649994101,
+   "dif. NDCG": 4.525544082870978e-05,
+   "IC95 dif. NDCG": [
+    -0.0023689685172870825,
+    0.0024256988446316493
+   ],
+   "IC dif. NDCG al nivel de Bonferroni": [
+    -0.0039985962562976525,
+    0.004109893745231195
+   ],
+   "p Holm (póster)": 1.0,
+   "p Holm (por tabla)": 1.0,
+   "p BH": 0.8332408405666711,
+   "p BY": 1.0,
+   "significativa sin corregir": false,
+   "significativa con Holm": false,
+   "significativa con BH": false,
+   "deja de serlo con Holm": false,
+   "deja de serlo con BH": false,
+   "coincide con un JSON guardado": true,
+   "JSON": [
+    "resultados/multimodal/Toys_and_Games/latentr3_mm/analisis_d3.json"
+   ]
+  },
+  {
+   "tabla": "T5",
+   "dataset": "CDs_and_Vinyl",
+   "A": "Base",
+   "B": "COT",
+   "K": 5,
+   "filas": 6157,
+   "HR A": 0.02582426506415462,
+   "HR B": 0.023712847165827514,
+   "B gana": 27,
+   "B pierde": 40,
+   "p": 0.14207137942637568,
+   "dif. NDCG": -0.0012685323589363775,
+   "IC95 dif. NDCG": [
+    -0.002798202737061548,
+    0.00020971224544658412
+   ],
+   "IC dif. NDCG al nivel de Bonferroni": [
+    -0.003870392013886183,
+    0.001209411624721442
+   ],
+   "p Holm (póster)": 1.0,
+   "p Holm (por tabla)": 0.7103568971318784,
+   "p BH": 0.29492698752417623,
+   "p BY": 1.0,
+   "significativa sin corregir": false,
+   "significativa con Holm": false,
+   "significativa con BH": false,
+   "deja de serlo con Holm": false,
+   "deja de serlo con BH": false,
+   "coincide con un JSON guardado": true,
+   "JSON": [
+    "resultados/base_cot/comparacion_cot_base.json"
+   ]
+  },
+  {
+   "tabla": "T5",
+   "dataset": "CDs_and_Vinyl",
+   "A": "Base",
+   "B": "COT",
+   "K": 10,
+   "filas": 6157,
+   "HR A": 0.037193438362839046,
+   "HR B": 0.034594770180282605,
+   "B gana": 45,
+   "B pierde": 61,
+   "p": 0.14478233933005016,
+   "dif. NDCG": -0.0014810407012310668,
+   "IC95 dif. NDCG": [
+    -0.003072801504985945,
+    0.00013337861621747215
+   ],
+   "IC dif. NDCG al nivel de Bonferroni": [
+    -0.004206037711531922,
+    0.0011791316540755463
+   ],
+   "p Holm (póster)": 1.0,
+   "p Holm (por tabla)": 0.7103568971318784,
+   "p BH": 0.29492698752417623,
+   "p BY": 1.0,
+   "significativa sin corregir": false,
+   "significativa con Holm": false,
+   "significativa con BH": false,
+   "deja de serlo con Holm": false,
+   "deja de serlo con BH": false,
+   "coincide con un JSON guardado": true,
+   "JSON": [
+    "resultados/base_cot/comparacion_cot_base.json"
+   ]
+  },
+  {
+   "tabla": "T5",
+   "dataset": "Musical_Instruments",
+   "A": "Base",
+   "B": "COT",
+   "K": 5,
+   "filas": 8313,
+   "HR A": 0.039576566823048234,
+   "HR B": 0.0338024780464333,
+   "B gana": 29,
+   "B pierde": 77,
+   "p": 3.4525612188472387e-06,
+   "dif. NDCG": -0.00258661162694515,
+   "IC95 dif. NDCG": [
+    -0.003697901577046519,
+    -0.0015143122826354477
+   ],
+   "IC dif. NDCG al nivel de Bonferroni": [
+    -0.004409255035710544,
+    -0.0008319224823823607
+   ],
+   "p Holm (póster)": 0.00014846013241043125,
+   "p Holm (por tabla)": 2.762048975077791e-05,
+   "p BH": 1.460698977204601e-05,
+   "p BY": 6.709884659635e-05,
+   "significativa sin corregir": true,
+   "significativa con Holm": true,
+   "significativa con BH": true,
+   "deja de serlo con Holm": false,
+   "deja de serlo con BH": false,
+   "coincide con un JSON guardado": true,
+   "JSON": [
+    "resultados/base_cot/comparacion_cot_base.json"
+   ]
+  },
+  {
+   "tabla": "T5",
+   "dataset": "Musical_Instruments",
+   "A": "Base",
+   "B": "COT",
+   "K": 10,
+   "filas": 8313,
+   "HR A": 0.06351497654276435,
+   "HR B": 0.060748225670636355,
+   "B gana": 52,
+   "B pierde": 75,
+   "p": 0.05048700598597199,
+   "dif. NDCG": -0.0015909269539221465,
+   "IC95 dif. NDCG": [
+    -0.0026860485606407464,
+    -0.0005114886215186123
+   ],
+   "IC dif. NDCG al nivel de Bonferroni": [
+    -0.003446899590793579,
+    0.00027483279177484407
+   ],
+   "p Holm (póster)": 1.0,
+   "p Holm (por tabla)": 0.30292203591583194,
+   "p BH": 0.1207297969229765,
+   "p BY": 0.5545858694887413,
+   "significativa sin corregir": false,
+   "significativa con Holm": false,
+   "significativa con BH": false,
+   "deja de serlo con Holm": false,
+   "deja de serlo con BH": false,
+   "coincide con un JSON guardado": true,
+   "JSON": [
+    "resultados/base_cot/comparacion_cot_base.json"
+   ]
+  },
+  {
+   "tabla": "T5",
+   "dataset": "Toys_and_Games",
+   "A": "Base",
+   "B": "COT",
+   "K": 5,
+   "filas": 6738,
+   "HR A": 0.03799346987236569,
+   "HR B": 0.03725140991392104,
+   "B gana": 45,
+   "B pierde": 50,
+   "p": 0.6817425059181855,
+   "dif. NDCG": -0.00019606968218243982,
+   "IC95 dif. NDCG": [
+    -0.0016661272306670446,
+    0.0012859741043394703
+   ],
+   "IC dif. NDCG al nivel de Bonferroni": [
+    -0.0027396773625858583,
+    0.0023077837696602052
+   ],
+   "p Holm (póster)": 1.0,
+   "p Holm (por tabla)": 1.0,
+   "p BH": 0.8332408405666711,
+   "p BY": 1.0,
+   "significativa sin corregir": false,
+   "significativa con Holm": false,
+   "significativa con BH": false,
+   "deja de serlo con Holm": false,
+   "deja de serlo con BH": false,
+   "coincide con un JSON guardado": true,
+   "JSON": [
+    "resultados/base_cot/comparacion_cot_base.json"
+   ]
+  },
+  {
+   "tabla": "T5",
+   "dataset": "Toys_and_Games",
+   "A": "Base",
+   "B": "COT",
+   "K": 10,
+   "filas": 6738,
+   "HR A": 0.06500445235975066,
+   "HR B": 0.06441080439299496,
+   "B gana": 68,
+   "B pierde": 72,
+   "p": 0.7999564140878659,
+   "dif. NDCG": -0.0001750643568848469,
+   "IC95 dif. NDCG": [
+    -0.0017121241697763934,
+    0.0013373165941762003
+   ],
+   "IC dif. NDCG al nivel de Bonferroni": [
+    -0.0028021561650670842,
+    0.002415368817818776
+   ],
+   "p Holm (póster)": 1.0,
+   "p Holm (por tabla)": 1.0,
+   "p BH": 0.8784140792547488,
+   "p BY": 1.0,
+   "significativa sin corregir": false,
+   "significativa con Holm": false,
+   "significativa con BH": false,
+   "deja de serlo con Holm": false,
+   "deja de serlo con BH": false,
+   "coincide con un JSON guardado": true,
+   "JSON": [
+    "resultados/base_cot/comparacion_cot_base.json"
+   ]
+  },
+  {
+   "tabla": "T5",
+   "dataset": "Video_Games",
+   "A": "Base",
+   "B": "COT",
+   "K": 5,
+   "filas": 9397,
+   "HR A": 0.02777482175162286,
+   "HR B": 0.027136320102160265,
+   "B gana": 57,
+   "B pierde": 63,
+   "p": 0.6482600518210058,
+   "dif. NDCG": 0.0001182877695755762,
+   "IC95 dif. NDCG": [
+    -0.0013604148562774245,
+    0.0016022302227098417
+   ],
+   "IC dif. NDCG al nivel de Bonferroni": [
+    -0.0023052361472205058,
+    0.00269501675150816
+   ],
+   "p Holm (póster)": 1.0,
+   "p Holm (por tabla)": 1.0,
+   "p BH": 0.8332408405666711,
+   "p BY": 1.0,
+   "significativa sin corregir": false,
+   "significativa con Holm": false,
+   "significativa con BH": false,
+   "deja de serlo con Holm": false,
+   "deja de serlo con BH": false,
+   "coincide con un JSON guardado": true,
+   "JSON": [
+    "resultados/base_cot/comparacion_cot_base.json"
+   ]
+  },
+  {
+   "tabla": "T5",
+   "dataset": "Video_Games",
+   "A": "Base",
+   "B": "COT",
+   "K": 10,
+   "filas": 9397,
+   "HR A": 0.039906353091412154,
+   "HR B": 0.03543684154517399,
+   "B gana": 79,
+   "B pierde": 121,
+   "p": 0.0036349479525299385,
+   "dif. NDCG": -0.0011215440231914417,
+   "IC95 dif. NDCG": [
+    -0.002660831829899792,
+    0.00046594609995464825
+   ],
+   "IC dif. NDCG al nivel de Bonferroni": [
+    -0.0037349615715823446,
+    0.0016230007002368011
+   ],
+   "p Holm (póster)": 0.13449307424360774,
+   "p Holm (por tabla)": 0.02544463566770957,
+   "p BH": 0.010522217757323506,
+   "p BY": 0.04833498798658678,
+   "significativa sin corregir": true,
+   "significativa con Holm": false,
+   "significativa con BH": true,
+   "deja de serlo con Holm": true,
+   "deja de serlo con BH": false,
+   "coincide con un JSON guardado": true,
+   "JSON": [
+    "resultados/base_cot/comparacion_cot_base.json"
+   ]
+  },
+  {
+   "tabla": "A4",
+   "dataset": "CDs_and_Vinyl",
+   "A": "D3",
+   "B": "SASRec (CE)",
+   "K": 5,
+   "filas": 6157,
+   "HR A": 0.11093064804287803,
+   "HR B": 0.1067078122462238,
+   "B gana": 204,
+   "B pierde": 230,
+   "p": 0.2300852576274192,
+   "dif. NDCG": -0.01219452454511199,
+   "IC95 dif. NDCG": [
+    -0.01712569153633162,
+    -0.0073988740998789625
+   ],
+   "IC dif. NDCG al nivel de Bonferroni": [
+    -0.020597641558200007,
+    -0.0043540587067210455
+   ],
+   "p Holm (póster)": 1.0,
+   "p Holm (por tabla)": 0.6902557728822576,
+   "p BH": 0.3954590365471267,
+   "p BY": 1.0,
+   "significativa sin corregir": false,
+   "significativa con Holm": false,
+   "significativa con BH": false,
+   "deja de serlo con Holm": false,
+   "deja de serlo con BH": false,
+   "coincide con un JSON guardado": false,
+   "JSON": []
+  },
+  {
+   "tabla": "A4",
+   "dataset": "CDs_and_Vinyl",
+   "A": "D3",
+   "B": "SASRec (CE)",
+   "K": 10,
+   "filas": 6157,
+   "HR A": 0.129933409127822,
+   "HR B": 0.14455091765470196,
+   "B gana": 320,
+   "B pierde": 230,
+   "p": 0.00014309734653057243,
+   "dif. NDCG": -0.006047159580985654,
+   "IC95 dif. NDCG": [
+    -0.010890958819178708,
+    -0.0013154142636565929
+   ],
+   "IC dif. NDCG al nivel de Bonferroni": [
+    -0.014166474557027143,
+    0.0020223089267722666
+   ],
+   "p Holm (póster)": 0.005773956417532647,
+   "p Holm (por tabla)": 0.00098579743713972,
+   "p BH": 0.0004918971286988427,
+   "p BY": 0.002259584657402382,
+   "significativa sin corregir": true,
+   "significativa con Holm": true,
+   "significativa con BH": true,
+   "deja de serlo con Holm": false,
+   "deja de serlo con BH": false,
+   "coincide con un JSON guardado": false,
+   "JSON": []
+  },
+  {
+   "tabla": "A4",
+   "dataset": "Musical_Instruments",
+   "A": "D3",
+   "B": "SASRec (CE)",
+   "K": 5,
+   "filas": 8313,
+   "HR A": 0.10489594610850475,
+   "HR B": 0.09683628052447973,
+   "B gana": 115,
+   "B pierde": 182,
+   "p": 0.00012071868304469385,
+   "dif. NDCG": -0.007935369851962408,
+   "IC95 dif. NDCG": [
+    -0.010665177220159545,
+    -0.00520829430359391
+   ],
+   "IC dif. NDCG al nivel de Bonferroni": [
+    -0.012598600332230833,
+    -0.0034347227414939694
+   ],
+   "p Holm (póster)": 0.005070184687877142,
+   "p Holm (por tabla)": 0.0009657494643575508,
+   "p BH": 0.00047425196910415437,
+   "p BY": 0.0021785296368068367,
+   "significativa sin corregir": true,
+   "significativa con Holm": true,
+   "significativa con BH": true,
+   "deja de serlo con Holm": false,
+   "deja de serlo con BH": false,
+   "coincide con un JSON guardado": false,
+   "JSON": []
+  },
+  {
+   "tabla": "A4",
+   "dataset": "Musical_Instruments",
+   "A": "D3",
+   "B": "SASRec (CE)",
+   "K": 10,
+   "filas": 8313,
+   "HR A": 0.12354144111632383,
+   "HR B": 0.1210152772765548,
+   "B gana": 223,
+   "B pierde": 244,
+   "p": 0.354723846944615,
+   "dif. NDCG": -0.006157531236005997,
+   "IC95 dif. NDCG": [
+    -0.008948139661778905,
+    -0.0033748216920529645
+   ],
+   "IC dif. NDCG al nivel de Bonferroni": [
+    -0.010977604770032958,
+    -0.0014462544547654487
+   ],
+   "p Holm (póster)": 1.0,
+   "p Holm (por tabla)": 0.70944769388923,
+   "p BH": 0.5574231880558236,
+   "p BY": 1.0,
+   "significativa sin corregir": false,
+   "significativa con Holm": false,
+   "significativa con BH": false,
+   "deja de serlo con Holm": false,
+   "deja de serlo con BH": false,
+   "coincide con un JSON guardado": false,
+   "JSON": []
+  },
+  {
+   "tabla": "A4",
+   "dataset": "Toys_and_Games",
+   "A": "D3",
+   "B": "SASRec (CE)",
+   "K": 5,
+   "filas": 6738,
+   "HR A": 0.08726625111308994,
+   "HR B": 0.07628376372810923,
+   "B gana": 148,
+   "B pierde": 222,
+   "p": 0.0001408282053056743,
+   "dif. NDCG": -0.01224223131015314,
+   "IC95 dif. NDCG": [
+    -0.016041638718566772,
+    -0.008419332990661403
+   ],
+   "IC dif. NDCG al nivel de Bonferroni": [
+    -0.019071907764517292,
+    -0.006103817616139441
+   ],
+   "p Holm (póster)": 0.005773956417532647,
+   "p Holm (por tabla)": 0.00098579743713972,
+   "p BH": 0.0004918971286988427,
+   "p BY": 0.002259584657402382,
+   "significativa sin corregir": true,
+   "significativa con Holm": true,
+   "significativa con BH": true,
+   "deja de serlo con Holm": false,
+   "deja de serlo con BH": false,
+   "coincide con un JSON guardado": false,
+   "JSON": []
+  },
+  {
+   "tabla": "A4",
+   "dataset": "Toys_and_Games",
+   "A": "D3",
+   "B": "SASRec (CE)",
+   "K": 10,
+   "filas": 6738,
+   "HR A": 0.11531611754229741,
+   "HR B": 0.10463045414069456,
+   "B gana": 215,
+   "B pierde": 287,
+   "p": 0.001505217509030744,
+   "dif. NDCG": -0.012138119453550669,
+   "IC95 dif. NDCG": [
+    -0.016003553654114974,
+    -0.008332902257712965
+   ],
+   "IC dif. NDCG al nivel de Bonferroni": [
+    -0.018833343998364543,
+    -0.005808119133541383
+   ],
+   "p Holm (póster)": 0.05719826534316828,
+   "p Holm (por tabla)": 0.006020870036122976,
+   "p BH": 0.004599275722038385,
+   "p BY": 0.021127289122770693,
+   "significativa sin corregir": true,
+   "significativa con Holm": false,
+   "significativa con BH": true,
+   "deja de serlo con Holm": true,
+   "deja de serlo con BH": false,
+   "coincide con un JSON guardado": false,
+   "JSON": []
+  },
+  {
+   "tabla": "A4",
+   "dataset": "Video_Games",
+   "A": "D3",
+   "B": "SASRec (CE)",
+   "K": 5,
+   "filas": 9397,
+   "HR A": 0.07172501862296478,
+   "HR B": 0.06331808023837394,
+   "B gana": 248,
+   "B pierde": 327,
+   "p": 0.0011244916548213426,
+   "dif. NDCG": -0.008969427469104604,
+   "IC95 dif. NDCG": [
+    -0.012178869270549753,
+    -0.005839906383957727
+   ],
+   "IC dif. NDCG al nivel de Bonferroni": [
+    -0.014627110713088316,
+    -0.0036640749352806804
+   ],
+   "p Holm (póster)": 0.04385517453803236,
+   "p Holm (por tabla)": 0.005622458274106713,
+   "p BH": 0.0036380612361866967,
+   "p BY": 0.016711842522282125,
+   "significativa sin corregir": true,
+   "significativa con Holm": true,
+   "significativa con BH": true,
+   "deja de serlo con Holm": false,
+   "deja de serlo con BH": false,
+   "coincide con un JSON guardado": false,
+   "JSON": []
+  },
+  {
+   "tabla": "A4",
+   "dataset": "Video_Games",
+   "A": "D3",
+   "B": "SASRec (CE)",
+   "K": 10,
+   "filas": 9397,
+   "HR A": 0.09864850484197084,
+   "HR B": 0.09779716930935405,
+   "B gana": 402,
+   "B pierde": 410,
+   "p": 0.8059701283848438,
+   "dif. NDCG": -0.006554073643154431,
+   "IC95 dif. NDCG": [
+    -0.009774492632323634,
+    -0.0032635861398974393
+   ],
+   "IC dif. NDCG al nivel de Bonferroni": [
+    -0.011770102464997134,
+    -0.001058964008597197
+   ],
+   "p Holm (póster)": 1.0,
+   "p Holm (por tabla)": 0.8059701283848438,
+   "p BH": 0.8784140792547488,
+   "p BY": 1.0,
+   "significativa sin corregir": false,
+   "significativa con Holm": false,
+   "significativa con BH": false,
+   "deja de serlo con Holm": false,
+   "deja de serlo con BH": false,
+   "coincide con un JSON guardado": false,
+   "JSON": []
+  }
+ ],
+ "pendientes": []
+}
