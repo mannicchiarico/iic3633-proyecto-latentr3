@@ -6,16 +6,16 @@ El repositorio reúne los notebooks, el código de los autores, el código adapt
 
 ## Estado
 
-| Modelo | Estado | README |
-|---|---|---|
-| GRU4Rec | Corrido en los 4 datasets; falta la variante CE todas las posiciones | [notebooks/gru4rec/README.md](notebooks/gru4rec/README.md) |
-| SASRec | Corrido en los 4 datasets | [notebooks/sasrec/README.md](notebooks/sasrec/README.md) |
-| Caser | Corrido en los 4 datasets | [notebooks/caser/README.md](notebooks/caser/README.md) |
-| BIGRec | Corrido en los 4 datasets: SFT en local; Games, Instruments y CDs evaluados en una T4 de Colab (fp16) | [notebooks/bigrec/README.md](notebooks/bigrec/README.md) |
-| D3 | Corrido en los 4 datasets sobre el modelo de BIGRec; Games, Instruments y CDs evaluados en una T4 de Colab (fp16) | [notebooks/d3/README.md](notebooks/d3/README.md) |
-| Base | Corrido en los 4 datasets | [notebooks/base_cot/README.md](notebooks/base_cot/README.md) |
-| COT | Corrido en los 4 datasets; no mejora sobre Base. En Instruments y Games, parte de los títulos se generó con lotes de 6 en vez de 12 por falta de memoria | [notebooks/base_cot/README.md](notebooks/base_cot/README.md) |
-| LatentR3 | Toys y CDs: SFT y RL completos; en ninguno de los dos el RL mejora sobre el SFT. Games e Instruments quedan fuera de alcance. Ninguna variante de la exploración del RL en Toys (desviaciones del paper) mejora sobre el SFT | [notebooks/latentr3/README.md](notebooks/latentr3/README.md) |
+| Modelo     | Estado                                                                                                                                                                                                                                                                                                                           | README                                                          |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| GRU4Rec    | Corrido en los 4 datasets; falta la variante CE todas las posiciones                                                                                                                                                                                                                                                             | [notebooks/gru4rec/README.md](notebooks/gru4rec/README.md)       |
+| SASRec     | Corrido en los 4 datasets                                                                                                                                                                                                                                                                                                        | [notebooks/sasrec/README.md](notebooks/sasrec/README.md)         |
+| Caser      | Corrido en los 4 datasets                                                                                                                                                                                                                                                                                                        | [notebooks/caser/README.md](notebooks/caser/README.md)           |
+| BIGRec     | Corrido en los 4 datasets: SFT en local; Games, Instruments y CDs evaluados en una T4 de Colab (fp16)                                                                                                                                                                                                                            | [notebooks/bigrec/README.md](notebooks/bigrec/README.md)         |
+| D3         | Corrido en los 4 datasets sobre el modelo de BIGRec; Games, Instruments y CDs evaluados en una T4 de Colab (fp16)                                                                                                                                                                                                                | [notebooks/d3/README.md](notebooks/d3/README.md)                 |
+| Base       | Corrido en los 4 datasets                                                                                                                                                                                                                                                                                                        | [notebooks/base_cot/README.md](notebooks/base_cot/README.md)     |
+| COT        | Corrido en los 4 datasets; no mejora sobre Base. En Instruments y Games, parte de los títulos se generó con lotes de 6 en vez de 12 por falta de memoria                                                                                                                                                                       | [notebooks/base_cot/README.md](notebooks/base_cot/README.md)     |
+| LatentR3   | Toys y CDs: SFT y RL completos; en ninguno de los dos el RL mejora sobre el SFT. Games e Instruments quedan fuera de alcance. Ninguna variante de la exploración del RL en Toys (desviaciones del paper) mejora sobre el SFT                                                                                                    | [notebooks/latentr3/README.md](notebooks/latentr3/README.md)     |
 | Multimodal | Cobertura de imágenes en los 4 datasets; embeddings SigLIP, SASRec + SigLIP y LatentR3-SFT + SigLIP en Toys. El LatentR3-SFT + SigLIP no usa las imágenes. Con el proyector alineado antes del SFT, las pruebas en `valid` están corridas y las evaluaciones en test están pendientes (en curso). RL multimodal sin correr | [notebooks/multimodal/README.md](notebooks/multimodal/README.md) |
 
 - Las tareas que corren en Colab gratis (evaluación de BIGRec y D3, y la parte multimodal) están en [colab/README.md](colab/README.md).
@@ -56,12 +56,12 @@ El repositorio reúne los notebooks, el código de los autores, el código adapt
 
 Se clonan en la raíz del repositorio y no se versionan. Los notebooks comprueban el sha256 de los archivos que cargan de ellas.
 
-| Carpeta | Repo | Commit | Usada por |
-|---|---|---|---|
-| `GRU4Rec_PyTorch_Official` | https://github.com/hidasib/GRU4Rec_PyTorch_Official | `d1fc31105577665d2f105de1c8d9a38d223a9a22` | gru4rec |
-| `SASRec.pytorch` | https://github.com/pmixer/SASRec.pytorch | `9f6a02b86a95e616fe815a0edc92dafa9911773d` | sasrec, multimodal |
-| `caser_pytorch` | https://github.com/graytowne/caser_pytorch | `c4e10e4c12f0fce8a0cba12008b3aff5d07a26d1` | caser |
-| `DecodingMatters` | https://github.com/SAI990323/DecodingMatters | `585c8427dd327a33155b5566f32bc22e21b5236c` | bigrec, d3, base_cot, latentr3, colab |
+| Carpeta                      | Repo                                                | Commit                                       | Usada por                             |
+| ---------------------------- | --------------------------------------------------- | -------------------------------------------- | ------------------------------------- |
+| `GRU4Rec_PyTorch_Official` | https://github.com/hidasib/GRU4Rec_PyTorch_Official | `d1fc31105577665d2f105de1c8d9a38d223a9a22` | gru4rec                               |
+| `SASRec.pytorch`           | https://github.com/pmixer/SASRec.pytorch            | `9f6a02b86a95e616fe815a0edc92dafa9911773d` | sasrec, multimodal                    |
+| `caser_pytorch`            | https://github.com/graytowne/caser_pytorch          | `c4e10e4c12f0fce8a0cba12008b3aff5d07a26d1` | caser                                 |
+| `DecodingMatters`          | https://github.com/SAI990323/DecodingMatters        | `585c8427dd327a33155b5566f32bc22e21b5236c` | bigrec, d3, base_cot, latentr3, colab |
 
 ```bash
 git clone https://github.com/hidasib/GRU4Rec_PyTorch_Official
@@ -165,11 +165,11 @@ Si la descarga de `model.safetensors` falla con `No CA certificates were loaded 
 
 Los scripts de `repo_latentr3/scripts/` traían fijas las GPUs de los autores (por ejemplo, `CUDA_VISIBLE_DEVICES=6,7`). Ahora se eligen con la variable `GPUS`, que por defecto es `0`:
 
-| Script | Cambio |
-|---|---|
-| `latent_train.sh` (SFT) | `GPUS` define `CUDA_VISIBLE_DEVICES`, `--nproc_per_node`, `array` y `nn`; `BASE_MODEL=Qwen/Qwen2.5-1.5B` |
-| `attention_grpo.sh` (GRPO) | `GPUS` define `CUDA_VISIBLE_DEVICES`, `--nproc_per_node`, `array` y `nn` |
-| `grpo_eval.sh` (evaluación) | `GPUS` define `array` y `nn` |
+| Script                         | Cambio                                                                                                               |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------- |
+| `latent_train.sh` (SFT)      | `GPUS` define `CUDA_VISIBLE_DEVICES`, `--nproc_per_node`, `array` y `nn`; `BASE_MODEL=Qwen/Qwen2.5-1.5B` |
+| `attention_grpo.sh` (GRPO)   | `GPUS` define `CUDA_VISIBLE_DEVICES`, `--nproc_per_node`, `array` y `nn`                                   |
+| `grpo_eval.sh` (evaluación) | `GPUS` define `array` y `nn`                                                                                   |
 
 El número de procesos de entrenamiento y de particiones de la evaluación es la cantidad de GPUs en `GPUS`. Usar una GPU en vez de dos es una desviación del paper: los autores advierten que la ventaja por batch del GRPO depende de usar 2 GPUs.
 
@@ -196,5 +196,4 @@ Los checkpoints y resultados quedan en `repo_latentr3/output_dir/<categoría>/`,
 - **En ROCm 7.14 (gfx1201)**, hipBLASLt tiene un defecto en las multiplicaciones por lotes con k = 1 que mata el proceso ("Memory access fault"). Esa operación aparece en el backward de LatentRATT.
 - [notebooks/latentr3/](notebooks/latentr3/README.md) resuelve los tres últimos con una copia parcheada del código (`notebooks/latentr3/autores/`) y AdamW con los estados en la RAM, sin cambiar el método. El detalle está en su README.
 
-
-NOTA: Se utilizó Claude Code para la documentación y entendimiento de las particularidades del código oficial de las distintos métodos implementados. También apoyó en la sugerencia y aplicación de distintas alternativas para compatibilizar el código con las especificaciones del computador utilizado y aprovechar recursos del computador de tal manera de que se lograra reducir los tiempos de ejecución. Aún con esto, fueron exigidas explicaciones y las decisiones de proyecto fueron tomadas por nosotros. 
+NOTA: Se utilizó Claude Code para la documentación y entendimiento de las particularidades del código oficial de las distintos métodos implementados. También apoyó en la sugerencia y aplicación de distintas alternativas para compatibilizar el código con las especificaciones del computador utilizado y aprovechar recursos del computador de tal manera de que se lograra reducir los tiempos de ejecución. Aún con esto, fueron exigidas explicaciones y las decisiones de proyecto fueron tomadas por nosotros.
