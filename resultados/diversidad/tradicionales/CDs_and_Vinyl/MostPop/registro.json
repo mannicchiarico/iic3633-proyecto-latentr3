@@ -1,0 +1,21 @@
+{
+ "modelo": "MostPop",
+ "categoria": "CDs_and_Vinyl",
+ "definición": "frecuencia del objetivo en las filas de train (modelos_exploracion:29), top-50 ids → 10 títulos sin repetir",
+ "fecha": "2026-11-30 08:22:35",
+ "métricas por título (calc.py)": {
+  "HR@1": 0.0012993340912782199,
+  "HR@3": 0.015592009095338638,
+  "HR@5": 0.018353094039304855,
+  "HR@10": 0.025661848302744844,
+  "HR@20": 0.025661848302744844,
+  "NDCG@1": 0.0012993340912782199,
+  "NDCG@3": 0.010295742822919736,
+  "NDCG@5": 0.011456406536399068,
+  "NDCG@10": 0.013811687657717642,
+  "NDCG@20": 0.013811687657717642,
+  "fuera del catálogo": 0,
+  "repetidos": 0,
+  "filas": 6157
+ }
+}

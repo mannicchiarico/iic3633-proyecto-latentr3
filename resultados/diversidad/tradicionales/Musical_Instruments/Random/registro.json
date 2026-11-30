@@ -1,0 +1,21 @@
+{
+ "modelo": "Random",
+ "categoria": "Musical_Instruments",
+ "definición": "50 ids sin reemplazo por fila, semilla 42 → 10 títulos sin repetir; no es la misma secuencia aleatoria que modelos_exploracion:27",
+ "fecha": "2026-11-30 08:22:36",
+ "métricas por título (calc.py)": {
+  "HR@1": 0.00012029351617947793,
+  "HR@3": 0.0008420546132563455,
+  "HR@5": 0.0010826416456153013,
+  "HR@10": 0.0022855768074100807,
+  "HR@20": 0.0022855768074100807,
+  "NDCG@1": 0.00012029351617947793,
+  "NDCG@3": 0.0004969240651475349,
+  "NDCG@5": 0.0005899958339998244,
+  "NDCG@10": 0.0009858968730244036,
+  "NDCG@20": 0.0009858968730244036,
+  "fuera del catálogo": 0,
+  "repetidos": 0,
+  "filas": 8313
+ }
+}

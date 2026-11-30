@@ -1,0 +1,88 @@
+{
+ "configuración": {
+  "modelo": "Caser",
+  "variante": "CE catálogo",
+  "categoria": "Musical_Instruments",
+  "lr": 0.01,
+  "wd": 0.0001,
+  "epoca": 6
+ },
+ "referencia (informe_resultados_tradicionales.md)": {
+  "HR@5": 0.0956,
+  "HR@10": 0.1175,
+  "NDCG@5": 0.0826,
+  "NDCG@10": 0.0896
+ },
+ "referencia NDCG@10 valid": 0.1056,
+ "resultado del reentrenamiento": {
+  "variante": "CE catálogo",
+  "categoria": "Musical_Instruments",
+  "lr": 0.01,
+  "weight_decay": 0.0001,
+  "época": 6,
+  "épocas corridas": 6,
+  "segundos": 11.016877174377441,
+  "MiB de GPU": 150.78076171875,
+  "NDCG@10 valid": 0.10557469906716552,
+  "HR@5 id": 0.09563334536268495,
+  "NDCG@5 id": 0.08257267540245433,
+  "HR@10 id": 0.11752676530734993,
+  "NDCG@10 id": 0.08957578148768647,
+  "HR@5 título": 0.09563334536268495,
+  "NDCG@5 título": 0.08257267540245433,
+  "HR@10 título": 0.11752676530734993,
+  "NDCG@10 título": 0.08957578148768647,
+  "HR@10 título conocidos": 0.07615823989845567,
+  "NDCG@10 título conocidos": 0.054087439738350014,
+  "HR@10 título nuevos": 0.1720580033463469,
+  "NDCG@10 título nuevos": 0.1363558683390845,
+  "segundos (reentrenamiento)": 13.08912205696106,
+  "dispositivo": "cuda",
+  "hilos de CPU": 1
+ },
+ "reproducción": "coincide",
+ "Δ título (reentrenada − informe)": {
+  "HR@5": 3.3345362684941704e-05,
+  "HR@10": 2.6765307349935208e-05,
+  "NDCG@5": -2.7324597545674845e-05,
+  "NDCG@10": -2.4218512313531337e-05
+ },
+ "SE binomial de HR@10": 0.003531810554564859,
+ "filas con objetivo de título truncado por calc.py": 4,
+ "filas con título del id distinto del CSV sin tabulador (debería ser 0)": 0,
+ "entorno": {
+  "plataforma": "local",
+  "sistema": "Linux-7.3.5-ogc3.1.fc45.x86_64-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "torch": "2.14.1+rocm7.14",
+  "cuda": null,
+  "hip": "7.14.60850",
+  "transformers": "4.51.3",
+  "trl": "0.16.1",
+  "accelerate": "1.6.0",
+  "gpu": "AMD Radeon RX 9070 XT",
+  "memoria_total_gib": 15.92,
+  "capacidad": [
+   12,
+   0
+  ],
+  "bf16_nativo": true,
+  "driver": null
+ },
+ "fecha": "2026-11-30 08:35:13",
+ "métricas por título (calc.py)": {
+  "HR@1": 0.06880789125466137,
+  "HR@3": 0.0850475159388909,
+  "HR@5": 0.09563334536268495,
+  "HR@10": 0.11752676530734993,
+  "HR@20": 0.11752676530734993,
+  "NDCG@1": 0.06880789125466137,
+  "NDCG@3": 0.07821920363200521,
+  "NDCG@5": 0.08257267540245426,
+  "NDCG@10": 0.08957578148768641,
+  "NDCG@20": 0.08957578148768641,
+  "fuera del catálogo": 0,
+  "repetidos": 0,
+  "filas": 8313
+ }
+}

@@ -1,0 +1,83 @@
+{
+ "configuración": {
+  "modelo": "SASRec",
+  "variante": "CE catálogo",
+  "categoria": "Video_Games",
+  "lr": 0.0001,
+  "wd": 0.0001,
+  "epoca": 122
+ },
+ "referencia (informe_resultados_tradicionales.md)": {
+  "HR@5": 0.0636,
+  "HR@10": 0.0985,
+  "NDCG@5": 0.0411,
+  "NDCG@10": 0.0523
+ },
+ "referencia NDCG@10 valid": 0.0754,
+ "resultado del reentrenamiento": {
+  "variante": "CE catálogo",
+  "categoria": "Video_Games",
+  "lr": 0.0001,
+  "weight_decay": 0.0001,
+  "época": 122,
+  "épocas corridas": 122,
+  "segundos": 737.8418731689453,
+  "NDCG@10 valid": 0.0753467584463356,
+  "HR@5 id": 0.06331808023837394,
+  "NDCG@5 id": 0.04089422334169063,
+  "HR@10 id": 0.09769075236777695,
+  "NDCG@10 id": 0.051961084297421696,
+  "HR@5 título": 0.06331808023837394,
+  "NDCG@5 título": 0.04089422334169063,
+  "HR@10 título": 0.09779716930935405,
+  "NDCG@10 título": 0.05199655661128073,
+  "segundos (reentrenamiento)": 739.6265256404877,
+  "dispositivo": "cuda",
+  "hilos de CPU": 1
+ },
+ "reproducción": "compatible",
+ "Δ título (reentrenada − informe)": {
+  "HR@5": -0.00028191976162605936,
+  "HR@10": -0.0007028306906459586,
+  "NDCG@5": -0.00020577665830937009,
+  "NDCG@10": -0.0003034433887192725
+ },
+ "SE binomial de HR@10": 0.00307401772505102,
+ "filas con objetivo de título truncado por calc.py": 0,
+ "filas con título del id distinto del CSV sin tabulador (debería ser 0)": 0,
+ "entorno": {
+  "plataforma": "local",
+  "sistema": "Linux-7.3.5-ogc3.1.fc45.x86_64-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "torch": "2.14.1+rocm7.14",
+  "cuda": null,
+  "hip": "7.14.60850",
+  "transformers": "4.51.3",
+  "trl": "0.16.1",
+  "accelerate": "1.6.0",
+  "gpu": "AMD Radeon RX 9070 XT",
+  "memoria_total_gib": 15.92,
+  "capacidad": [
+   12,
+   0
+  ],
+  "bf16_nativo": true,
+  "driver": null
+ },
+ "fecha": "2026-11-30 08:34:59",
+ "métricas por título (calc.py)": {
+  "HR@1": 0.01830371395126104,
+  "HR@3": 0.04256677663083963,
+  "HR@5": 0.06331808023837394,
+  "HR@10": 0.09779716930935405,
+  "HR@20": 0.09779716930935405,
+  "NDCG@1": 0.01830371395126104,
+  "NDCG@3": 0.03231621972248022,
+  "NDCG@5": 0.04089422334169076,
+  "NDCG@10": 0.05199655661128064,
+  "NDCG@20": 0.05199655661128064,
+  "fuera del catálogo": 0,
+  "repetidos": 0,
+  "filas": 9397
+ }
+}

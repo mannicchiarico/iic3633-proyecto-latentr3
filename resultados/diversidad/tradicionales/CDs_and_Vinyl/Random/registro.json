@@ -1,0 +1,21 @@
+{
+ "modelo": "Random",
+ "categoria": "CDs_and_Vinyl",
+ "definición": "50 ids sin reemplazo por fila, semilla 42 → 10 títulos sin repetir; no es la misma secuencia aleatoria que modelos_exploracion:27",
+ "fecha": "2026-11-30 08:22:35",
+ "métricas por título (calc.py)": {
+  "HR@1": 0.00048725028422933245,
+  "HR@3": 0.0014617508526879974,
+  "HR@5": 0.0025986681825564397,
+  "HR@10": 0.005034919603703102,
+  "HR@20": 0.005034919603703102,
+  "NDCG@1": 0.00048725028422933245,
+  "NDCG@3": 0.0010170309415531778,
+  "NDCG@5": 0.0014782037372586096,
+  "NDCG@10": 0.0022591469129397608,
+  "NDCG@20": 0.0022591469129397608,
+  "fuera del catálogo": 0,
+  "repetidos": 0,
+  "filas": 6157
+ }
+}

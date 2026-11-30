@@ -1,0 +1,21 @@
+{
+ "modelo": "MostPop",
+ "categoria": "Toys_and_Games",
+ "definición": "frecuencia del objetivo en las filas de train (modelos_exploracion:29), top-50 ids → 10 títulos sin repetir",
+ "fecha": "2026-11-30 08:22:36",
+ "métricas por título (calc.py)": {
+  "HR@1": 0.004600771742356783,
+  "HR@3": 0.006530127634312852,
+  "HR@5": 0.009795191451469279,
+  "HR@10": 0.014247551202137132,
+  "HR@20": 0.014247551202137132,
+  "NDCG@1": 0.004600771742356783,
+  "NDCG@3": 0.005682038961328102,
+  "NDCG@5": 0.007062209527409913,
+  "NDCG@10": 0.008501931181202897,
+  "NDCG@20": 0.008501931181202897,
+  "fuera del catálogo": 0,
+  "repetidos": 0,
+  "filas": 6738
+ }
+}

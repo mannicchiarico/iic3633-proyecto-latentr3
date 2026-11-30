@@ -1,0 +1,21 @@
+{
+ "modelo": "MostPop",
+ "categoria": "Video_Games",
+ "definición": "frecuencia del objetivo en las filas de train (modelos_exploracion:29), top-50 ids → 10 títulos sin repetir",
+ "fecha": "2026-11-30 08:22:37",
+ "métricas por título (calc.py)": {
+  "HR@1": 0.004256677663083963,
+  "HR@3": 0.009364690858784719,
+  "HR@5": 0.013195700755560286,
+  "HR@10": 0.02085772054911142,
+  "HR@20": 0.02085772054911142,
+  "NDCG@1": 0.004256677663083963,
+  "NDCG@3": 0.007089347139664697,
+  "NDCG@5": 0.008673983042495198,
+  "NDCG@10": 0.011141891887114974,
+  "NDCG@20": 0.011141891887114974,
+  "fuera del catálogo": 0,
+  "repetidos": 0,
+  "filas": 9397
+ }
+}

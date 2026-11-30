@@ -92,6 +92,34 @@ def catalogo(categoria, base=BASE):
     return popularidad
 
 
+def titulos_calc_por_id(categoria, base=BASE):
+    """Título de cada id normalizado como calc.py (lista indexada por id).
+
+    Sirve para pasar el top de ids de los tradicionales al mismo espacio de títulos que los LLM. No es
+    `baseline_comun.cargar_catalogo`, que corta en el último tabulador y usa strip() (ver
+    docs/context/plan_significancia_diversidad.md §3.4).
+    """
+    info = bb.buscar_archivo(base, "info", categoria)
+    titulos = bb.titulos_catalogo(info)
+    with open(info, encoding="utf-8") as f:
+        ids = [int(linea.rstrip("\n").rsplit("\t", 1)[1]) for linea in f]
+    assert len(ids) == len(titulos) and sorted(ids) == list(range(len(ids))), info
+    por_id = [None] * len(ids)
+    for titulo, item in zip(titulos, ids):
+        por_id[item] = titulo
+    return por_id
+
+
+def listas_desde_ids(recs, titulos_por_id, k=10):
+    """Top de ids por fila → títulos sin repetir, en orden, cortados en k (D9). Falla si quedan menos de k."""
+    listas = []
+    for fila, r in enumerate(recs):
+        lista = list(dict.fromkeys(titulos_por_id[i] for i in r))[:k]
+        assert len(lista) == k, f"fila {fila}: solo {len(lista)} títulos distintos en un top de {len(r)} ids"
+        listas.append(lista)
+    return listas
+
+
 def gini(cuentas):
     """Gini de un vector de cuentas no negativas (0 = parejo; con n elementos, máximo (n - 1) / n)."""
     x = np.sort(np.asarray(cuentas, dtype=np.float64))

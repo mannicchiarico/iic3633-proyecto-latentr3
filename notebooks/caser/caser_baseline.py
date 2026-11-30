@@ -283,11 +283,12 @@ def entrenar(variante, lr, wd, p_train, p_valid, df_valid, n_items, n_usuarios, 
     return modelo, mejor["epoca"], mejor["ndcg"], epoca
 
 
-def correr_combinacion(base, categoria, variante, lr, wd, max_epocas=MAX_EPOCAS):
+def correr_combinacion(base, categoria, variante, lr, wd, max_epocas=MAX_EPOCAS, con_recs=False):
     """Entrena una combinación y devuelve su resultado en valid y en test.
 
     Las métricas de test se calculan para todas las combinaciones porque cada una corre en otro
-    proceso, pero la elección de la mejor configuración usa solo `NDCG@10 valid`.
+    proceso, pero la elección de la mejor configuración usa solo `NDCG@10 valid`. Con `con_recs=True` el
+    resultado incluye también el top-50 de test ("recs"; lo usa diversidad_tradicionales.py).
     """
     datos, titulos, usuarios, prep = cargar_categoria(base, categoria)
     prep, n_usuarios = para_variante(prep, usuarios, variante)
@@ -300,7 +301,10 @@ def correr_combinacion(base, categoria, variante, lr, wd, max_epocas=MAX_EPOCAS)
     segundos = time.time() - inicio
     recs = recomendar(modelo, prep["test"])
     memoria = torch.cuda.max_memory_allocated() / 2**20 if torch.cuda.is_available() else 0
-    return {"variante": variante, "categoria": categoria, "lr": lr, "weight_decay": wd, "época": epoca,
-            "épocas corridas": corridas, "segundos": segundos, "MiB de GPU": memoria, "NDCG@10 valid": ndcg_valid,
-            **evaluar(recs, datos["test"], titulos),
-            **metricas_por_usuario(recs, datos["test"], titulos, usuarios)}
+    resultado = {"variante": variante, "categoria": categoria, "lr": lr, "weight_decay": wd, "época": epoca,
+                 "épocas corridas": corridas, "segundos": segundos, "MiB de GPU": memoria, "NDCG@10 valid": ndcg_valid,
+                 **evaluar(recs, datos["test"], titulos),
+                 **metricas_por_usuario(recs, datos["test"], titulos, usuarios)}
+    if con_recs:
+        resultado["recs"] = recs
+    return resultado

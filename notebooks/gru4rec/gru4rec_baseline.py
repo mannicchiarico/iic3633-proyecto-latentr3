@@ -156,13 +156,16 @@ def recomendar(modelo, grupos_df, n_filas, k=50):
     return recs
 
 
-def entrenar(perdida, lr, wd, g_train, g_valid, df_valid, n_items):
-    """Devuelve (modelo en su mejor época, mejor época, NDCG@10 en valid, épocas corridas)."""
+def entrenar(perdida, lr, wd, g_train, g_valid, df_valid, n_items, max_epocas=MAX_EPOCAS):
+    """Devuelve (modelo en su mejor época, mejor época, NDCG@10 en valid, épocas corridas).
+
+    `max_epocas` permite volver a entrenar una configuración ya elegida hasta su época (diversidad_tradicionales.py).
+    """
     rng = np.random.default_rng(SEED)
     modelo = nuevo_modelo(n_items)
     opt = torch.optim.Adam(modelo.parameters(), lr=lr, weight_decay=wd)
     mejor, sin_mejora = {"ndcg": -1}, 0
-    for epoca in range(1, MAX_EPOCAS + 1):
+    for epoca in range(1, max_epocas + 1):
         for X, y in lotes(g_train, BATCH_SIZE, rng):
             opt.zero_grad()
             entrada = X if perdida in POR_POSICION else codificar(modelo, X, training=True)
@@ -180,16 +183,20 @@ def entrenar(perdida, lr, wd, g_train, g_valid, df_valid, n_items):
     return modelo, mejor["epoca"], mejor["ndcg"], epoca
 
 
-def correr_combinacion(base, categoria, variante, lr, wd):
+def correr_combinacion(base, categoria, variante, lr, wd, max_epocas=MAX_EPOCAS, con_recs=False):
     """Entrena una combinación y devuelve su resultado en valid y en test.
 
     Las métricas de test se calculan para todas las combinaciones porque cada una corre en otro
-    proceso, pero la elección de la mejor configuración usa solo `NDCG@10 valid`.
+    proceso, pero la elección de la mejor configuración usa solo `NDCG@10 valid`. `max_epocas` se pasa a
+    `entrenar`; con `con_recs=True` el resultado incluye también el top-50 de test ("recs").
     """
     datos, titulos, grupos = cargar_categoria(base, categoria)
     fijar_semillas()
     modelo, epoca, ndcg_valid, corridas = entrenar(PERDIDAS[variante], lr, wd, grupos["train"], grupos["valid"],
-                                                   datos["valid"], len(titulos))
+                                                   datos["valid"], len(titulos), max_epocas)
     recs = recomendar(modelo, grupos["test"], len(datos["test"]))
-    return {"variante": variante, "categoria": categoria, "lr": lr, "weight_decay": wd, "época": epoca,
-            "épocas corridas": corridas, "NDCG@10 valid": ndcg_valid, **evaluar(recs, datos["test"], titulos)}
+    resultado = {"variante": variante, "categoria": categoria, "lr": lr, "weight_decay": wd, "época": epoca,
+                 "épocas corridas": corridas, "NDCG@10 valid": ndcg_valid, **evaluar(recs, datos["test"], titulos)}
+    if con_recs:
+        resultado["recs"] = recs
+    return resultado
