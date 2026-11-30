@@ -1,0 +1,382 @@
+{
+ "métricas": {
+  "only SFT (texto)": {
+   "HR@1": 0.03591570198872069,
+   "HR@3": 0.059216384683882455,
+   "HR@5": 0.07598693974473138,
+   "HR@10": 0.10670822202433956,
+   "HR@20": 0.10670822202433956,
+   "NDCG@1": 0.03591570198872069,
+   "NDCG@3": 0.04925658779470422,
+   "NDCG@5": 0.056121554367301055,
+   "NDCG@10": 0.06604551408786126,
+   "NDCG@20": 0.06604551408786126,
+   "fuera del catálogo": 0,
+   "repetidos": 0,
+   "filas": 6738
+  },
+  "SFT + SigLIP (sin alinear)": {
+   "HR@1": 0.037102997922232116,
+   "HR@3": 0.06129415256752745,
+   "HR@5": 0.07969723953695458,
+   "HR@10": 0.10745028198278421,
+   "HR@20": 0.10745028198278421,
+   "NDCG@1": 0.037102997922232116,
+   "NDCG@3": 0.05085025661228467,
+   "NDCG@5": 0.05841181243806768,
+   "NDCG@10": 0.06739923028334704,
+   "NDCG@20": 0.06739923028334704,
+   "fuera del catálogo": 0,
+   "repetidos": 0,
+   "filas": 6738
+  },
+  "SFT + SigLIP (sin alinear), sin imágenes": {
+   "HR@1": 0.037399821905609976,
+   "HR@3": 0.06144256455921639,
+   "HR@5": 0.07999406352033245,
+   "HR@10": 0.10774710596616206,
+   "HR@20": 0.10774710596616206,
+   "NDCG@1": 0.037399821905609976,
+   "NDCG@3": 0.05111173769081583,
+   "NDCG@5": 0.05873070711221096,
+   "NDCG@10": 0.06765812299804407,
+   "NDCG@20": 0.06765812299804407,
+   "fuera del catálogo": 0,
+   "repetidos": 0,
+   "filas": 6738
+  },
+  "alineado": {
+   "HR@1": 0.037102997922232116,
+   "HR@3": 0.06262986049272781,
+   "HR@5": 0.07954882754526565,
+   "HR@10": 0.10611457405758386,
+   "HR@20": 0.10611457405758386,
+   "NDCG@1": 0.037102997922232116,
+   "NDCG@3": 0.05179015221186919,
+   "NDCG@5": 0.058680012529351754,
+   "NDCG@10": 0.06727451690521347,
+   "NDCG@20": 0.06727451690521347,
+   "fuera del catálogo": 0,
+   "repetidos": 0,
+   "filas": 6738
+  },
+  "alineado, sin imágenes": {
+   "HR@1": 0.037399821905609976,
+   "HR@3": 0.06262986049272781,
+   "HR@5": 0.07999406352033245,
+   "HR@10": 0.10655981003265064,
+   "HR@20": 0.10655981003265064,
+   "NDCG@1": 0.037399821905609976,
+   "NDCG@3": 0.051841406476063716,
+   "NDCG@5": 0.058903507580382694,
+   "NDCG@10": 0.06745269244879808,
+   "NDCG@20": 0.06745269244879808,
+   "fuera del catálogo": 0,
+   "repetidos": 0,
+   "filas": 6738
+  }
+ },
+ "pareado": {
+  "alineado, sin imágenes → alineado": {
+   "listas idénticas": 1736,
+   "mismo conjunto de 10": 3550,
+   "mismo top-1": 6194,
+   "filas": 6738,
+   "@5": {
+    "HR alineado, sin imágenes": 0.07999406352033245,
+    "HR alineado": 0.07954882754526565,
+    "filas que gana": 9,
+    "filas que pierde": 12,
+    "McNemar exacto p": 0.6636238098144531,
+    "dif. NDCG": -0.00022349505103091974,
+    "dif. NDCG IC95 bootstrap": [
+     -0.0009117536678120775,
+     0.00047768510969647287
+    ]
+   },
+   "@10": {
+    "HR alineado, sin imágenes": 0.10655981003265064,
+    "HR alineado": 0.10611457405758386,
+    "filas que gana": 10,
+    "filas que pierde": 13,
+    "McNemar exacto p": 0.6776394844055176,
+    "dif. NDCG": -0.00017817554358460862,
+    "dif. NDCG IC95 bootstrap": [
+     -0.0008255811462335638,
+     0.00043068885754395445
+    ]
+   }
+  },
+  "only SFT (texto) → alineado": {
+   "listas idénticas": 0,
+   "mismo conjunto de 10": 37,
+   "mismo top-1": 3319,
+   "filas": 6738,
+   "@5": {
+    "HR only SFT (texto)": 0.07598693974473138,
+    "HR alineado": 0.07954882754526565,
+    "filas que gana": 89,
+    "filas que pierde": 65,
+    "McNemar exacto p": 0.06347521517753665,
+    "dif. NDCG": 0.0025584581620507235,
+    "dif. NDCG IC95 bootstrap": [
+     0.00022375912478366636,
+     0.005010814745989691
+    ]
+   },
+   "@10": {
+    "HR only SFT (texto)": 0.10670822202433956,
+    "HR alineado": 0.10611457405758386,
+    "filas que gana": 99,
+    "filas que pierde": 103,
+    "McNemar exacto p": 0.8328908240447678,
+    "dif. NDCG": 0.001229002817352147,
+    "dif. NDCG IC95 bootstrap": [
+     -0.0011149980377727995,
+     0.0036135595428973266
+    ]
+   }
+  },
+  "SFT + SigLIP (sin alinear) → alineado": {
+   "listas idénticas": 0,
+   "mismo conjunto de 10": 18,
+   "mismo top-1": 3332,
+   "filas": 6738,
+   "@5": {
+    "HR SFT + SigLIP (sin alinear)": 0.07969723953695458,
+    "HR alineado": 0.07954882754526565,
+    "filas que gana": 74,
+    "filas que pierde": 75,
+    "McNemar exacto p": 1.0,
+    "dif. NDCG": 0.000268200091284093,
+    "dif. NDCG IC95 bootstrap": [
+     -0.0018861038711148225,
+     0.0025801437809310737
+    ]
+   },
+   "@10": {
+    "HR SFT + SigLIP (sin alinear)": 0.10745028198278421,
+    "HR alineado": 0.10611457405758386,
+    "filas que gana": 91,
+    "filas que pierde": 100,
+    "McNemar exacto p": 0.5627984857910947,
+    "dif. NDCG": -0.00012471337813363946,
+    "dif. NDCG IC95 bootstrap": [
+     -0.0022366473026642036,
+     0.0021724698206078757
+    ]
+   }
+  },
+  "only SFT (texto) → alineado, sin imágenes": {
+   "listas idénticas": 0,
+   "mismo conjunto de 10": 40,
+   "mismo top-1": 3327,
+   "filas": 6738,
+   "@5": {
+    "HR only SFT (texto)": 0.07598693974473138,
+    "HR alineado, sin imágenes": 0.07999406352033245,
+    "filas que gana": 92,
+    "filas que pierde": 65,
+    "McNemar exacto p": 0.03764523991642194,
+    "dif. NDCG": 0.002781953213081643,
+    "dif. NDCG IC95 bootstrap": [
+     0.00046830254308236595,
+     0.005314825833358309
+    ]
+   },
+   "@10": {
+    "HR only SFT (texto)": 0.10670822202433956,
+    "HR alineado, sin imágenes": 0.10655981003265064,
+    "filas que gana": 98,
+    "filas que pierde": 99,
+    "McNemar exacto p": 1.0,
+    "dif. NDCG": 0.0014071783609367558,
+    "dif. NDCG IC95 bootstrap": [
+     -0.0008430644798914785,
+     0.0038312298004320954
+    ]
+   }
+  }
+ },
+ "grupos": {
+  "objetivo con ≤5 interacciones": {
+   "filas": 2079,
+   "only SFT (texto) HR@5": 0.039442039442039445,
+   "only SFT (texto) NDCG@5": 0.02996276893820236,
+   "only SFT (texto) HR@10": 0.05868205868205868,
+   "only SFT (texto) NDCG@10": 0.036106444238511136,
+   "SFT + SigLIP (sin alinear) HR@5": 0.04425204425204425,
+   "SFT + SigLIP (sin alinear) NDCG@5": 0.03091735857934327,
+   "SFT + SigLIP (sin alinear) HR@10": 0.05916305916305916,
+   "SFT + SigLIP (sin alinear) NDCG@10": 0.0356892742089214,
+   "SFT + SigLIP (sin alinear), sin imágenes HR@5": 0.04521404521404521,
+   "SFT + SigLIP (sin alinear), sin imágenes NDCG@5": 0.031584435446699956,
+   "SFT + SigLIP (sin alinear), sin imágenes HR@10": 0.06012506012506012,
+   "SFT + SigLIP (sin alinear), sin imágenes NDCG@10": 0.0363558429065246,
+   "alineado HR@5": 0.040885040885040885,
+   "alineado NDCG@5": 0.029680731708913322,
+   "alineado HR@10": 0.05627705627705628,
+   "alineado NDCG@10": 0.03473353639393661,
+   "alineado, sin imágenes HR@5": 0.04184704184704185,
+   "alineado, sin imágenes NDCG@5": 0.030200774782146982,
+   "alineado, sin imágenes HR@10": 0.0582010582010582,
+   "alineado, sin imágenes NDCG@10": 0.03553500776190562
+  },
+  "objetivo con >5": {
+   "filas": 4659,
+   "only SFT (texto) HR@5": 0.09229448379480575,
+   "only SFT (texto) NDCG@5": 0.06779447020913301,
+   "only SFT (texto) HR@10": 0.12813908564069543,
+   "only SFT (texto) NDCG@10": 0.07940531795495703,
+   "SFT + SigLIP (sin alinear) HR@5": 0.09551405881090362,
+   "SFT + SigLIP (sin alinear) NDCG@5": 0.07068074774012541,
+   "SFT + SigLIP (sin alinear) HR@10": 0.12899763897832153,
+   "SFT + SigLIP (sin alinear) NDCG@10": 0.08154926219550228,
+   "SFT + SigLIP (sin alinear), sin imágenes HR@5": 0.09551405881090362,
+   "SFT + SigLIP (sin alinear), sin imágenes NDCG@5": 0.07084427199579034,
+   "SFT + SigLIP (sin alinear), sin imágenes HR@10": 0.12899763897832153,
+   "SFT + SigLIP (sin alinear), sin imágenes NDCG@10": 0.0816262363936803,
+   "alineado HR@5": 0.09680188881734278,
+   "alineado NDCG@5": 0.07162045142733213,
+   "alineado HR@10": 0.12835372397510195,
+   "alineado NDCG@10": 0.08179537942569952,
+   "alineado, sin imágenes HR@5": 0.0970165271517493,
+   "alineado, sin imágenes NDCG@5": 0.07171161693593775,
+   "alineado, sin imágenes HR@10": 0.12813908564069543,
+   "alineado, sin imágenes NDCG@10": 0.08169541974307781
+  },
+  "historial completo con imagen": {
+   "filas": 5067,
+   "only SFT (texto) HR@5": 0.082099861851194,
+   "only SFT (texto) NDCG@5": 0.061687265355707836,
+   "only SFT (texto) HR@10": 0.11505821985395698,
+   "only SFT (texto) NDCG@10": 0.0723274752146015,
+   "SFT + SigLIP (sin alinear) HR@5": 0.08545490428261299,
+   "SFT + SigLIP (sin alinear) NDCG@5": 0.0635153625788238,
+   "SFT + SigLIP (sin alinear) HR@10": 0.11387408723110322,
+   "SFT + SigLIP (sin alinear) NDCG@10": 0.07273201233345752,
+   "SFT + SigLIP (sin alinear), sin imágenes HR@5": 0.08644168146832445,
+   "SFT + SigLIP (sin alinear), sin imágenes NDCG@5": 0.06424141003914642,
+   "SFT + SigLIP (sin alinear), sin imágenes HR@10": 0.1142687981053878,
+   "SFT + SigLIP (sin alinear), sin imágenes NDCG@10": 0.07318149608416591,
+   "alineado HR@5": 0.08624432603118216,
+   "alineado NDCG@5": 0.06402938074424586,
+   "alineado HR@10": 0.11268995460824946,
+   "alineado NDCG@10": 0.07255543231934726,
+   "alineado, sin imágenes HR@5": 0.08604697059403986,
+   "alineado, sin imágenes NDCG@5": 0.06402714442926372,
+   "alineado, sin imágenes HR@10": 0.11249259917110717,
+   "alineado, sin imágenes NDCG@10": 0.07253553251952574
+  },
+  "historial con algún ítem sin imagen": {
+   "filas": 1671,
+   "only SFT (texto) HR@5": 0.05745062836624776,
+   "only SFT (texto) NDCG@5": 0.03924456000568631,
+   "only SFT (texto) HR@10": 0.08138839018551765,
+   "only SFT (texto) NDCG@10": 0.04699662298720743,
+   "SFT + SigLIP (sin alinear) HR@5": 0.06223818073010173,
+   "SFT + SigLIP (sin alinear) NDCG@5": 0.04293623579940085,
+   "SFT + SigLIP (sin alinear) HR@10": 0.08797127468581688,
+   "SFT + SigLIP (sin alinear) NDCG@10": 0.05122855006317379,
+   "SFT + SigLIP (sin alinear), sin imágenes HR@5": 0.06044284859365649,
+   "SFT + SigLIP (sin alinear), sin imágenes NDCG@5": 0.04202051457433965,
+   "SFT + SigLIP (sin alinear), sin imágenes HR@10": 0.08797127468581688,
+   "SFT + SigLIP (sin alinear), sin imágenes NDCG@10": 0.05090951053402304,
+   "alineado HR@5": 0.059245960502693,
+   "alineado NDCG@5": 0.04245903781668306,
+   "alineado HR@10": 0.08617594254937164,
+   "alineado NDCG@10": 0.05126111271406085,
+   "alineado, sin imágenes HR@5": 0.061639736684619986,
+   "alineado, sin imágenes NDCG@5": 0.043367021695714124,
+   "alineado, sin imágenes HR@10": 0.08856971873129862,
+   "alineado, sin imágenes NDCG@10": 0.05203991528639403
+  }
+ },
+ "C3 test": {
+  "filas que gana / pierde": [
+   10,
+   13
+  ],
+  "McNemar p": 0.6776394844055176,
+  "dif. NDCG@10 IC95": [
+   -0.0008255811462335638,
+   0.00043068885754395445
+  ],
+  "C3 test": false
+ },
+ "C2 después del SFT": {
+  "diagnóstico": {
+   "capas nuevas": {
+    "proyector.weight": {
+     "std": 0.04243609309196472,
+     "curtosis": 3.130283832550049,
+     "máx |x|": 0.23828125,
+     "valor singular máx.": 23.835041046142578,
+     "valor singular mín.": 0.12628008425235748,
+     "borde MP sup. (aleatoria)": 3.103477157275764,
+     "borde MP inf. (aleatoria)": 0.2228196348061454,
+     "valores singulares sobre el borde": 59
+    },
+    "proyector.bias": {
+     "std": 0.03263081982731819,
+     "curtosis": 3.1352813243865967,
+     "máx |x|": 0.11474609375
+    },
+    "sin_imagen.weight": {
+     "std": 0.020308930426836014,
+     "curtosis": 3.0462303161621094,
+     "máx |x|": 0.06982421875
+    },
+    "attention.query.weight": {
+     "std": 0.02001694217324257,
+     "curtosis": 2.996399402618408,
+     "máx |x|": 0.10009765625,
+     "valor singular máx.": 1.5650392770767212,
+     "valor singular mín.": 0.0008640055893920362,
+     "borde MP sup. (aleatoria)": 1.569001425127734,
+     "borde MP inf. (aleatoria)": 0.0,
+     "valores singulares sobre el borde": 0
+    },
+    "attention.query.bias": {
+     "std": 0.00129955995362252,
+     "curtosis": 2.7310073375701904,
+     "máx |x|": 0.006072998046875
+    },
+    "attention.key.weight": {
+     "std": 0.02000783570110798,
+     "curtosis": 3.000661849975586,
+     "máx |x|": 0.103515625,
+     "valor singular máx.": 1.5573217868804932,
+     "valor singular mín.": 0.00023425332619808614,
+     "borde MP sup. (aleatoria)": 1.568287626404962,
+     "borde MP inf. (aleatoria)": 0.0,
+     "valores singulares sobre el borde": 0
+    },
+    "attention.value.weight": {
+     "std": 0.02000967226922512,
+     "curtosis": 3.000821113586426,
+     "máx |x|": 0.10986328125,
+     "valor singular máx.": 1.5653834342956543,
+     "valor singular mín.": 0.0008741644560359418,
+     "borde MP sup. (aleatoria)": 1.5684315833574376,
+     "borde MP inf. (aleatoria)": 0.0,
+     "valores singulares sobre el borde": 0
+    },
+    "attention.value.bias": {
+     "std": 0.0016426972579210997,
+     "curtosis": 4.353765487670898,
+     "máx |x|": 0.00897216796875
+    }
+   },
+   "vectores": {
+    "norma media de los embeddings de token de texto": 1.0323076248168945,
+    "norma media de proyector(imagen)": 10.858945846557617,
+    "norma de la media de proyector(imagen)": 10.562967300415039,
+    "norma de sin_imagen": 0.7956854104995728,
+    "coseno medio entre imágenes proyectadas": 0.945380687713623,
+    "coseno medio entre features SigLIP": 0.46923333406448364
+   }
+  },
+  "C2": true
+ }
+}
