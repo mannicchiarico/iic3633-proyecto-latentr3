@@ -1,0 +1,21 @@
+{
+ "modelo": "Random",
+ "categoria": "Video_Games",
+ "definición": "50 ids sin reemplazo por fila, semilla 42 → 10 títulos sin repetir; no es la misma secuencia aleatoria que modelos_exploracion:27",
+ "fecha": "2026-11-30 08:22:37",
+ "métricas por título (calc.py)": {
+  "HR@1": 0.00031925082473129723,
+  "HR@3": 0.0006385016494625945,
+  "HR@5": 0.0010641694157709908,
+  "HR@10": 0.002660423539427477,
+  "HR@20": 0.002660423539427477,
+  "NDCG@1": 0.00031925082473129723,
+  "NDCG@3": 0.0004928093810334637,
+  "NDCG@5": 0.0006668073304445383,
+  "NDCG@10": 0.0011748835221225488,
+  "NDCG@20": 0.0011748835221225488,
+  "fuera del catálogo": 0,
+  "repetidos": 0,
+  "filas": 9397
+ }
+}

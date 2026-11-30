@@ -1,0 +1,21 @@
+{
+ "modelo": "Random",
+ "categoria": "Toys_and_Games",
+ "definición": "50 ids sin reemplazo por fila, semilla 42 → 10 títulos sin repetir; no es la misma secuencia aleatoria que modelos_exploracion:27",
+ "fecha": "2026-11-30 08:22:36",
+ "métricas por título (calc.py)": {
+  "HR@1": 0.00014841199168892847,
+  "HR@3": 0.00014841199168892847,
+  "HR@5": 0.0005936479667557139,
+  "HR@10": 0.00192935589195607,
+  "HR@20": 0.00192935589195607,
+  "NDCG@1": 0.00014841199168892847,
+  "NDCG@3": 0.00014841199168892847,
+  "NDCG@5": 0.00033366071881586935,
+  "NDCG@10": 0.0007622287274564145,
+  "NDCG@20": 0.0007622287274564145,
+  "fuera del catálogo": 0,
+  "repetidos": 0,
+  "filas": 6738
+ }
+}

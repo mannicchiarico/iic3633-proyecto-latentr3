@@ -1,0 +1,21 @@
+{
+ "modelo": "MostPop",
+ "categoria": "Musical_Instruments",
+ "definición": "frecuencia del objetivo en las filas de train (modelos_exploracion:29), top-50 ids → 10 títulos sin repetir",
+ "fecha": "2026-11-30 08:22:35",
+ "métricas por título (calc.py)": {
+  "HR@1": 0.011187297004691447,
+  "HR@3": 0.03356189101407434,
+  "HR@5": 0.04102008901720197,
+  "HR@10": 0.06592084686635391,
+  "HR@20": 0.06592084686635391,
+  "NDCG@1": 0.011187297004691447,
+  "NDCG@3": 0.0238393440493378,
+  "NDCG@5": 0.026772014301483963,
+  "NDCG@10": 0.034815946813456136,
+  "NDCG@20": 0.034815946813456136,
+  "fuera del catálogo": 0,
+  "repetidos": 0,
+  "filas": 8313
+ }
+}

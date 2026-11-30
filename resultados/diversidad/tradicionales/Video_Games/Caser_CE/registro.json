@@ -1,0 +1,88 @@
+{
+ "configuración": {
+  "modelo": "Caser",
+  "variante": "CE catálogo",
+  "categoria": "Video_Games",
+  "lr": 0.01,
+  "wd": 0.0001,
+  "epoca": 13
+ },
+ "referencia (informe_resultados_tradicionales.md)": {
+  "HR@5": 0.0566,
+  "HR@10": 0.0827,
+  "NDCG@5": 0.0393,
+  "NDCG@10": 0.0477
+ },
+ "referencia NDCG@10 valid": 0.0685,
+ "resultado del reentrenamiento": {
+  "variante": "CE catálogo",
+  "categoria": "Video_Games",
+  "lr": 0.01,
+  "weight_decay": 0.0001,
+  "época": 13,
+  "épocas corridas": 13,
+  "segundos": 26.338502645492554,
+  "MiB de GPU": 168.5791015625,
+  "NDCG@10 valid": 0.06848750377979901,
+  "HR@5 id": 0.05661381291901671,
+  "NDCG@5 id": 0.0393065688921897,
+  "HR@10 id": 0.08268596360540598,
+  "NDCG@10 id": 0.047660277034750786,
+  "HR@5 título": 0.05661381291901671,
+  "NDCG@5 título": 0.0393065688921897,
+  "HR@10 título": 0.08268596360540598,
+  "NDCG@10 título": 0.047660277034750786,
+  "HR@10 título conocidos": 0.05642151481888035,
+  "NDCG@10 título conocidos": 0.031849034769849835,
+  "HR@10 título nuevos": 0.107393638992152,
+  "NDCG@10 título nuevos": 0.0625343390993158,
+  "segundos (reentrenamiento)": 28.674843072891235,
+  "dispositivo": "cuda",
+  "hilos de CPU": 1
+ },
+ "reproducción": "coincide",
+ "Δ título (reentrenada − informe)": {
+  "HR@5": 1.3812919016711889e-05,
+  "HR@10": -1.4036394594019175e-05,
+  "NDCG@5": 6.568892189695585e-06,
+  "NDCG@10": -3.972296524921287e-05
+ },
+ "SE binomial de HR@10": 0.0028412787163647384,
+ "filas con objetivo de título truncado por calc.py": 0,
+ "filas con título del id distinto del CSV sin tabulador (debería ser 0)": 0,
+ "entorno": {
+  "plataforma": "local",
+  "sistema": "Linux-7.3.5-ogc3.1.fc45.x86_64-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "torch": "2.14.1+rocm7.14",
+  "cuda": null,
+  "hip": "7.14.60850",
+  "transformers": "4.51.3",
+  "trl": "0.16.1",
+  "accelerate": "1.6.0",
+  "gpu": "AMD Radeon RX 9070 XT",
+  "memoria_total_gib": 15.92,
+  "capacidad": [
+   12,
+   0
+  ],
+  "bf16_nativo": true,
+  "driver": null
+ },
+ "fecha": "2026-11-30 08:35:01",
+ "métricas por título (calc.py)": {
+  "HR@1": 0.022241140789613707,
+  "HR@3": 0.04128977333191444,
+  "HR@5": 0.05661381291901671,
+  "HR@10": 0.08268596360540598,
+  "HR@20": 0.08268596360540598,
+  "NDCG@1": 0.022241140789613707,
+  "NDCG@3": 0.03304730630292371,
+  "NDCG@5": 0.03930656889218981,
+  "NDCG@10": 0.047660277034750724,
+  "NDCG@20": 0.047660277034750724,
+  "fuera del catálogo": 0,
+  "repetidos": 0,
+  "filas": 9397
+ }
+}
