@@ -1,0 +1,8 @@
+{
+ "filas": 6157,
+ "segundos": 1485.3980464935303,
+ "batch_size": 12,
+ "length_penalty": 1.0,
+ "modelo": "/run/host/var/home/maurice/Documents/University/2026-2/Sistemas Recomendadores/Proyecto/iic3633-proyecto-latentr3/checkpoints/latentr3/CDs_and_Vinyl/rl_1e-5/modelo",
+ "memoria_max_gb": 11.182665348052979
+}

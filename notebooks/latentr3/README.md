@@ -2,7 +2,7 @@
 
 LatentR3 completo: Qwen2.5-1.5B con **LatentRATT**, una capa de atención que produce un token latente de razonamiento a partir de los estados ocultos del prompt. Se entrena en dos etapas, un SFT de todo el modelo y un RL (LR-GRPO) que solo ajusta LatentRATT, y se evalúa con decodificación restringida al catálogo, como BIGRec. Se evalúan tres variantes por dataset: "only SFT" (Tabla 2 del paper), LatentR3 (BIGRec + LatentR3, Tabla 1) y D3 + LatentR3 (Tabla 1). Cada dataset tiene su propio modelo, entrenado desde Qwen2.5-1.5B base.
 
-**Estado:** corrido completo en Toys (SFT, RL con lr 1e-5 y las tres evaluaciones; 2026-11-25). En CDs están el SFT y su evaluación ("only SFT", 2026-11-27); el RL de CDs no se ha corrido. En Toys, el RL no cambia las métricas respecto del SFT (ver "Resultados"). Los JSON están en [`../../resultados/latentr3/`](../../resultados/latentr3/), junto con la prueba de tiempo previa (ver "Costos medidos").
+**Estado:** corrido completo en Toys (SFT, RL con lr 1e-5 y las tres evaluaciones; 2026-11-25). También corrido completo en CDs: el SFT y su evaluación ("only SFT", 2026-11-27) y el RL con sus dos evaluaciones (2026-11-30). En ninguno de los dos datasets el RL cambia las métricas respecto del SFT (ver "Resultados"). Los JSON están en [`../../resultados/latentr3/`](../../resultados/latentr3/), junto con la prueba de tiempo previa (ver "Costos medidos").
 
 ## Fuente y versión
 
@@ -131,7 +131,7 @@ Celdas 7 a 10 del notebook; corren en CPU, con modelos diminutos (2 capas, dimen
 - **Directorio de trabajo:** `notebooks/latentr3/`. Los datos se leen desde `../../repo_latentr3/data`.
 - **Fuentes externas:** `repo_latentr3/` clonado en el commit `c558b44` (ver "Fuente y versión"). Opcional, para V3: `DecodingMatters/` en la raíz, como para BIGRec.
 - **Variable que hay que editar:** `DATASETS = ['toys_data']` (celda 3) define qué se entrena y evalúa; agregar uno no toca los demás.
-- **Orden de las celdas:** 2-4 entorno y configuración; 6 datos; 8-10 verificaciones V1–V9 (solo CPU); 12-16 prueba rápida (opcional, ver abajo); 18 y 20 SFT y su evaluación; 22 y 24 RL y su evaluación (LatentR3 y D3 + LatentR3); 26 métricas; 28 comparación con el paper. 38–41: LatentR3 en CDs (verificaciones, SFT y su evaluación), en celdas aparte para no volver a correr las de Toys; se lanzan reiniciando el kernel y corriendo 2–4; las celdas 40 (SFT) y 41 (evaluación) no dependen de la 39 (verificaciones).
+- **Orden de las celdas:** 2-4 entorno y configuración; 6 datos; 8-10 verificaciones V1–V9 (solo CPU); 12-16 prueba rápida (opcional, ver abajo); 18 y 20 SFT y su evaluación; 22 y 24 RL y su evaluación (LatentR3 y D3 + LatentR3); 26 métricas; 28 comparación con el paper. 38–41: LatentR3 en CDs (verificaciones, SFT y su evaluación), en celdas aparte para no volver a correr las de Toys; se lanzan reiniciando el kernel y corriendo 2–4; las celdas 40 (SFT) y 41 (evaluación) no dependen de la 39 (verificaciones). 43–45: RL de CDs, sus dos evaluaciones y la copia a `resultados/` con la comparación pareada (la 45 solo usa CPU); también basta con correr 2–4 antes.
 - **Prueba rápida (celdas 12-16):** en Toys, con 1024 filas de `train` (8 pasos por época), 256 de `valid`, 100 de `test` y 64 prompts para el RL (2 pasos). Comprueba el pipeline completo (0 títulos fuera del catálogo, métricas iguales a las de `calc.py`, solo cambia LatentRATT en el RL), vuelve a medir tiempos y escribe en `checkpoints/latentr3/_prueba/`, que se borra al final (`BORRAR_PRUEBA`). Duración estimada de 12 a 16 minutos de GPU (estimada, sin medición).
 - **Archivos que escribe** en `checkpoints/latentr3/<categoría>/` (ignorado por git):
   - `sft/trainer/`: checkpoints por época, máximo 2; se borran al terminar. `sft/modelo/`: mejor época. `sft/entrenamiento.json` y `sft/predicciones/test/`.
@@ -166,10 +166,13 @@ Todos los tiempos son de la GPU RX 9070 XT (16 GB) en Toys, con la LatentRATT re
 | Evaluación de D3 + LatentR3 en Toys (lotes de 12) | RX 9070 XT | 9,01 GB | no medido | 2325 s (0,345 s por fila) | medido (celda 27) | `.../rl_1e-5/predicciones/test_d3/registro.json` |
 | SFT completo en CDs (3 épocas, 1152 pasos) | RX 9070 XT | 9,74 GB (máximo asignado; 13,01 GB reservados) | no medido | 5,76 h (20718 s); 17,76 s por paso (mediana); `valid` 0,017 s por fila | medido (celda 40) | `resultados/latentr3/CDs_and_Vinyl/sft/entrenamiento.json` |
 | Evaluación del SFT en CDs (lotes de 12, 6157 filas) | RX 9070 XT | 8,09 GB | no medido | 1500 s (0,244 s por fila) | medido (celda 41) | `resultados/latentr3/CDs_and_Vinyl/sft/predicciones/test/registro.json` |
+| RL completo en CDs (1 época, 1539 pasos) | RX 9070 XT | 8,82 GB (máximo asignado; 15,22 GB reservados) | no medido | 3,25 h los últimos 1339 pasos (se retomó desde el paso 200; la primera sesión no registró su tiempo); 8,11 s por paso (mediana); ~3,95 h de reloj en total, contadas desde la hora de inicio y la de término | medido (celda 43), salvo el total | `resultados/latentr3/CDs_and_Vinyl/rl_1e-5/entrenamiento.json` |
+| Evaluación de LatentR3 en CDs (lotes de 12) | RX 9070 XT | 11,18 GB | no medido | 1485 s (0,241 s por fila) | medido (celda 44) | `.../CDs_and_Vinyl/rl_1e-5/predicciones/test/registro.json` |
+| Evaluación de D3 + LatentR3 en CDs (lotes de 12) | RX 9070 XT | 8,17 GB | no medido | 1414 s (0,230 s por fila) | medido (celda 44) | `.../CDs_and_Vinyl/rl_1e-5/predicciones/test_d3/registro.json` |
 
 Notas:
 - En Toys, la corrida real tardó más que la estimación: SFT 18,77 s por paso frente a 15,1 s y RL 14,43 s frente a 9,62 s. Toys tomó 15,3 h en total frente a las 12,2 h estimadas (sin contar las corridas divergentes del RL con 5e-4 y 1e-4, de unos 400 pasos cada una). La tabla de horas estimadas no se recalculó.
-- En CDs, el SFT tardó 5,76 h frente a las 4,1 h estimadas.
+- En CDs, el SFT tardó 5,76 h frente a las 4,1 h estimadas. El RL, en cambio, fue más rápido de lo estimado a partir de Toys (8,11 s por paso frente a 14,43 s; no se sabe por qué). CDs tomó ~11,3 h en total frente a 9,4 h estimadas.
 - La generación de `gen.json` se midió con el LLM de BIGRec en Toys más una LatentRATT nueva, porque el modelo base sin ajustar genera títulos largos y sería más lento (medición fuera del notebook, sin output guardado).
 - Las memorias del RL distinguen asignada y máxima: 7,82 GB (`rl.json`, `pico_gb`) frente a 8,58 GB (`_tiempo_rl`, `memoria_max_gb`); los 8,8 GB de la fila de 50 pasos no tienen archivo.
 - Memoria del SFT: los pesos (2,9 GB), los gradientes (2,9 GB) y los estados de AdamW (5,8 GB) ocupan 11,6 GB fijos, y el backward suma ~2,8 GB transitorios (copias fp32 de los logits y gradientes densos del tamaño de la matriz de embeddings). El pico es casi igual con micro-batch 2 (14,43 GB) y 1 (14,61 GB). Medición fuera del notebook, sin output guardado; el `sft1.json` y el `sft2.json` registran 11,70 GB sin los estados de Adam.
@@ -200,7 +203,7 @@ Las tablas del SFT y de la evaluación no tienen un JSON equivalente; el `estima
 
 ## Resultados
 
-Criterio por título. Toys: 6738 filas de `test`, 0 títulos fuera del catálogo y 0 repetidos en las tres variantes; las métricas se calculan en la celda 32 y se verifican con `gao` de `calc.py`, y la comparación está en la celda 34. CDs: 6157 filas de `test`, 0 fuera del catálogo y 0 repetidos; métricas y verificación con `calc.py` en la celda 41.
+Criterio por título. Toys: 6738 filas de `test`, 0 títulos fuera del catálogo y 0 repetidos en las tres variantes; las métricas se calculan en la celda 32 y se verifican con `gao` de `calc.py`, y la comparación está en la celda 34. CDs: 6157 filas de `test`, 0 fuera del catálogo y 0 repetidos; métricas y verificación con `calc.py` en las celdas 41 (only SFT) y 44 (RL), y comparación en la celda 45.
 
 | Dataset | Variante | HR@5 | HR@10 | NDCG@5 | NDCG@10 |
 |---|---|---|---|---|---|
@@ -211,7 +214,8 @@ Criterio por título. Toys: 6738 filas de `test`, 0 títulos fuera del catálogo
 | Toys | Nuestro BIGRec (referencia) | 0.0770 | 0.1060 | 0.0563 | 0.0657 |
 | Toys | Nuestro D3 (referencia) | 0.0873 | 0.1153 | 0.0649 | 0.0740 |
 | CDs | only SFT | 0.0791 | 0.0966 | 0.0642 | 0.0698 |
-| CDs | LatentR3 (RL) y D3 + LatentR3 | no corrido | no corrido | no corrido | no corrido |
+| CDs | LatentR3 (RL, lr 1e-5) | 0.0791 | 0.0975 | 0.0643 | 0.0702 |
+| CDs | D3 + LatentR3 | 0.1163 | 0.1337 | 0.0928 | 0.0985 |
 | CDs | Nuestro BIGRec (referencia; evaluado en una T4 de Colab, fp16) | 0.0822 | 0.1025 | 0.0664 | 0.0730 |
 | CDs | Nuestro D3 (referencia; ídem) | 0.1109 | 0.1299 | 0.0904 | 0.0966 |
 
@@ -225,6 +229,21 @@ SFT: loss de `valid` por época, Toys 0,7311 / 0,5729 / 0,6205 (celda 18) y CDs 
 - Con una sola semilla no se puede decir si la diferencia con el paper es significativa.
 - **Queda bajo nuestro BIGRec de CDs** (0.0822 / 0.1025 / 0.0664 / 0.0730), al revés que en el paper, donde only SFT supera a BIGRec (HR@10 0.1005 frente a 0.0929). Pareado (`analisis_pareado.py` → [`../../resultados/latentr3/CDs_and_Vinyl/analisis_pareado.json`](../../resultados/latentr3/CDs_and_Vinyl/analisis_pareado.json)): en HR@10 only SFT gana 86 filas y pierde 122 (McNemar p = 0,015); diferencia de NDCG@10 −0,0032 (IC95 −0,0059; −0,0005); en HR@5, 70 / 89 (p = 0,15). Parte puede venir de la plataforma: nuestro BIGRec de CDs se evaluó en una T4 en fp16 con lotes de 24, y el only SFT en local en bf16 con lotes de 12. En Toys, la T4 movió HR@10 solo −0,00045.
 - En CDs, 87 objetivos de test tienen como título un fragmento de HTML que el filtro de los autores no quita, y todos los modelos aciertan ~80 % de ellos; suman ~0,010 de HR@10. Sin esas filas, only SFT da 0.0685 / 0.0863 / 0.0535 / 0.0592 (detalle en `../bigrec/README.md`).
+
+**CDs, RL** (2026-11-30). Comparación pareada en la celda 45, que escribe [`../../resultados/latentr3/CDs_and_Vinyl/analisis_pareado.json`](../../resultados/latentr3/CDs_and_Vinyl/analisis_pareado.json); el pareado anterior, sin el RL, quedó en `analisis_pareado_sin_rl.json`. Mismo método que en Toys, sobre las mismas 6157 filas:
+
+| Comparación | HR@5: filas que gana / pierde (p) | HR@10: gana / pierde (p) | Diferencia de NDCG@10 (IC95) |
+|---|---|---|---|
+| only SFT → LatentR3 | 3 / 3 (1,0) | 8 / 3 (0,23) | +0,00038 (−0,00006; +0,00083) |
+| Nuestro BIGRec → LatentR3 | 69 / 88 (0,15) | 90 / 121 (0,039) | −0,00280 (−0,00548; −0,00012) |
+| Nuestro D3 → D3 + LatentR3 | 120 / 87 (0,026) | 134 / 111 (0,16) | +0,00186 (−0,00132; +0,00498) |
+| LatentR3 → D3 + LatentR3 | 259 / 30 (1e-46) | 253 / 30 (4e-45) | +0,02827 (+0,02444; +0,03195) |
+
+- **El RL tampoco cambia las métricas en CDs**, que es donde el paper reporta su mayor ganancia (HR@10 de 0.1005 con only SFT a 0.1160 con BIGRec + LatentR3, +15 %). Aquí sube HR@10 en +0,0008 (+0,8 %): el RL cambia 11 de 6157 filas, y la diferencia no es significativa. Igual que en Toys, reordena las listas (2368 idénticas, 5822 con el mismo top-1) sin cambiar casi los aciertos.
+- BIGRec + LatentR3 queda un 15–16 % bajo la Tabla 1 (0.0934 / 0.1160 / 0.0754 / 0.0826) y sigue bajo nuestro BIGRec de CDs (HR@10 p = 0,039), con la misma reserva de plataforma que el only SFT.
+- **D3 + LatentR3 iguala al paper** (0.1137 / 0.1327 / 0.0915 / 0.0977; nuestro valor queda entre +0,7 % y +2,3 % arriba). Queda sobre nuestro D3 en las 4 métricas, pero solo HR@5 tiene p < 0,05 (una prueba suelta, sin corregir por comparaciones múltiples) y el IC95 de NDCG incluye 0. Como en Toys, la ganancia sobre LatentR3 viene de `length_penalty` 0.
+- La recompensa de entrenamiento mejora más que en Toys (de −2,304 a −2,117 de media en tramos de 200 pasos, siempre finita, `grad_norm` estable en ~0,006), y LatentRATT se mueve algo más: 0,25–1,0 % en las matrices y 8–34 % en los sesgos (`value.bias`). Tampoco se traduce en aciertos del top-10.
+- La primera sesión del RL se cortó después del paso 200 (no quedó registrada la causa); la celda se volvió a correr y retomó desde ese checkpoint.
 
 **Comparación pareada** (fila a fila sobre las mismas 6738 filas; `analisis_pareado.py`, que escribe [`../../resultados/latentr3/Toys_and_Games/analisis_pareado.json`](../../resultados/latentr3/Toys_and_Games/analisis_pareado.json); McNemar exacto y bootstrap de 2000 muestras, semilla 0):
 
@@ -368,6 +387,9 @@ Las celdas se numeran desde 0 (posición en el JSON del notebook).
 | Comparación con el paper y con nuestro BIGRec y D3 | calculada en el notebook | se recalcula desde las predicciones versionadas | 34 |
 | CDs: log del SFT | `checkpoints/latentr3/CDs_and_Vinyl/sft/entrenamiento.json` | [`resultados/latentr3/CDs_and_Vinyl/sft/entrenamiento.json`](../../resultados/latentr3/CDs_and_Vinyl/sft/entrenamiento.json) | 40 |
 | CDs: predicciones del SFT y sus métricas (verificadas con `calc.py`) | `checkpoints/latentr3/CDs_and_Vinyl/sft/predicciones/test/` | [`resultados/latentr3/CDs_and_Vinyl/sft/predicciones/test/`](../../resultados/latentr3/CDs_and_Vinyl/sft/predicciones/test/) | 41 |
+| CDs: log del RL | `checkpoints/latentr3/CDs_and_Vinyl/rl_1e-5/entrenamiento.json` | [`resultados/latentr3/CDs_and_Vinyl/rl_1e-5/entrenamiento.json`](../../resultados/latentr3/CDs_and_Vinyl/rl_1e-5/entrenamiento.json) | 43 (copia: 45) |
+| CDs: predicciones de LatentR3 y de D3 + LatentR3 (verificadas con `calc.py`) | `.../CDs_and_Vinyl/rl_1e-5/predicciones/test/` y `test_d3/` | [`resultados/latentr3/CDs_and_Vinyl/rl_1e-5/predicciones/`](../../resultados/latentr3/CDs_and_Vinyl/rl_1e-5/predicciones/) | 44 (copia: 45) |
+| CDs: comparación pareada, recompensa por tramos y cambio de pesos SFT → RL | `analisis_pareado.py`, llamado desde la celda | [`resultados/latentr3/CDs_and_Vinyl/analisis_pareado.json`](../../resultados/latentr3/CDs_and_Vinyl/analisis_pareado.json) (el anterior, sin RL: `analisis_pareado_sin_rl.json`) | 45 |
 | Log del RL con 5e-5 (todos los checkpoints) y su evaluación | `.../rl_5e-5/trainer/checkpoint-*/trainer_state.json`, `.../rl_5e-5/entrenamiento.json` y `predicciones/` | pendiente (al terminar) | 24, 25, 29, 30 |
 | Diagnóstico del RL (ruido, token latente, checkpoints de 5e-5) | — | [`.../diagnostico_ruido.json`](../../resultados/latentr3/Toys_and_Games/diagnostico_ruido.json) (lo escribe la celda) | 37 |
 | Comparación pareada (McNemar, bootstrap), recompensa por tramos y cambio de pesos SFT → RL | `analisis_pareado.py` (fuera del notebook) | [`.../analisis_pareado.json`](../../resultados/latentr3/Toys_and_Games/analisis_pareado.json) | no hay celda |
