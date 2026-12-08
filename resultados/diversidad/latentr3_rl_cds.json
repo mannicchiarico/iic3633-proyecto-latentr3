@@ -1,0 +1,48 @@
+{
+ "umbral cola larga": 5,
+ "ks": [
+  5,
+  10
+ ],
+ "dataset": "CDs_and_Vinyl",
+ "modelos": {
+  "BIGRec + LatentR3 (RL)": {
+   "filas": 6157,
+   "títulos distintos@5": 1809,
+   "cobertura@5": 0.3364329551794681,
+   "Gini@5": 0.9423567780634612,
+   "entropía@5": 0.6176215302148022,
+   "popularidad media@5": 32.09602078934546,
+   "cola larga@5": 0.09582588923176871,
+   "títulos distintos@10": 2602,
+   "cobertura@10": 0.48391296261856054,
+   "Gini@10": 0.9225470560806621,
+   "entropía@10": 0.6569590515583417,
+   "popularidad media@10": 29.040458015267173,
+   "cola larga@10": 0.13370147799252885,
+   "top-1 distintos": 740,
+   "top-1 más repetido": "20th Century Masters: The Millennium Collection - The Best Of The Mamas & The Papas",
+   "top-1 más repetido, fracción de filas": 0.10086080883547183,
+   "archivo": "resultados/latentr3/CDs_and_Vinyl/rl_1e-5/predicciones/test/final_result.json"
+  },
+  "D3 + LatentR3 (RL)": {
+   "filas": 6157,
+   "títulos distintos@5": 2606,
+   "cobertura@5": 0.48465687186163287,
+   "Gini@5": 0.8773767225215805,
+   "entropía@5": 0.735752424372219,
+   "popularidad media@5": 110.46227058632451,
+   "cola larga@5": 0.05791781711872666,
+   "títulos distintos@10": 3135,
+   "cobertura@10": 0.5830388692579506,
+   "Gini@10": 0.8734190274815383,
+   "entropía@10": 0.7498072319793834,
+   "popularidad media@10": 77.21888906935196,
+   "cola larga@10": 0.07324995939580965,
+   "top-1 distintos": 1260,
+   "top-1 más repetido": "Greatest Hits",
+   "top-1 más repetido, fracción de filas": 0.13383141140165666,
+   "archivo": "resultados/latentr3/CDs_and_Vinyl/rl_1e-5/predicciones/test_d3/final_result.json"
+  }
+ }
+}
