@@ -143,6 +143,25 @@ Los notebooks de los baselines tradicionales no guardan su top-10. Para medir su
 - **Reproducción:** 13 de las 24 corridas coinciden exacto con la original, 6 quedan dentro de 1 error estándar y 5 difieren (SASRec y Caser BCE no son deterministas en GPU). Por ejemplo, SASRec CE de CDs da HR@10 0.1446 en vez de 0.1493. La diversidad y las pruebas usan la corrida reentrenada; las tablas de cada baseline no cambian.
 - **Última sección:** repite las pruebas de `significancia.ipynb` con los tradicionales.
 
+`diversidad.ipynb` se ejecutó antes de que terminara el RL de LatentR3 en CDs. `diversidad_rl_cds.ipynb` calcula, con las mismas funciones de `diversidad.py`, la diversidad de BIGRec + LatentR3 y D3 + LatentR3 en CDs, comprueba que los modelos de CDs que ya estaban en `llm.json` dan lo mismo y escribe `resultados/diversidad/latentr3_rl_cds.json` sin tocar `llm.json`. Solo CPU, ~15 s.
+
 ## Significancia
 
 `significancia.ipynb` (código en `significancia.py`) reúne las pruebas que acompañan a los resultados: corrección de Holm sobre las 55 comparaciones McNemar que se muestran, intervalos bootstrap por filas frente a las cifras del paper y una prueba pareada por aleatorización para la diversidad. Solo CPU y unos minutos. Escribe `resultados/significancia/` y `resultados/diversidad/llm_completo.json`. La versión vigente de los JSON es la que escribe la última sección de `diversidad_tradicionales.ipynb`, que incluye el RL de LatentR3 en CDs y los tradicionales.
+
+## Celdas sin output
+
+Los notebooks no se vuelven a ejecutar para no borrar los outputs que respaldan las cifras. Estas son las celdas de código que quedaron sin output y el motivo. Ninguna cifra del paper depende de ellas sin otro respaldo ejecutado.
+
+| Notebook | Celdas (sección) | Motivo | Respaldo de los resultados |
+|---|---|---|---|
+| [`multimodal/multimodal.ipynb`](multimodal/multimodal.ipynb) | Todas | Se corrió en Colab (compañero M, 2026-11-25); la copia versionada no guarda los outputs | JSON importados en [`../resultados/multimodal/`](../resultados/multimodal/) (`cobertura/`, `Toys_and_Games/sasrec_mm.json`); ver [`multimodal/README.md`](multimodal/README.md) |
+| [`../colab/evaluar_bigrec_t4.ipynb`](../colab/evaluar_bigrec_t4.ipynb) | Todas | Plantilla que se corrió en Colab (compañero E, T4); la copia versionada no guarda los outputs | Predicciones importadas en `../resultados/bigrec/<dataset>/predicciones/`; métricas calculadas en [`d3/bigrec_d3_cuatro_datasets.ipynb`](d3/bigrec_d3_cuatro_datasets.ipynb), ejecutado |
+| [`bigrec/baseline_bigrec.ipynb`](bigrec/baseline_bigrec.ipynb) | «Prueba rápida» (2 celdas) | No se corrieron en el notebook | No respaldan cifras del paper |
+| [`bigrec/baseline_bigrec.ipynb`](bigrec/baseline_bigrec.ipynb) | «BIGRec y D3 en CDs_and_Vinyl», evaluación | CDs se evaluó en Colab (fila de `evaluar_bigrec_t4.ipynb`) | Ídem |
+| [`latentr3/latentr3.ipynb`](latentr3/latentr3.ipynb) | «RL con lr 5e-5 en Toys (segunda corrida)», continuación | La corrida terminó la época (1684 pasos), pero la celda no guardó su output | [`../resultados/latentr3/Toys_and_Games/rl_5e-5/entrenamiento.json`](../resultados/latentr3/Toys_and_Games/rl_5e-5/entrenamiento.json); el colapso está en la celda de diagnóstico, ejecutada |
+| [`latentr3/latentr3.ipynb`](latentr3/latentr3.ipynb) | «Evaluación del RL con 5e-5» (2 celdas) y «Comparación con el paper» | No se evaluó una corrida que colapsó | Las métricas de Toys (only SFT, RL con 1e-5 y D3 + LatentR3) están en la sección «Métricas», ejecutada; la comparación con las cifras del paper se hace en el paper final ([`../informe/paper/`](../informe/paper/)) |
+| [`multimodal/latentr3_mm.ipynb`](multimodal/latentr3_mm.ipynb) | «RL multimodal (opcional)» | Opcional y no se corrió (`CORRER_RL = False`) | Declarado como no implementado en el paper |
+| [`datos.ipynb`](datos.ipynb) | «Dependencias», «Código de los autores» y «Descarga» | «Dependencias» crea el entorno conda de los autores (CUDA), que no se usa en este equipo; las otras dos no guardan output | La celda de preprocesamiento, que genera los datos, tiene su output |
+
+Algunas celdas sí tienen output, pero perdieron el contador de ejecución, así que el editor las muestra como no ejecutadas: cinco de [`latentr3/rl_variantes.ipynb`](latentr3/rl_variantes.ipynb), la comparación con la Tabla 1 de GRU4Rec, los pisos de SASRec y la carga para Colab de [`modelos_exploracion.ipynb`](modelos_exploracion.ipynb).

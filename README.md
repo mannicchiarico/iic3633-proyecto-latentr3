@@ -28,13 +28,22 @@ El repositorio reúne los notebooks, el código de los autores, el código adapt
 .
 ├── colab/           Notebooks y scripts para Colab gratis (evaluación de BIGRec y D3; exportar e importar resultados)
 ├── docs/
-│   └── 12149_Reinforced_Latent_Reason.pdf   Paper de LatentR3
+│   ├── 12149_Reinforced_Latent_Reason.pdf   Paper de LatentR3
+│   └── context/                    Notas de contexto del paper y de la replicación (fuente de las cifras del informe)
+├── informe/
+│   ├── paper/                      Paper final en formato ACM (main.tex, refs.bib); README con cómo compilarlo y de dónde sale cada cifra
+│   ├── paper_icml/                 El mismo paper en formato ICML 2025 (main.tex, refs.bib y los archivos de estilo), más condensado
+│   ├── poster.tex, poster_tablas.tex   Póster y sus tablas
+│   └── figuras/                    Figuras del póster y del paper (las genera notebooks/poster.ipynb)
 ├── notebooks/
 │   ├── README.md                   Índice de baselines y protocolo común
 │   ├── baseline_comun.py           Datos, métricas y semillas comunes a los baselines
 │   ├── datos.ipynb                 Descarga y preprocesamiento de los datos
 │   ├── modelos_exploracion.ipynb   Análisis exploratorio (Random, MostPop, LastItem)
 │   ├── diversidad.ipynb, diversidad.py   Diversidad y sesgo de popularidad de los LLM
+│   ├── diversidad_rl_cds.ipynb     Diversidad del RL de LatentR3 en CDs (faltaba en diversidad.ipynb)
+│   ├── diversidad_tradicionales.ipynb, significancia.ipynb   Diversidad de los tradicionales y pruebas de significancia
+│   ├── poster.ipynb                Figuras del póster y del paper
 │   ├── gru4rec/, sasrec/, caser/, bigrec/, d3/   Un baseline por carpeta: notebook, .py y README
 │   ├── base_cot/                   Baselines Base y COT (Qwen2.5-1.5B sin ajustar)
 │   ├── multimodal/                 Imágenes, embeddings SigLIP, SASRec + SigLIP y LatentR3-SFT + SigLIP

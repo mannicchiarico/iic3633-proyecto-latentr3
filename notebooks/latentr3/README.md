@@ -245,7 +245,7 @@ SFT: loss de `valid` por época, Toys 0,7311 / 0,5729 / 0,6205 (celda 18) y CDs 
 - La recompensa de entrenamiento mejora más que en Toys (de −2,304 a −2,117 de media en tramos de 200 pasos, siempre finita, `grad_norm` estable en ~0,006), y LatentRATT se mueve algo más: 0,25–1,0 % en las matrices y 8–34 % en los sesgos (`value.bias`). Tampoco se traduce en aciertos del top-10.
 - La primera sesión del RL se cortó después del paso 200 (no quedó registrada la causa); la celda se volvió a correr y retomó desde ese checkpoint.
 
-**Comparación pareada** (fila a fila sobre las mismas 6738 filas; `analisis_pareado.py`, que escribe [`../../resultados/latentr3/Toys_and_Games/analisis_pareado.json`](../../resultados/latentr3/Toys_and_Games/analisis_pareado.json); McNemar exacto y bootstrap de 2000 muestras, semilla 0):
+**Comparación pareada** (fila a fila sobre las mismas 6738 filas; `analisis_pareado.py`, que escribe [`../../resultados/latentr3/Toys_and_Games/analisis_pareado.json`](../../resultados/latentr3/Toys_and_Games/analisis_pareado.json); McNemar exacto y bootstrap de 2000 muestras, semilla 0; la tabla se muestra en la sección «LatentR3 en Toys_and_Games: comparación pareada», al final del notebook):
 
 | Comparación | HR@5: filas que gana / pierde (p) | HR@10: gana / pierde (p) | Diferencia de NDCG@10 (IC95) |
 |---|---|---|---|
@@ -392,7 +392,7 @@ Las celdas se numeran desde 0 (posición en el JSON del notebook).
 | CDs: comparación pareada, recompensa por tramos y cambio de pesos SFT → RL | `analisis_pareado.py`, llamado desde la celda | [`resultados/latentr3/CDs_and_Vinyl/analisis_pareado.json`](../../resultados/latentr3/CDs_and_Vinyl/analisis_pareado.json) (el anterior, sin RL: `analisis_pareado_sin_rl.json`) | 45 |
 | Log del RL con 5e-5 (todos los checkpoints) y su evaluación | `.../rl_5e-5/trainer/checkpoint-*/trainer_state.json`, `.../rl_5e-5/entrenamiento.json` y `predicciones/` | pendiente (al terminar) | 24, 25, 29, 30 |
 | Diagnóstico del RL (ruido, token latente, checkpoints de 5e-5) | — | [`.../diagnostico_ruido.json`](../../resultados/latentr3/Toys_and_Games/diagnostico_ruido.json) (lo escribe la celda) | 37 |
-| Comparación pareada (McNemar, bootstrap), recompensa por tramos y cambio de pesos SFT → RL | `analisis_pareado.py` (fuera del notebook) | [`.../analisis_pareado.json`](../../resultados/latentr3/Toys_and_Games/analisis_pareado.json) | no hay celda |
+| Comparación pareada (McNemar, bootstrap), recompensa por tramos y cambio de pesos SFT → RL | `analisis_pareado.py` (corrido desde la terminal el 2026-11-26) | [`.../analisis_pareado.json`](../../resultados/latentr3/Toys_and_Games/analisis_pareado.json) | 47: «LatentR3 en Toys_and_Games: comparación pareada» recalcula los pares, comprueba que coinciden con el JSON y muestra la tabla (no lo reescribe; la recompensa y los pesos quedan solo en el JSON) |
 | Prueba de tiempo en Toys | scripts aparte, hoy no están en el repo | [`../../resultados/latentr3/_tiempo/`](../../resultados/latentr3/_tiempo/) (`tiempos.json`, `sft1.json`, `sft2.json`, `gen.json`, `rl.json`) y [`../../resultados/latentr3/_tiempo_rl/tiempos.json`](../../resultados/latentr3/_tiempo_rl/tiempos.json) | no hay celda |
 
 Los pesos (`modelo/`) y los estados del entrenador (`trainer/`) no se versionan.

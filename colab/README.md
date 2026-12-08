@@ -1,6 +1,6 @@
 # Colab: guía para correr los experimentos asignados
 
-Dos tareas que corren en Colab gratis, con una GPU T4, mientras la GPU local entrena los modelos:
+Dos tareas que corren en Colab gratis, con una GPU T4, mientras la GPU local entrena los modelos. Las copias versionadas de sus notebooks no guardan los outputs de Colab; los resultados se importaron a `resultados/` (ver [Celdas sin output](../notebooks/README.md#celdas-sin-output)).
 
 | Quién | Tarea | Notebook |
 |---|---|---|
